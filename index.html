@@ -1698,6 +1698,47 @@
 
     const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
+    // Map 2025 exam question IDs to their corresponding Lab HTML file number
+    const EXAM_2025_LAB_MAP = {
+      // UML Diagrams (1-7) -> Lab 8
+      1: 8, 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8,
+      // Black-Box Testing -> Lab 9
+      8: 9, 10: 9, 12: 9, 13: 9, 16: 9,
+      // White-Box Testing & Metrics -> Lab 10
+      9: 10, 14: 10, 15: 10, 17: 10, 18: 10, 19: 10, 20: 10, 21: 10,
+      // Portability Testing -> Lab 11
+      11: 11,
+      // Design Patterns (22-28) -> Lab 12
+      22: 12, 23: 12, 24: 12, 25: 12, 26: 12, 27: 12, 28: 12,
+      // Architectural Styles (29-35) -> Lab 13
+      29: 13, 30: 13, 31: 13, 32: 13, 33: 13, 34: 13, 35: 13,
+      // Software Quality (36-43) -> Lab 11
+      36: 11, 37: 11, 38: 11, 39: 11, 40: 11, 41: 11, 42: 11, 43: 11
+    };
+
+    const LAST_POS_KEY = 'cmps310_last_pos';
+
+    function getLabNumber(q) {
+      if (q.lecture) {
+        const m = String(q.lecture).match(/\d+/);
+        if (m) return Number(m[0]);
+      }
+      return EXAM_2025_LAB_MAP[q.id] || null;
+    }
+
+    function saveLastPosition(exam, qId) {
+      try {
+        localStorage.setItem(LAST_POS_KEY, JSON.stringify({
+          exam,
+          q: qId,
+          mode: state.mode,
+          section: state.section,
+          specialFilter: state.specialFilter,
+          search: state.search
+        }));
+      } catch (_) {}
+    }
+
     function getActiveQuestions() {
       return state.activeExam === 'mock2026' ? EXAM_2026_MOCK : EXAM_2025;
     }
@@ -1898,13 +1939,24 @@
         }
 
         const isPaperErrCard = state.activeExam === 'exam2025' && q.paperError && showAnswer;
+        const labNum = getLabNumber(q);
+        const labBtnHtml = labNum ? `
+          <a href="${labNum}.html?from=${state.activeExam}&q=${q.id}"
+             data-save-exam="${state.activeExam}" data-save-q="${q.id}"
+             title="الانتقال بهدوء إلى شرح المحاضرة ${labNum}"
+             class="lab-link ltr inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700/80 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-300 dark:hover:border-indigo-800/70 transition no-underline">
+            <span>Lab ${labNum}</span>
+            <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+          </a>
+        ` : '';
 
         return `
-          <article class="p-5 rounded-2xl bg-white dark:bg-slate-900 border ${isPaperErrCard ? 'border-rose-300 dark:border-rose-800/70' : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-3">
+          <article id="q-${state.activeExam}-${q.id}" class="scroll-mt-24 p-5 rounded-2xl bg-white dark:bg-slate-900 border ${isPaperErrCard ? 'border-rose-300 dark:border-rose-800/70' : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-3 transition-shadow duration-500">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="ltr font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg ${state.activeExam === 'mock2026' ? 'bg-emerald-600' : 'bg-indigo-600'} text-white">Q${q.id}</span>
                 <span class="ltr font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.section}</span>
+                ${labBtnHtml}
               </div>
               ${badgeHtml}
             </div>
@@ -1955,6 +2007,12 @@
           const idx = Number(btn.dataset.idx);
           state.answers[state.activeExam][qId] = idx;
           render();
+        });
+      });
+
+      list.querySelectorAll('.lab-link').forEach(link => {
+        link.addEventListener('click', () => {
+          saveLastPosition(link.dataset.saveExam, Number(link.dataset.saveQ));
         });
       });
     }
@@ -2023,7 +2081,65 @@
       });
     })();
 
-    render();
+    // Restore last exam/question position when returning from a Lab page
+    function restoreLastPosition() {
+      const params = new URLSearchParams(window.location.search);
+      let targetExam = params.get('exam');
+      let targetQ = params.get('q') ? Number(params.get('q')) : null;
+      const shouldRestore = params.get('restore') === '1' || (targetExam && targetQ);
+
+      if (shouldRestore) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(LAST_POS_KEY) || 'null');
+          if (saved) {
+            if (!targetExam && saved.exam) targetExam = saved.exam;
+            if (!targetQ && saved.q) targetQ = Number(saved.q);
+            if (saved.mode === 'study' || saved.mode === 'quiz') {
+              state.mode = saved.mode;
+              if (state.mode === 'quiz') {
+                document.getElementById('mode-quiz').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+                document.getElementById('mode-study').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300 transition';
+              }
+            }
+            if (typeof saved.section === 'string') state.section = saved.section;
+            if (typeof saved.specialFilter === 'boolean') state.specialFilter = saved.specialFilter;
+            if (typeof saved.search === 'string') {
+              state.search = saved.search;
+              document.getElementById('search-input').value = saved.search;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (targetExam === 'mock2026' || targetExam === 'exam2025') {
+        state.activeExam = targetExam;
+      }
+
+      render();
+
+      if (targetQ) {
+        const elId = `q-${state.activeExam}-${targetQ}`;
+        let el = document.getElementById(elId);
+        // If current filters hid the target question, reset filters so it is visible
+        if (!el) {
+          state.section = 'all';
+          state.specialFilter = false;
+          state.search = '';
+          document.getElementById('search-input').value = '';
+          render();
+          el = document.getElementById(elId);
+        }
+        if (el) {
+          requestAnimationFrame(() => {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-2', 'ring-indigo-500/70');
+            setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-500/70'), 2000);
+          });
+        }
+      }
+    }
+
+    restoreLastPosition();
   </script>
 </body>
 </html>

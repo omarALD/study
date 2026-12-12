@@ -55,10 +55,13 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 .n.done rect{fill:var(--oks);stroke:var(--ok)}.n.cur rect{fill:var(--was);stroke:var(--wa)}.n.stub rect{stroke-dasharray:5 3;stroke:var(--mu)}
 .q{margin:14px 0}.q .o{display:block;width:100%;text-align:start;margin:4px 0}
 .o.right{background:var(--oks);border-color:var(--ok)}.o.wrong{background:var(--ers);border-color:var(--er)}
-.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}</style></head>
+.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}.back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}.back-exam .qtag{font-size:.75rem;opacity:.85}</style></head>
 <body>
 <header>
+<div class="hdr-row">
 <h1>📅 تخطيط المشروع</h1>
+<a id="backToExam" class="back-exam" href="index.html" title="العودة إلى صفحة الاختبار وآخر موضع سؤال">→ العودة للاختبار <span id="backToExamQ" class="qtag" style="display:none"></span></a>
+</div>
 <p class="sub">المحاضرة 14 · CMPS 310 · WBS · المسار الحرج · Gantt · AoA/AoN · مصفوفة المسؤوليات</p>
 </header>
 <nav id="nav"></nav>
@@ -178,6 +181,20 @@ $('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].m
 $('#quiz').onclick=e=>{const b=e.target.closest('.o');if(!b||b.parentNode.dataset.d)return;const i=+b.dataset.q,j=+b.dataset.o;b.parentNode.dataset.d=1;
 b.classList.add(j==Q[i][2]?'right':'wrong');if(j==Q[i][2])sc++;else b.parentNode.querySelectorAll('.o')[Q[i][2]].classList.add('right');
 if(++ans==Q.length){$('#score').style.display='block';$('#score').textContent=`نتيجتك: ${sc} / ${Q.length}`}};
+</script>
+<script>
+(function(){
+  const link=document.getElementById('backToExam'),qSpan=document.getElementById('backToExamQ');
+  if(!link)return;
+  const p=new URLSearchParams(window.location.search);
+  let exam=p.get('from'),q=p.get('q');
+  if(!exam||!q){try{const s=JSON.parse(localStorage.getItem('cmps310_last_pos')||'null');if(s){exam=exam||s.exam;q=q||s.q;}}catch(_){}}
+  if(exam&&q){
+    link.href=`index.html?exam=${encodeURIComponent(exam)}&q=${encodeURIComponent(q)}&restore=1#q-${encodeURIComponent(exam)}-${encodeURIComponent(q)}`;
+    if(qSpan){qSpan.textContent=`Q${q}`;qSpan.style.display='inline';}
+    link.title=`العودة إلى السؤال Q${q} في صفحة الاختبار`;
+  }
+})();
 </script>
 </body>
 </html>

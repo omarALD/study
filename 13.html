@@ -48,6 +48,10 @@
           <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold text-sm shadow-sm code-font">L13</span>
           <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Architectural Styles Studio</h1>
           <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">CMPS 310 • Lecture 13</span>
+          <a id="backToExam" href="index.html" title="العودة إلى صفحة الاختبار وآخر موضع سؤال" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition no-underline">
+            <span>→ العودة للاختبار</span>
+            <span id="backToExamQ" class="hidden code-font text-[10px] opacity-80"></span>
+          </a>
         </div>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">شرح تفاعلي شامل: العناصر المعمارية، الطبقات وMVC، المكونات المستقلة وMOM، تدفق البيانات والآلات الافتراضية والبيانات المركزية.</p>
       </div>
@@ -1178,6 +1182,33 @@
       renderDcMode(false);
       renderQuiz();
     };
+  </script>
+  <script>
+    (function () {
+      const link = document.getElementById('backToExam');
+      const qSpan = document.getElementById('backToExamQ');
+      if (!link) return;
+      const params = new URLSearchParams(window.location.search);
+      let exam = params.get('from');
+      let q = params.get('q');
+      if (!exam || !q) {
+        try {
+          const saved = JSON.parse(localStorage.getItem('cmps310_last_pos') || 'null');
+          if (saved) {
+            exam = exam || saved.exam;
+            q = q || saved.q;
+          }
+        } catch (_) {}
+      }
+      if (exam && q) {
+        link.href = `index.html?exam=${encodeURIComponent(exam)}&q=${encodeURIComponent(q)}&restore=1#q-${encodeURIComponent(exam)}-${encodeURIComponent(q)}`;
+        if (qSpan) {
+          qSpan.textContent = `Q${q}`;
+          qSpan.classList.remove('hidden');
+        }
+        link.title = `العودة إلى السؤال Q${q} في صفحة الاختبار`;
+      }
+    })();
   </script>
 </body>
 </html>
