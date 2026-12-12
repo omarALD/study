@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المحاضرة 14: تخطيط المشروع</title>
+<meta name="claude:search" content="شرح تفاعلي بالعربية لتخطيط مشاريع البرمجيات: WBS، المسار الحرج وSlack مع مخطط Gantt قابل للتعديل، الفرق بين AoA وAoN والـ Dummy، ومصفوفة المسؤوليات، مع اختبار قصير.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--pr:#4f46e5;--prs:#eef2ff;--ok:#059669;--oks:#d1fae5;--wa:#b45309;--was:#fef3c7;--er:#dc2626;--ers:#fee2e2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#334155;--pr:#818cf8;--prs:#312e81;--ok:#34d399;--oks:#064e3b;--wa:#fbbf24;--was:#78350f;--er:#f87171;--ers:#7f1d1d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#334155;--pr:#818cf8;--prs:#312e81;--ok:#34d399;--oks:#064e3b;--wa:#fbbf24;--was:#78350f;--er:#f87171;--ers:#7f1d1d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,system-ui,sans-serif;line-height:1.8}
+header{padding:20px 16px 8px;max-width:900px;margin:auto}
+h1{margin:0;font-size:1.6rem;font-weight:800}
+.sub{color:var(--mu);margin:4px 0 0}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:900px;margin:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{white-space:nowrap;font:inherit;font-weight:600;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 14px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--pr);border-color:var(--pr);color:#fff}
+main{max-width:900px;margin:auto;padding:8px 16px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:1.25rem}
+.mu{color:var(--mu);font-size:.92rem}
+.btn{font:inherit;font-weight:600;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 14px;border-radius:10px;cursor:pointer;margin:3px}
+.btn.on,.btn.p{background:var(--pr);color:#fff;border-color:var(--pr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.lv{border:1px solid var(--bd);border-radius:12px;padding:10px;cursor:pointer;background:var(--card);text-align:start;font:inherit;color:var(--tx)}
+.lv.on{border-color:var(--pr);background:var(--prs)}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.8rem;font-weight:600;background:var(--prs);color:var(--pr)}
+code,.ltr{direction:ltr;unicode-bidi:embed;font-family:ui-monospace,Menlo,monospace}
+pre{direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:8px 0}
+.box{border-radius:10px;padding:10px 14px;margin-top:10px;background:var(--prs)}
+.ok{background:var(--oks);color:var(--ok)}.wa{background:var(--was);color:var(--wa)}.er{background:var(--ers);color:var(--er)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:center}
+td,th{border:1px solid var(--bd);padding:5px 8px}
+tr.hit td{background:var(--oks);font-weight:800}
+tr.bad td{color:var(--mu);text-decoration:line-through}
+input[type=number]{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:120px;direction:ltr}
+label{margin-inline-end:14px;cursor:pointer}
+.seg{display:flex;height:46px;border-radius:10px;overflow:hidden;direction:ltr;margin:10px 0 4px;font-size:.78rem;font-weight:600}
+.seg div{display:flex;align-items:center;justify-content:center;flex:1;border-inline-end:2px solid var(--card);transition:.2s;opacity:.45}
+.seg div.hit{opacity:1;outline:3px solid var(--tx);outline-offset:-3px}
+.s0{background:var(--ers);color:var(--er)}.s1{background:var(--was);color:var(--wa)}.s2{background:var(--oks);color:var(--ok)}.s3{background:var(--prs);color:var(--pr)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:ltr;justify-content:center}
+.st{padding:6px 12px;border-radius:10px;border:2px solid var(--bd);font-weight:600;font-size:.85rem;direction:ltr}
+.st.cur{border-color:var(--pr);background:var(--prs);color:var(--pr)}
+.st.dead{border-color:var(--er);background:var(--ers);color:var(--er)}
+.st.good{border-color:var(--ok);background:var(--oks);color:var(--ok)}
+svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
+.n rect{fill:var(--card);stroke:var(--bd);stroke-width:2}
+.n.done rect{fill:var(--oks);stroke:var(--ok)}.n.cur rect{fill:var(--was);stroke:var(--wa)}.n.stub rect{stroke-dasharray:5 3;stroke:var(--mu)}
+.q{margin:14px 0}.q .o{display:block;width:100%;text-align:start;margin:4px 0}
+.o.right{background:var(--oks);border-color:var(--ok)}.o.wrong{background:var(--ers);border-color:var(--er)}
+.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}</style></head>
+<body>
+<header>
+<h1>📅 تخطيط المشروع</h1>
+<p class="sub">المحاضرة 14 · CMPS 310 · WBS · المسار الحرج · Gantt · AoA/AoN · مصفوفة المسؤوليات</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s0">
+<div class="card"><h2>كيف نبني جدولاً أولياً؟</h2>
+<div id="ini"></div></div>
+<div class="card"><h2>أنواع WBS (هيكل تجزئة العمل)</h2><p class="mu">اضغط على نوع. التجزئة تستمر حتى تصبح كل مهمة صغيرة بما يكفي: قابلة لتقدير مدتها وينفذها شخص واحد.</p>
+<div id="wbsT"></div><pre id="wbsT2" style="direction:rtl;text-align:right"></pre><div class="box" id="wbsI"></div></div>
+<div class="card"><h2>مفاهيم أساسية</h2>
+<div class="grid">
+<div class="lv"><b>Task</b><br><span class="mu">أصغر وحدة عمل قابلة للإدارة: كبيرة بما يكفي لتتجنب الإدارة المجهرية.</span></div>
+<div class="lv"><b>Activity</b><br><span class="mu">وحدة عمل كبرى بتواريخ دقيقة، تتكون من مهام وتنتهي بمعلم (Milestone).</span></div>
+<div class="lv"><b>Slack</b><br><span class="mu">أقصى تأخير ممكن للنشاط دون تأخير المشروع = LF − EF.</span></div></div></div>
+<div class="card"><h2>الجهد مقابل المدة (Person-Month)</h2>
+<p>الجهد (effort) بوحدة شخص-يوم، والمدة (duration) بالأيام. كم شخصاً تحتاج في المتوسط؟</p>
+<label>الجهد: <input type="number" id="ef" value="75" min="1"></label><label>المدة: <input type="number" id="du" value="25" min="1"></label>
+<div class="box" id="pmO"></div></div>
+</section>
+
+<section id="s1">
+<div class="card"><h2>مختبر المسار الحرج (CPM)</h2>
+<p><b>المسار الحرج</b> هو أطول مسار، ويحدد أقل زمن للمشروع، وأي تأخير فيه يؤخر المشروع. جرّب تغيير مدد المهام وراقب ما يحدث.</p>
+<div id="ds"></div>
+<div class="box" id="cpOut" style="position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:3"></div>
+<div id="gantt" style="margin-top:10px"></div>
+<p class="mu">🟥 مهمة حرجة · 🟦 مهمة غير حرجة · 🟩 الجزء الأخضر = Slack (يمكن تأخيرها داخله مجاناً)</p>
+<button class="btn" id="tbT">إظهار جدول ES/EF/LS/LF</button><button class="btn" id="cpRs">إعادة الضبط</button>
+<div class="scroll"><table id="tb" style="display:none"></table></div></div>
+<div class="card"><h2>جرّب هذه التجارب</h2>
+<p>① قصّر مهمة حرجة بيومين ⟵ تقصر مدة المشروع (حتى تصبح مهمة أخرى حرجة). ② قصّر مهمة غير حرجة ⟵ لا يتغير شيء. ③ أطل مهمة غير حرجة أكثر من الـ Slack ⟵ تصبح حرجة ويطول المشروع.</p>
+<p class="mu">Slack = LF − EF = LS − ES. تحقق من مثال التحقق: Test Module C له slack = 3.</p></div>
+</section>
+
+<section id="s2">
+<div class="card"><h2>Activity on Arrow مقابل Activity on Node</h2>
+<p><b>AoN:</b> النشاط صندوق والسهم يمثل الاعتماد (الأشهر اليوم، وتدعمه أدوات مثل MS Project). <b>AoA:</b> النشاط سهم والدائرة نقطة التقاء الأنشطة.</p>
+<p>المثال: <b>K تعتمد على A</b>، و<b>L تعتمد على A و B</b>.</p>
+<button class="btn on" data-v="aon">AoN</button><button class="btn" data-v="aoaw">AoA (خطأ)</button><button class="btn" data-v="aoar">AoA مع Dummy</button>
+<svg id="dg" viewBox="0 0 420 190" width="100%" style="max-width:480px;display:block;margin:10px auto"></svg>
+<div class="box" id="dgI"></div></div>
+<div class="card"><h2>ما هو الـ Dummy؟</h2><p>نشاط وهمي لا يستهلك وقتاً ولا موارد، ويرمز للاعتماد فقط. له غرضان: <b>نحوي</b> (يمنع سهمين من مشاركة نفس البداية والنهاية)، و<b>منطقي</b> (يُظهر علاقة مع أنشطة أخرى، كأن D تبدأ بعد انتهاء A وB معاً).</p>
+<p class="mu">PERT طُوّر في أواخر الخمسينيات لبرنامج صواريخ Polaris، ويفيد في المشاريع الكبيرة غير المؤكدة المدد.</p></div>
+</section>
+
+<section id="s3">
+<div class="card"><h2>مصفوفة المسؤوليات (Linear Responsibility Chart)</h2>
+<p>الصفوف أنشطة WBS والأعمدة الأدوار. <b>اضغط على الخلية</b> لتبديل الرمز.</p>
+<div class="flow" style="direction:rtl;margin-bottom:8px"><span class="tag">P أساسي</span><span class="tag">S ثانوي</span><span class="tag">A يعتمد</span><span class="tag">R يراجع</span><span class="tag">O يستلم</span><span class="tag">I يمدّ بمدخلات</span></div>
+<div class="scroll"><table id="lrc"></table></div><div class="box" id="lrcO"></div></div>
+</section>
+
+<section id="s4">
+<div class="card"><h2>اختبر نفسك</h2><div id="quiz"></div><div class="box" id="score" style="display:none"></div></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tabs=['WBS والمفاهيم','المسار الحرج','AoA و AoN','المسؤوليات','مراجعة'];
+$('#nav').innerHTML=tabs.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
+function go(i){$$('section').forEach((s,j)=>s.classList.toggle('on',i==j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i==j));}
+$('#nav').onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};go(0);
+function pick(box,items,cb){$(box).innerHTML=items.map((t,i)=>`<button class="btn" data-i="${i}">${t}</button>`).join('');$(box).onclick=e=>{const b=e.target.closest('.btn');if(!b)return;$$(box+' .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(+b.dataset.i)}}
+
+/* intro */
+const INI=['حدّد العمل (WBS)','حدّد الاعتماديات بين المهام','حدّد المعالم (Milestones)','قدّر مدة كل مهمة وأضفها للمخطط','حلّل المخطط: المسار الحرج وأوقات الـ Slack'];
+$('#ini').innerHTML=INI.map((s,i)=>`<div class="lv" style="margin:6px 0;cursor:default"><b>${i+1}</b> · ${s}</div>`).join('');
+const WB=[['Process-based','تُسمى activity-oriented ويستخدمها مدير المشروع.','Project\n├─ Requirements analysis\n├─ Design\n├─ Implementation\n└─ Testing'],['Product-based','تُسمى entity-oriented ويستخدمها مدير الهندسة.','Project\n├─ Financial engine\n├─ Interface system\n├─ Database\n└─ Rule engine'],['Hybrid','مزيج: مراحل دورة الحياة في الأعلى، وتحتها المكوّنات. المبرر: العمليات تنتج منتجات.','Project\n├─ Design\n│   ├─ Database\n│   └─ GUI\n└─ Implementation\n    ├─ Database\n    └─ GUI']];
+pick('#wbsT',WB.map(w=>w[0]),i=>{$('#wbsI').textContent=WB[i][1];$('#wbsT2').textContent=WB[i][2]});$('#wbsI').textContent='اختر نوعاً 👆';$('#wbsT2').textContent='';
+function pm(){const e=+$('#ef').value,d=+$('#du').value,p=e/d;$('#pmO').className='box '+(p<1?'wa':p==1?'ok':'');$('#pmO').innerHTML=`المتوسط = <b>${p.toFixed(2)}</b> شخص. `+(p<1?'الجهد أقل من المدة: المخصَّصون لا يعملون بدوام كامل عليها.':p>1?'الجهد أكبر من المدة: عدة أعضاء يعملون عليها في نفس الوقت.':'شخص واحد بدوام كامل.')}
+$$('#ef,#du').forEach(x=>x.oninput=pm);pm();
+
+/* CPM */
+const DS=[{n:'مثال التحقق (Project 1)',t:[['1','Test Module A',4,[]],['2','Test Module B',6,['1']],['3','Test Module C',7,[]],['4','Test Combined',4,['2','3']],['5','Check User Docs',5,['4']],['6','Print User Docs',2,['5']],['7','Final Systems Check',9,['4']],['8','Prepare Invoice',1,['7']],['9','Ship to Customer',2,['6','7']]]},
+{n:'مشروع Sommerville (T1–T12)',t:[['T1','T1',8,[]],['T2','T2',15,[]],['T3','T3',15,['T1']],['T4','T4',10,[]],['T5','T5',10,['T2','T4']],['T6','T6',5,['T1','T2']],['T7','T7',20,['T1']],['T8','T8',25,['T4']],['T9','T9',15,['T3','T6']],['T10','T10',15,['T5','T7']],['T11','T11',7,['T9']],['T12','T12',10,['T11']]]}];
+let di=0,dur=[],base=0;
+function load(){dur=DS[di].t.map(t=>t[2]);base=cpm().end}
+function cpm(){const T=DS[di].t,r={};let end=0;
+T.forEach((t,i)=>{const es=Math.max(0,...t[3].map(p=>r[p].ef));r[t[0]]={es,ef:es+dur[i],d:dur[i]};end=Math.max(end,es+dur[i])});
+for(let i=T.length-1;i>=0;i--){const id=T[i][0],succ=T.filter(s=>s[3].includes(id)),lf=succ.length?Math.min(...succ.map(s=>r[s[0]].ls)):end;r[id].lf=lf;r[id].ls=lf-r[id].d;r[id].sl=lf-r[id].ef}
+return{r,end}}
+function render(){const{r,end}=cpm(),T=DS[di].t,crit=T.filter(t=>r[t[0]].sl==0);
+const diff=end-base;$('#cpOut').className='box '+(diff<0?'ok':diff>0?'er':'');
+$('#cpOut').innerHTML=`مدة المشروع: <b>${end}</b> يوماً`+(diff?` (${diff>0?'+':''}${diff} عن الأصل)`:'')+`<br>المسار الحرج: <span class="ltr">${crit.map(t=>t[1]).join(' → ')}</span>`;
+$('#gantt').innerHTML=T.map((t,i)=>{const x=r[t[0]],c=x.sl==0;
+return `<div style="display:flex;align-items:center;gap:6px;margin:4px 0;font-size:.82rem"><span style="width:96px;flex:none" class="ltr">${t[1].length>14?t[0]:t[1]}</span><div style="flex:1;position:relative;height:22px;direction:ltr;background:var(--bg);border-radius:6px"><div style="position:absolute;left:${x.es/end*100}%;width:${x.d/end*100}%;height:100%;background:${c?'var(--er)':'var(--pr)'};border-radius:6px"></div>${x.sl?`<div style="position:absolute;left:${x.ef/end*100}%;width:${x.sl/end*100}%;height:100%;background:var(--ok);opacity:.35;border-radius:6px"></div>`:''}</div><span style="flex:none;white-space:nowrap"><button class="btn" data-id="${i}" data-d="-1" style="padding:0 8px;margin:0">−</button><b class="ltr" style="display:inline-block;width:24px;text-align:center">${dur[i]}</b><button class="btn" data-id="${i}" data-d="1" style="padding:0 8px;margin:0">+</button></span></div>`}).join('');
+$('#tb').innerHTML='<tr><th>ID</th><th>الاسم</th><th>D</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Slack</th></tr>'+T.map(t=>{const x=r[t[0]];return `<tr class="${x.sl?'':'hit'}"><td>${t[0]}</td><td class="ltr">${t[1]}</td><td>${x.d}</td><td>${x.es}</td><td>${x.ef}</td><td>${x.ls}</td><td>${x.lf}</td><td>${x.sl}</td></tr>`}).join('')}
+pick('#ds',DS.map(d=>d.n),i=>{di=i;load();render()});$('#ds .btn').classList.add('on');
+$('#gantt').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const i=+b.dataset.id;dur[i]=Math.max(1,dur[i]+ +b.dataset.d);render()};
+$('#cpRs').onclick=()=>{load();render()};$('#tbT').onclick=()=>{const t=$('#tb');t.style.display=t.style.display=='none'?'table':'none'};load();render();
+
+/* AoA/AoN */
+const AR=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${d?'var(--mu)':'var(--tx)'}" stroke-width="2" ${d?'stroke-dasharray="5 4"':''} marker-end="url(#ar)"/>`;
+const CI=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--tx)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle">${n}</text>`;
+const BX=(x,y,n)=>`<rect x="${x-24}" y="${y-16}" width="48" height="32" rx="8" fill="var(--prs)" stroke="var(--pr)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle">${n}</text>`;
+const LB=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-weight:800;fill:var(--pr)">${t}</text>`;
+const DG={aon:[BX(60,50,'A')+BX(60,140,'B')+BX(220,50,'K')+BX(220,140,'L')+AR(84,50,196,50)+AR(84,58,196,132)+AR(84,140,196,140),'النشاط صندوق، والأسهم هي الاعتماديات: A⟵K، وA⟵L، وB⟵L. واضح وبسيط ولا يحتاج Dummy.','box'],
+aoaw:[CI(40,95,1)+CI(160,95,2)+CI(290,50,3)+CI(290,140,4)+AR(56,95,144,95)+LB(100,85,'A / B')+AR(174,85,276,56)+LB(215,60,'K')+AR(174,105,276,134)+LB(215,135,'L'),'❌ خطأ: دمج A وB في نقطة واحدة يجعل K تعتمد على B أيضاً، وهذا غير مطلوب.','er'],
+aoar:[CI(40,95,1)+CI(150,50,2)+CI(150,140,3)+CI(290,50,4)+CI(290,140,5)+AR(55,88,136,56)+LB(80,60,'A')+AR(55,102,136,134)+LB(80,135,'B')+AR(166,50,274,50)+LB(220,40,'K')+AR(150,66,150,124,1)+LB(185,100,'dummy')+AR(166,140,274,140)+LB(220,132,'L'),'✅ السهم المتقطع (Dummy) يربط A بنقطة بداية L، فتبدأ L بعد A وB معاً، وتبدأ K بعد A فقط.','ok']};
+function dg(k){$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==k));$('#dg').innerHTML='<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="var(--tx)"/></marker></defs>'+DG[k][0];$('#dgI').className='box '+(DG[k][2]=='box'?'':DG[k][2]);$('#dgI').textContent=DG[k][1]}
+$$('[data-v]').forEach(b=>b.onclick=()=>dg(b.dataset.v));dg('aon');
+
+/* LRC */
+const RO=['Project Manager','Team Leader','Member A','Member B'],AC=['Develop Plan','Run weekly meeting','Write SDD'],SY=['','P','S','A','R','O','I'];
+let M=[[1,2,0,0],[3,1,2,2],[3,1,2,2]];
+function lr(){$('#lrc').innerHTML='<tr><th>النشاط</th>'+RO.map(r=>`<th>${r}</th>`).join('')+'</tr>'+AC.map((a,i)=>`<tr><td>${a}</td>`+M[i].map((v,j)=>`<td data-i="${i}" data-j="${j}" style="cursor:pointer;font-weight:800;min-width:56px">${SY[v]||'·'}</td>`).join('')+'</tr>').join('');
+const bad=M.map((r,i)=>[AC[i],r.filter(v=>v==1).length]).filter(x=>x[1]!=1);
+$('#lrcO').className='box '+(bad.length?'wa':'ok');$('#lrcO').innerHTML=bad.length?'⚠️ كل نشاط يحتاج مسؤولاً <b>أساسياً (P) واحداً</b> بالضبط. راجع: '+bad.map(b=>b[0]).join('، '):'✅ لكل نشاط مسؤول أساسي واحد.'}
+$('#lrc').onclick=e=>{const c=e.target.closest('td[data-i]');if(!c)return;const i=+c.dataset.i,j=+c.dataset.j;M[i][j]=(M[i][j]+1)%SY.length;lr()};lr();
+
+/* quiz */
+const Q=[['المسار الحرج هو:',['أقصر مسار','أطول مسار ويحدد أقل زمن للمشروع','المسار الأقل تكلفة'],1],['Slack لنشاط =',['LF − EF','EF − ES','LS + ES'],0],['عندما يكون الجهد أكبر من المدة فهذا يعني:',['شخص واحد بدوام جزئي','عدة أعضاء يعملون عليها معاً','خطأ في التقدير'],1],['أي نوع WBS يستخدمه مدير المشروع عادة؟',['Process-based','Product-based','Hybrid فقط'],0],['الـ Dummy في AoA:',['نشاط يستهلك موارد قليلة','نشاط وهمي بلا وقت يمثل اعتماداً','مهمة حرجة'],1],['تأخير مهمة غير حرجة بمقدار أقل من الـ Slack:',['يؤخر المشروع','لا يؤخر المشروع','يلغي المسار الحرج'],1],['الرمز A في مصفوفة المسؤوليات:',['Primary','Approval','Activity'],1]];
+let sc=0,ans=0;
+$('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="btn o" data-q="${i}" data-o="${j}">${o}</button>`).join('')+'</div>').join('');
+$('#quiz').onclick=e=>{const b=e.target.closest('.o');if(!b||b.parentNode.dataset.d)return;const i=+b.dataset.q,j=+b.dataset.o;b.parentNode.dataset.d=1;
+b.classList.add(j==Q[i][2]?'right':'wrong');if(j==Q[i][2])sc++;else b.parentNode.querySelectorAll('.o')[Q[i][2]].classList.add('right');
+if(++ans==Q.length){$('#score').style.display='block';$('#score').textContent=`نتيجتك: ${sc} / ${Q.length}`}};
+</script>
+</body>
+</html>
