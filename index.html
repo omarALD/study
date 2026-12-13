@@ -1864,6 +1864,15 @@
       });
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function renderFilters() {
       const questions = getActiveQuestions();
       const sectionsMap = new Map();
@@ -1885,7 +1894,7 @@
         const cls = active
           ? 'bg-indigo-600 text-white'
           : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
-        return `<button data-sec="${b.key}" class="sec-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${cls}">${b.label}</button>`;
+        return `<button data-sec="${escapeHtml(b.key)}" class="sec-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${cls}">${escapeHtml(b.label)}</button>`;
       }).join('');
 
       container.querySelectorAll('.sec-btn').forEach(btn => {
@@ -1942,10 +1951,10 @@
         if (state.activeExam === 'exam2025') {
           if (showAnswer) {
             badgeHtml = q.paperError
-              ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30">⚠️ تصحيح خطأ في الورقة (كانت ${q.paperMark} ← الصحيح ${LETTERS[q.ans]})</span>`
+              ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30">⚠️ تصحيح خطأ في الورقة (كانت ${escapeHtml(q.paperMark)} ← الصحيح ${LETTERS[q.ans]})</span>`
               : q.noteOnly
-                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">📝 ${q.noteOnly}</span>`
-                : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">✓ علامة الورقة صحيحة (${q.paperMark})</span>`;
+                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">📝 ${escapeHtml(q.noteOnly)}</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">✓ علامة الورقة صحيحة (${escapeHtml(q.paperMark)})</span>`;
           } else {
             badgeHtml = '<span class="text-[11px] text-slate-400">اختر إجابة لكشف الحل</span>';
           }
@@ -1978,13 +1987,13 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="ltr font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg ${state.activeExam === 'mock2026' ? 'bg-emerald-600' : 'bg-indigo-600'} text-white">Q${q.id}</span>
-                <span class="ltr font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.section}</span>
+                <span class="ltr font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(q.section)}</span>
                 ${labBtnHtml}
               </div>
               ${badgeHtml}
             </div>
 
-            <h3 class="ltr text-left text-sm sm:text-base font-bold leading-relaxed text-slate-900 dark:text-slate-100">${q.q}</h3>
+            <h3 class="ltr text-left text-sm sm:text-base font-bold leading-relaxed text-slate-900 dark:text-slate-100">${escapeHtml(q.q)}</h3>
             ${q.extraHtml || ''}
 
             <div class="grid grid-cols-1 gap-2 ltr text-left">
@@ -2008,7 +2017,7 @@
                 return `
                   <button data-qid="${q.id}" data-idx="${idx}" class="opt-btn flex items-center gap-2.5 w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">
                     <span class="font-mono font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">${LETTERS[idx]}.</span>
-                    <span>${opt}</span>
+                    <span>${escapeHtml(opt)}</span>
                     ${tag}
                   </button>
                 `;
@@ -2017,7 +2026,7 @@
 
             ${showAnswer ? `
               <div class="p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ${isPaperErrCard ? 'bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 text-rose-900 dark:text-rose-200' : 'bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 text-slate-800 dark:text-slate-200'}">
-                <strong>التبرير:</strong> ${q.reason}
+                <strong>التبرير:</strong> ${escapeHtml(q.reason)}
               </div>
             ` : ''}
           </article>
