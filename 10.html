@@ -76,6 +76,9 @@
           <span>5. اختبر فهمك</span>
           <span id="quizBadge" class="px-1.5 py-0.2 rounded-md bg-emerald-100 text-emerald-700 text-[10px] code-font">0/7</span>
         </button>
+        <button type="button" data-tab="paper" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-1">
+          <span>6. 📝 ورقة وقلم</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -509,6 +512,389 @@
         </div>
       </div>
       <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 6: PAPER & PENCIL DRILLS (NOTEBOOK CHEAT-SHEET + 6 EXERCISES)
+         ============================================================ -->
+    <section id="tab-paper" class="tab-panel hidden space-y-5">
+      <!-- Intro Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">تدريب يدوي + مصائد MCQ</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">📝 ورقة وقلم — تدريبات المحاضرة 10</h2>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            انقل جدول المقارنات والعتبات السريعة في صفحة واحدة بدفترك، ثم حلّ تمارين الـ CFG والتغطية والمقاييس بيدك أولاً قبل الضغط على <strong>«اكشف الحل خطوة بخطوة»</strong>.
+          </p>
+        </div>
+        <button type="button" id="btnToggleAllDrills10" class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+          إظهار / إخفاء جميع الحلول
+        </button>
+      </div>
+
+      <!-- SECTION A: QUICK COMPARISON CHEAT-SHEET -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📋 خريطة المقارنات والعتبات السريعة للدفتر</h3>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">صفحة مراجعة واحدة</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2.5 font-extrabold border border-slate-200">المحور</th>
+                <th class="p-2.5 font-extrabold border border-slate-200">التفاصيل / القوانين</th>
+                <th class="p-2.5 font-extrabold border border-slate-200">العتبات الرسمية / القواعد الذهبية</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-indigo-800 border border-slate-200">Black / Grey / White</td>
+                <td class="p-2.5 border border-slate-200"><strong>Black:</strong> معرفة 0% (واجهات ومواصفات).<br/><strong>Grey:</strong> معرفة جزئية (APIs, DB, تصميم).<br/><strong>White:</strong> معرفة كاملة بالكود.</td>
+                <td class="p-2.5 border border-slate-200">الـ Grey-Box <strong>لا يقدم تقنيات جديدة</strong>، بل يدمج تقنيات الأسود والأبيض (بسبب APIs الطرف الثالث أو ضخامة النظام أو قيود الأمان).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-indigo-800 border border-slate-200">Test Oracles</td>
+                <td class="p-2.5 border border-slate-200"><strong>يدوي:</strong> Manual, Expected value, Usability.<br/><strong>آلي:</strong> Crash, Statistical, ML, <strong>Regression</strong>.</td>
+                <td class="p-2.5 border border-slate-200"><strong>Regression Oracle:</strong> يقارن مخرجات الإصدار الجديد بالـ <strong>Baseline</strong> المعتمد سابقاً. <strong>Crash Oracle:</strong> تفاعلات عشوائية لاكتشاف الانهيار.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-emerald-800 border border-slate-200">هرم التغطية (4)</td>
+                <td class="p-2.5 border border-slate-200"><strong>Statement</strong> (كل جملة) ← <strong>Branch</strong> (كل حافة) ← <strong>Condition</strong> (كل حافة + كل شرط ذري T/F) ← <strong>Multiple Condition</strong> (كل توليفات <span class="code-font">2ⁿ</span>).</td>
+                <td class="p-2.5 border border-slate-200">100% Branch ⇒ 100% Statement (والعكس <strong>خطأ</strong>).<br/>في <strong>Condition Coverage</strong> لا يكفي تحقق T/F للذرات؛ لا بد من تحقيق <strong>Branch Coverage أيضاً</strong>!</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-emerald-800 border border-slate-200">Basic Block &amp; McCabe</td>
+                <td class="p-2.5 border border-slate-200"><strong>Basic Block:</strong> جمل متتالية بلا تفرع داخلي (تُدخل من أولها وتُخرج من آخرها).<br/><strong>القانون:</strong> <span class="code-font font-bold" dir="ltr">V(F) = e - n + 2p</span></td>
+                <td class="p-2.5 border border-slate-200"><strong>CC &lt; 10:</strong> جيد عموماً | <strong>CC &gt; 20:</strong> خطير.<br/><strong>LOC:</strong> ≤100/دالة (NASA 60–70)، ≤500/فئة.<br/><strong>Comment Density:</strong> المثالي <strong>10%–25%</strong>.<br/><strong>Halstead:</strong> لا عتبة صناعية موحدة.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-amber-800 border border-slate-200">CK Metrics Suite (6)</td>
+                <td class="p-2.5 border border-slate-200"><strong>WMC:</strong> تعقيد/عدد دوال الفئة | <strong>DIT:</strong> عمق الأسلاف | <strong>NOC:</strong> الأبناء المباشرون | <strong>CBO:</strong> الفئات التي تعتمد عليها | <strong>RFC:</strong> دوالها + الدوال المستدعاة منها | <strong>LCOM:</strong> ضعف التماسك.</td>
+                <td class="p-2.5 border border-slate-200 code-font" dir="ltr">WMC ≤ 20 | DIT ≤ 6 | NOC ≤ 6 | CBO ≤ 10 | RFC ≤ 100 | LCOM ≤ 0.3 (NASA) or ≤ 0.5</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-rose-800 border border-slate-200">Maintainability Index</td>
+                <td class="p-2.5 border border-slate-200">مقياس مركّب (0–100) يجمع HV وCC وLOC (يظهر في Visual Studio).</td>
+                <td class="p-2.5 border border-slate-200"><strong>85–100:</strong> ممتاز | <strong>65–84:</strong> متوسط | <strong>&lt; 65:</strong> ضعيف | <strong>&lt; 50:</strong> سيئ جداً (Spaghetti code). الموصى به: <strong>MI ≥ 70–80</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION B: 6 GRADED PAPER-AND-PENCIL EXERCISES -->
+      <div class="space-y-4">
+        <!-- Exercise 1 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 1</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">استخراج Basic Blocks ورسم الـ CFG وحساب Cyclomatic Complexity</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">متوسط</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            تأمّل الدالة التالية. <strong>على دفترك:</strong> (1) قسّم الجمل إلى كتل أساسية (<code>Basic Blocks</code>)، (2) ارسم مخطط تدفق التحكم (<code>CFG</code>) وحدّد عدد العقد <code>n</code> والحواف <code>e</code> وعقد الخروج <code>p</code>، (3) احسب <code>V(F) = e - n + 2p</code>.
+          </p>
+
+          <pre class="p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs code-font overflow-x-auto" dir="ltr">void compute(int x, int y) {
+  int res = 0;
+  if (x > 0) {
+    res = x + y;
+  } else {
+    res = y - x;
+  }
+  if (res > 10) {
+    print("Large");
+  }
+  return;
+}</pre>
+
+          <div>
+            <button type="button" onclick="toggleDrill10('d10-sol-1', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">اكشف الحل خطوة بخطوة</button>
+          </div>
+
+          <div id="d10-sol-1" class="drill10-sol hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي:</div>
+              <ol class="list-decimal pr-5 space-y-1">
+                <li><strong>الكتل الأساسية (6 عقد):</strong> <span class="code-font">B0</span>: <code>int res = 0; if (x &gt; 0)</code> | <span class="code-font">B1</span>: <code>res = x + y;</code> | <span class="code-font">B2</span>: <code>res = y - x;</code> | <span class="code-font">B3</span>: <code>if (res &gt; 10)</code> | <span class="code-font">B4</span>: <code>print("Large");</code> | <span class="code-font">B5</span>: <code>return;</code>.</li>
+                <li><strong>الحواف (7 حواف):</strong> <span class="code-font" dir="ltr">B0→B1, B0→B2, B1→B3, B2→B3, B3→B4, B3→B5, B4→B5</span>.</li>
+                <li><strong>الحساب:</strong> <span class="code-font font-bold" dir="ltr">n = 6, e = 7, p = 1 ⇒ V(F) = 7 - 6 + 2(1) = 3</span> (ويطابق عدد عقد القرار 2 + 1 = 3).</li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> إذا أعاد المبرمج كتابة <code>if</code> متداخل إلى <strong>Guard Clause</strong> (مثل Q17 في اختبار 2025)، فعدد نقاط القرار لا يتغير فتبقى <code>V(F)</code> <strong>كما هي تماماً</strong> رغم تحسّن القراءة!
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 2 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 2</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">100% Statement Coverage بدون 100% Branch Coverage</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">متوسط</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            تأمّل الدالة التالية. <strong>على دفترك:</strong> (1) صمّم مجموعة اختبار من <strong>حالة واحدة فقط</strong> تحقق <strong>100% Statement Coverage</strong> واذكر نسبة الـ Branch Coverage التي تحققها، (2) صمّم أصغر مجموعة اختبار تحقق <strong>100% Branch Coverage</strong>.
+          </p>
+
+          <pre class="p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs code-font overflow-x-auto" dir="ltr">void adjust(int a, int b) {
+  if (a < 0) {
+    a = -a;
+  }
+  if (a > b) {
+    print("A wins");
+  }
+}</pre>
+
+          <div>
+            <button type="button" onclick="toggleDrill10('d10-sol-2', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">اكشف الحل خطوة بخطوة</button>
+          </div>
+
+          <div id="d10-sol-2" class="drill10-sol hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي:</div>
+              <ol class="list-decimal pr-5 space-y-1">
+                <li><strong>100% Statement بحالة واحدة:</strong> مثلاً <span class="code-font font-bold" dir="ltr">(a = -5, b = 2)</span> ← الشرط الأول <code>True</code> (يصبح <code>a = 5</code>)، والشرط الثاني <code>5 &gt; 2</code> يكون <code>True</code> (يطبع <code>"A wins"</code>). هكذا نُفّذت كل الجمل، لكننا غطينا <strong>فرعين فقط من أصل 4 فروع</strong> (Branch Coverage = <strong>50%</strong>؛ فرعا <code>False</code> لم يُختبرا).</li>
+                <li><strong>100% Branch بحالتين فقط:</strong> <span class="code-font font-bold" dir="ltr">T = { (-5, 2), (1, 10) }</span> ← الحالة الأولى تغطي <code>(T, T)</code> والحالة الثانية تغطي <code>(F, F)</code>، فتُقطع كل الفروع الأربعة (100% Branch و 100% Statement).</li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> عند وجود <code>if</code> بدون <code>else</code>، لا تنسَ أن للـ <code>if</code> <strong>فرعين</strong> (True و False) حتى لو لم يُكتب <code>else</code>! ولذلك قد تتحقق 100% Statement بحالة واحدة بينما تكون Branch 50% فقط.
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 3 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 3</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">تغطية المسارات (Path Coverage) والمسارات المستحيلة (Infeasible Paths)</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">متوسط – متقدم</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            في برنامج تقييم الدرجات من المحاضرة 10:
+            <span class="code-font" dir="ltr">A: Input(score) → B: if (score &lt; 45) → C: print("Fail") | D: print("Pass") → E: if (score &gt; 80) → F: print("Distinction") → G: End</span>.
+            <br/><strong>على دفترك:</strong> (1) اكتب المسارات النظرية الأربعة من <code>A</code> إلى <code>G</code>، (2) حدّد أيُّ مسار يُعد <strong>Infeasible Path</strong> ولماذا، (3) مجموعة الاختبار <code>T = {40, 90}</code> تحقق 100% Statement و100% Branch — ما المسار الممكن الذي <strong>لم</strong> تغطِّه <code>T</code>؟ وما القيمة التي تغطّيه؟
+          </p>
+
+          <div>
+            <button type="button" onclick="toggleDrill10('d10-sol-3', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">اكشف الحل خطوة بخطوة</button>
+          </div>
+
+          <div id="d10-sol-3" class="drill10-sol hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي:</div>
+              <ol class="list-decimal pr-5 space-y-1">
+                <li><strong>المسارات الأربعة النظرية:</strong> <span class="code-font" dir="ltr">ABCEG</span>، <span class="code-font" dir="ltr">ABCEFG</span>، <span class="code-font" dir="ltr">ABDEG</span>، <span class="code-font" dir="ltr">ABDEFG</span>.</li>
+                <li><strong>المسار المستحيل (Infeasible):</strong> <span class="code-font font-bold" dir="ltr">ABCEFG</span> لأنه لا توجد أي قيمة للمتغير <code>score</code> تكون <code>&lt; 45</code> و<code>&gt; 80</code> في وقت واحد.</li>
+                <li><strong>تحليل <code>T = {40, 90}</code>:</strong> المدخل <code>40</code> يسلك <code>ABCEG</code>، والمدخل <code>90</code> يسلك <code>ABDEFG</code> (فتتحقق 100% Statement و100% Branch)، لكن المسار الممكن <strong><code>ABDEG</code></strong> (ناجح بدون امتياز) لم يُغطَّ؛ ونغطيه مثلاً بالقيمة <code>score = 60</code>.</li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> يسأل الدكتور في الاختياري: هل تحقق 100% Branch Coverage تغطية كل المسارات الممكنة (100% Path Coverage)؟ الجواب <strong>لا</strong> — فمثال <code>{40, 90}</code> يغطي كل الجمل والفروع ويفوّت المسار <code>ABDEG</code>!
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 4 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 4</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">فخ الشرط المركّب: Branch vs Condition vs Multiple Condition</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">مخادع جداً</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            للكود: <span class="code-font font-bold" dir="ltr">if (x &lt; 0 || y &lt; x) { y = -y; x = -x; } z = x;</span>
+            لديك ثلاث مجموعات اختبار:
+            <span class="code-font font-bold" dir="ltr">T1 = { (-1, 1), (1, 1) }</span> |
+            <span class="code-font font-bold" dir="ltr">T2 = { (-1, 1), (1, 0) }</span> |
+            <span class="code-font font-bold" dir="ltr">T3 = { (-1, -2), (1, 1) }</span>.
+            <br/><strong>على دفترك:</strong> احسب جدول الحقيقة لقيمة <code>term1 (x&lt;0)</code> و<code>term2 (y&lt;x)</code> والفرع النهائي لكل مجموعة، وحدّد بدقة لكل مجموعة هل تحقق <strong>Branch</strong>، و<strong>Condition</strong>، و<strong>Multiple Condition</strong>؟
+          </p>
+
+          <div>
+            <button type="button" onclick="toggleDrill10('d10-sol-4', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">اكشف الحل خطوة بخطوة</button>
+          </div>
+
+          <div id="d10-sol-4" class="drill10-sol hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-2">
+              <div class="font-extrabold text-emerald-800">✅ جدول التحليل الكامل (مطابق لشريحة المحاضرة 10):</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-center border-collapse bg-white rounded-lg overflow-hidden">
+                  <thead>
+                    <tr class="bg-emerald-100 text-emerald-950">
+                      <th class="p-2 border border-emerald-200">المجموعة</th>
+                      <th class="p-2 border border-emerald-200" dir="ltr">(term1, term2) → Branch</th>
+                      <th class="p-2 border border-emerald-200">Branch</th>
+                      <th class="p-2 border border-emerald-200">Condition</th>
+                      <th class="p-2 border border-emerald-200">Multiple Cond.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border border-emerald-200 font-bold code-font">T1</td>
+                      <td class="p-2 border border-emerald-200 code-font" dir="ltr">(-1,1): (T,F)→T | (1,1): (F,F)→F</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-emerald-700">✓ 100%</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-rose-700">✗ (term2 لم يأخذ T)</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-rose-700">✗</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-emerald-200 font-bold code-font">T2</td>
+                      <td class="p-2 border border-emerald-200 code-font" dir="ltr">(-1,1): (T,F)→T | (1,0): (F,T)→T</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-rose-700">✗ (فرع F مفقود!)</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-rose-700">✗ (بسبب فشل Branch!)</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-rose-700">✗</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-emerald-200 font-bold code-font">T3</td>
+                      <td class="p-2 border border-emerald-200 code-font" dir="ltr">(-1,-2): (T,T)→T | (1,1): (F,F)→F</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-emerald-700">✓ 100%</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-emerald-700">✓ 100%</td>
+                      <td class="p-2 border border-emerald-200 font-bold text-rose-700">✗ (ينقص TF و FT)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>ولتحقيق <strong>Multiple Condition Coverage</strong> نحتاج جميع التوليفات الأربع (<code>TT, TF, FT, FF</code>)، أي 4 حالات اختبار مثل <code>(-1,-2), (-1,1), (1,0), (1,1)</code>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> أعنف فخ في المحاضرة 10 هو <strong><code>T2</code></strong>! يرى الطالب أن <code>term1</code> أخذ <code>T,F</code> و<code>term2</code> أخذ <code>F,T</code> فيظن أن Condition Coverage تحققت — لكن وفق تعريف المحاضرة 10 (Part 1 + Part 2)، <strong>Condition Coverage تشترط Branch Coverage أولاً</strong>، وبما أن الفرع <code>False</code> لم يُنفَّذ فتفشل!
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 5 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 5</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">حساب V(F) واستخراج المسارات الأساسية من رسم CFG ذي حلقة</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">متوسط – متقدم</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            تأمّل مخطط الـ CFG أدناه (العقدة 1 بداية، والعقدة 8 خروج وحيدة <code>p = 1</code>). <strong>على دفترك:</strong> (1) عدّ العقد <code>n</code> والحواف <code>e</code> بدقة، (2) احسب <code>V(F) = e - n + 2p</code>، (3) اكتب مجموعة المسارات المستقلة الأساسية (Basis Path Set).
+          </p>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center" dir="ltr">
+            <svg viewBox="0 0 470 155" class="w-full max-w-md h-auto">
+              <defs>
+                <marker id="d10-cfg-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+                </marker>
+              </defs>
+              <!-- Edges (10 edges): 1->2, 2->3, 2->5, 3->4, 4->2(loop), 5->6, 5->7, 6->8, 7->8, 3->5 -->
+              <line x1="48" y1="78" x2="84" y2="78" stroke="#0284c7" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <line x1="112" y1="78" x2="152" y2="78" stroke="#0284c7" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <line x1="180" y1="78" x2="220" y2="78" stroke="#0284c7" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <path d="M 234 92 Q 165 142 104 92" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <path d="M 106 64 Q 195 10 286 64" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <path d="M 176 66 Q 230 34 282 68" fill="none" stroke="#6366f1" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <line x1="308" y1="68" x2="352" y2="38" stroke="#0284c7" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <line x1="308" y1="88" x2="352" y2="118" stroke="#0284c7" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <line x1="378" y1="38" x2="418" y2="68" stroke="#0284c7" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+              <line x1="378" y1="118" x2="418" y2="88" stroke="#0284c7" stroke-width="1.8" marker-end="url(#d10-cfg-arr)"/>
+
+              <g font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Fira Code, monospace">
+                <circle cx="34" cy="78" r="14" fill="#ef4444"/><text x="34" y="82">1</text>
+                <circle cx="98" cy="78" r="14" fill="#4f46e5"/><text x="98" y="82">2</text>
+                <circle cx="166" cy="78" r="14" fill="#4f46e5"/><text x="166" y="82">3</text>
+                <circle cx="234" cy="78" r="14" fill="#475569"/><text x="234" y="82">4</text>
+                <circle cx="296" cy="78" r="14" fill="#4f46e5"/><text x="296" y="82">5</text>
+                <circle cx="365" cy="32" r="14" fill="#475569"/><text x="365" y="36">6</text>
+                <circle cx="365" cy="124" r="14" fill="#475569"/><text x="365" y="128">7</text>
+                <circle cx="430" cy="78" r="14" fill="#0ea5e9"/><text x="430" y="82">8</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDrill10('d10-sol-5', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">اكشف الحل خطوة بخطوة</button>
+          </div>
+
+          <div id="d10-sol-5" class="drill10-sol hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي:</div>
+              <ol class="list-decimal pr-5 space-y-1">
+                <li><strong>العدّ:</strong> عدد العقد <code>n = 8</code>، عدد الحواف <code>e = 10</code> (لا تنسَ حافة الرجوع <code>4→2</code> وحافتي الخروج <code>2→5</code> و<code>3→5</code>)، وعقد الخروج <code>p = 1</code>.</li>
+                <li><strong>الحساب:</strong> <span class="code-font font-bold" dir="ltr">V(F) = 10 - 8 + 2(1) = 4</span> (ويطابق وجود 3 عقد قرار ثنائية <code>2, 3, 5</code> ⇒ <code>3 + 1 = 4</code>).</li>
+                <li><strong>4 مسارات أساسية مستقلة:</strong>
+                  <span class="code-font" dir="ltr">1-2-5-6-8</span> |
+                  <span class="code-font" dir="ltr">1-2-5-7-8</span> |
+                  <span class="code-font" dir="ltr">1-2-3-5-6-8</span> |
+                  <span class="code-font" dir="ltr">1-2-3-4-2-5-6-8</span>.
+                </li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> الخطأ الأكثر شيوعاً عند عدّ الحواف من الرسم هو نسيان <strong>حافة الرجوع للحلقة</strong> أو احتساب <code>p = 2</code> (بداية + نهاية)؛ تذكّر أن <code>p</code> في معادلة المحاضرة 10 هي <strong>عدد عقد الخروج (exit nodes) فقط</strong>!
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 6 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 6</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">تدقيق تقرير مقاييس الجودة (CK Metrics + MI + Structured Metrics)</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">مخادع</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            أنتج فحص الكود الساكن التقرير التالي لفئة <code>BillingEngine</code>:
+            <span class="code-font font-bold" dir="ltr">LOC = 620 | CC = 24 | Comment Density = 4% | WMC = 18 | DIT = 7 | NOC = 4 | CBO = 14 | RFC = 115 | LCOM = 0.72 | MI = 44</span>.
+            <br/><strong>على دفترك:</strong> (1) حدّد جميع المقاييس التي <strong>تجاوزت العتبة الموصى بها</strong> في المحاضرة 10 واكتب العتبة الصحيحة بجانب كل منها، (2) فسّر دلالة كل من <code>DIT = 7</code> و<code>CBO = 14</code> و<code>RFC = 115</code> و<code>MI = 44</code>.
+          </p>
+
+          <div>
+            <button type="button" onclick="toggleDrill10('d10-sol-6', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">اكشف الحل خطوة بخطوة</button>
+          </div>
+
+          <div id="d10-sol-6" class="drill10-sol hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ التدقيق النموذجي:</div>
+              <ul class="list-disc pr-5 space-y-1">
+                <li><strong>المقاييس السليمة فقط:</strong> <code>WMC = 18</code> (≤ 20) و<code>NOC = 4</code> (≤ 6).</li>
+                <li><strong>المقاييس المخالفة للعتبات (8 مقاييس):</strong>
+                  <ul class="list-disc pr-5 mt-1 space-y-0.5">
+                    <li><code>LOC = 620</code> (يتجاوز علم SonarQube وهو 500 LOC للفئة).</li>
+                    <li><code>CC = 24</code> (فوق 20 = خطير وعرضة للأخطاء؛ الجيد &lt; 10).</li>
+                    <li><code>Comment Density = 4%</code> (أقل من النطاق المثالي <strong>10%–25%</strong>).</li>
+                    <li><code>DIT = 7</code> (تجاوز ≤ 6؛ أي أن الفئة عميقة جداً في شجرة الوراثة وفوقها 7 مستويات أسلاف).</li>
+                    <li><code>CBO = 14</code> (تجاوز ≤ 10؛ الفئة مرتبطة بـ 14 فئة مختلفة = اقتران مرتفع).</li>
+                    <li><code>RFC = 115</code> (تجاوز ≤ 100؛ مجموع دوال الفئة + الدوال التي تستدعيها استجابةً لرسالة ضخم جداً).</li>
+                    <li><code>LCOM = 0.72</code> (تجاوز ≤ 0.3 NASA و ≤ 0.5 Li &amp; Henry؛ ضعف شديد في تماسك الدوال).</li>
+                    <li><code>MI = 44</code> (أقل من 50 = <strong>Very Poor / Spaghetti code</strong> ويجب Refactoring؛ الموصى به ≥ 70–80).</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> يحب الدكاترة الخلط بين <strong>DIT</strong> (عدد الأسلاف للأعلى) و<strong>NOC</strong> (عدد الأبناء المباشرين للأسفل)، وبين <strong>WMC</strong> (دوال الفئة نفسها فقط) و<strong>RFC</strong> (دوال الفئة + الدوال المستدعاة منها).
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
   </main>
@@ -1656,6 +2042,38 @@
 
     document.getElementById('btnResetQuiz').addEventListener('click', () => {
       quizAnswers = {}; renderQuiz(); showToast('تمت إعادة ضبط الاختبار');
+    });
+
+    /* ============================================================================
+       5B. TAB 6: PAPER & PENCIL DRILLS TOGGLE HELPERS
+       ============================================================================ */
+    function toggleDrill10(id, btn) {
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      const isHidden = panel.classList.toggle('hidden');
+      if (btn) {
+        btn.textContent = isHidden ? 'اكشف الحل خطوة بخطوة' : 'إخفاء الحل';
+        btn.classList.toggle('bg-indigo-600', isHidden);
+        btn.classList.toggle('hover:bg-indigo-700', isHidden);
+        btn.classList.toggle('bg-slate-700', !isHidden);
+        btn.classList.toggle('hover:bg-slate-800', !isHidden);
+      }
+    }
+
+    let allDrills10Open = false;
+    document.getElementById('btnToggleAllDrills10').addEventListener('click', () => {
+      allDrills10Open = !allDrills10Open;
+      document.querySelectorAll('#tab-paper .drill10-sol').forEach(panel => {
+        panel.classList.toggle('hidden', !allDrills10Open);
+        const btn = panel.previousElementSibling ? panel.previousElementSibling.querySelector('button') : null;
+        if (btn) {
+          btn.textContent = allDrills10Open ? 'إخفاء الحل' : 'اكشف الحل خطوة بخطوة';
+          btn.classList.toggle('bg-indigo-600', !allDrills10Open);
+          btn.classList.toggle('hover:bg-indigo-700', !allDrills10Open);
+          btn.classList.toggle('bg-slate-700', allDrills10Open);
+          btn.classList.toggle('hover:bg-slate-800', allDrills10Open);
+        }
+      });
     });
 
     /* ============================================================================

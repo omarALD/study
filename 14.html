@@ -58,7 +58,32 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 .n.done rect{fill:var(--oks);stroke:var(--ok)}.n.cur rect{fill:var(--was);stroke:var(--wa)}.n.stub rect{stroke-dasharray:5 3;stroke:var(--mu)}
 .q{margin:14px 0}.q .o{display:block;width:100%;text-align:start;margin:4px 0}
 .o.right{background:var(--oks);border-color:var(--ok)}.o.wrong{background:var(--ers);border-color:var(--er)}
-.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}.back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}.back-exam .qtag{font-size:.75rem;opacity:.85}</style></head>
+.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}.back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}.back-exam .qtag{font-size:.75rem;opacity:.85}
+.pp-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pp-lvl{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.pp-lvl.mid{background:var(--oks);color:var(--ok)}
+.pp-lvl.adv{background:var(--was);color:var(--wa)}
+.pp-lvl.tricky{background:var(--ers);color:var(--er)}
+.pp-tbl th{background:var(--prs);color:var(--pr);font-weight:700}
+.pp-tbl td{text-align:start;vertical-align:top}
+.pp-sol{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--ok)}
+.pp-sol.open{display:block}
+.pp-sol h4{margin:0 0 6px;color:var(--ok);font-size:.98rem}
+.pp-sol ol,.pp-sol ul{margin:4px 0;padding-inline-start:20px}
+.pp-trap{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--was);color:var(--tx);border-inline-start:4px solid var(--wa);font-size:.9rem}
+.pp-trap b{color:var(--wa)}
+.pp-svg{display:block;max-width:100%;height:auto;margin:10px auto;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:6px}
+.pp-svg rect,.pp-svg circle{fill:var(--card);stroke:var(--bd);stroke-width:1.6}
+.pp-svg rect.hi{fill:var(--prs);stroke:var(--pr);stroke-width:2}
+.pp-svg rect.okb{fill:var(--oks);stroke:var(--ok);stroke-width:1.8}
+.pp-svg rect.warn{fill:var(--was);stroke:var(--wa);stroke-width:1.8}
+.pp-svg rect.crit{fill:var(--ers);stroke:var(--er);stroke-width:2}
+.pp-svg line,.pp-svg path{stroke:var(--mu);stroke-width:1.8;fill:none}
+.pp-svg line.pr{stroke:var(--pr);stroke-width:2}
+.pp-svg text{font-family:Cairo,system-ui,sans-serif;fill:var(--tx)}
+.pp-svg text.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;direction:ltr}
+.pp-svg text.ttl{font-weight:800;font-size:12.5px}
+.pp-svg text.mu{fill:var(--mu);font-size:11px}</style></head>
 <body>
 <header>
 <div class="hdr-row">
@@ -121,11 +146,430 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 <section id="s4">
 <div class="card"><h2>اختبر نفسك</h2><div id="quiz"></div><div class="box" id="score" style="display:none"></div></div>
 </section>
+
+<section id="s5">
+<div class="card">
+<h2>📋 خريطة المقارنات السريعة للدفتر</h2>
+<p class="mu">ملخص صفحة واحدة يجمع أدق الفروقات والقوانين والرموز التي يكثر الخلط بينها في المحاضرة 14 (CMPS 310 — تخطيط المشاريع).</p>
+<div class="scroll">
+<table class="pp-tbl">
+<thead>
+<tr><th>المقارنة الحاسمة</th><th>الطرف الأول</th><th>الطرف الثاني</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>أسئلة خطة المشروع الثلاثة</b></td>
+<td><b>How divided?</b> ← <code>WBS</code><br><b>When carried out?</b> ← <code>Gantt Chart</code> (Activity Bar Chart)</td>
+<td><b>Who does what?</b> ← <code>Staff Allocation Chart</code> / <code>Linear Responsibility Chart (LRC)</code>.</td>
+</tr>
+<tr>
+<td><b>أنواع WBS الثلاثة</b></td>
+<td><b>Process-based</b> (activity-oriented): تحليل، تصميم، تنفيذ، اختبار — يستخدمه <b>مدير المشروع (Project Manager)</b>.</td>
+<td><b>Product-based</b> (entity-oriented): قاعدة بيانات، واجهة، محرك مالي — يستخدمه <b>مدير الهندسة (Engineering Manager)</b>.<br><b>Hybrid:</b> مراحل بالأعلى وتحتها المكونات (المبرر: <i>processes produce products</i>).</td>
+</tr>
+<tr>
+<td><b>Activity مقابل Task</b></td>
+<td><b>Activity:</b> وحدة عمل كبرى بتواريخ دقيقة، تتكون من مهام، وتنتهي بـ <b>Milestone</b>.</td>
+<td><b>Task:</b> أصغر وحدة عمل خاضعة للإدارة؛ صغيرة للتتبع الدقيق و<b>كبيرة بما يكفي لتجنّب الإدارة المجهرية (Micro-management)</b>.</td>
+</tr>
+<tr>
+<td><b>Effort مقابل Duration</b></td>
+<td><b>Effort &lt; Duration:</b> الأشخاص المخصّصون <b>لا يعملون بدوام كامل</b> على المهمة.</td>
+<td><b>Effort &gt; Duration:</b> <b>عدة أعضاء</b> يعملون على المهمة في الوقت نفسه (المتوسط = <code>Effort / Duration</code>).</td>
+</tr>
+<tr>
+<td><b>Critical Path مقابل Noncritical</b></td>
+<td><b>Critical Path:</b> <b>أطول</b> مسار في المخطط، يحدد <b>أقل زمن</b> للمشروع، <code>Slack = 0</code>، وأي تأخير فيه يؤخر المشروع.</td>
+<td><b>Noncritical Path:</b> يمكن تأخيره بحد أقصى يساوي الـ <b>Slack</b> دون تأخير تاريخ انتهاء المشروع.</td>
+</tr>
+<tr>
+<td><b>AoA مقابل AoN</b></td>
+<td><b>AoA (Activity on Arrow):</b> السهم = النشاط، الدائرة = نقطة الالتقاء/الاعتماد. يحتاج <b>Dummy</b> (0 وقت، 0 موارد).</td>
+<td><b>AoN (Activity on Node):</b> الصندوق = النشاط، السهم = الاعتماد. الأشهر اليوم (MS Project) و<b>لا يحتاج Dummy</b>. الموارد لا تُعرض فيه بل في Gantt.</td>
+</tr>
+<tr>
+<td><b>غرضا الـ Dummy + PERT</b></td>
+<td><b>1. Grammatical:</b> منع سهمَين من مشاركة نفس البداية والنهاية.<br><b>2. Logical:</b> إظهار اعتماد صحيح دون إنشاء اعتماديات خاطئة.</td>
+<td><b>PERT:</b> طُوّر أواخر الخمسينيات لبرنامج صواريخ <b>Polaris</b> (البحرية الأمريكية) للمشاريع الكبيرة ذات <b>عدم اليقين في المدد</b>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 style="margin:14px 0 6px;font-size:1.05rem">⚡ قوانين الحساب ورموز LRC الستة (لهامش الدفتر)</h3>
+<div class="scroll">
+<table class="pp-tbl">
+<thead>
+<tr><th>القانون / المفهوم</th><th>الصيغة / القاعدة الدقيقة</th><th>الاستخدام / التنبيه</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Forward Pass</b></td>
+<td><code class="ltr">ES = max(EF of predecessors)</code> (أو <code>0</code>) &nbsp;|&nbsp; <code class="ltr">EF = ES + Duration</code></td>
+<td>من اليسار لليمين؛ مدة المشروع = <code>max(EF)</code>.</td>
+</tr>
+<tr>
+<td><b>Backward Pass</b></td>
+<td><code class="ltr">LF = min(LS of successors)</code> &nbsp;|&nbsp; <code class="ltr">LS = LF − Duration</code></td>
+<td>من اليمين لليسار؛ المهام النهائية تأخذ <code>LF = Project Duration</code>.</td>
+</tr>
+<tr>
+<td><b>Slack (Float)</b></td>
+<td><code class="ltr">Slack = LF − EF = LS − ES</code></td>
+<td>إذا كان <code>Slack = 0</code> فالمهمة <b>حرجة (Critical)</b>.</td>
+</tr>
+<tr>
+<td><b>رموز LRC الستة</b></td>
+<td><b>P</b> Primary (مسؤول أساسي) · <b>S</b> Secondary (ثانوي) · <b>A</b> Approval (يعتمد ولا ينفّذ) · <b>R</b> Review (يراجع ويعلّق) · <b>O</b> Output (يستلم المخرج) · <b>I</b> Input (يمدّ بمدخلات)</td>
+<td>ربط <b>المهام بالأدوار</b> في <b>Project Initiation</b>؛ وربط <b>الأدوار بالأشخاص</b> في <b>Hiring / Initial Planning</b>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- Exercise 1 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 1: تحليل الجهد مقابل المدة (Person-Days) واختيار نوع WBS</h2>
+<span class="pp-lvl mid">متوسط</span>
+</div>
+<p>الجدول التالي مأخوذ من مثال Sommerville في المحاضرة 14 لخمس مهام برمجية. انقله إلى دفترك وأجب عن المطلوب:</p>
+<div class="scroll">
+<table class="pp-tbl">
+<thead><tr><th>المهمة</th><th>Effort (person-days)</th><th>Duration (days)</th><th>متوسط عدد الأشخاص</th><th>تفسير التخصيص</th></tr></thead>
+<tbody>
+<tr><td><b>T1</b></td><td>15</td><td>10</td><td>؟</td><td>؟</td></tr>
+<tr><td><b>T2</b></td><td>8</td><td>15</td><td>؟</td><td>؟</td></tr>
+<tr><td><b>T4</b></td><td>5</td><td>10</td><td>؟</td><td>؟</td></tr>
+<tr><td><b>T8</b></td><td>75</td><td>25</td><td>؟</td><td>؟</td></tr>
+<tr><td><b>T11</b></td><td>10</td><td>10</td><td>؟</td><td>؟</td></tr>
+</tbody>
+</table>
+</div>
+<ol style="margin:8px 0;padding-inline-start:20px">
+<li>أكمل عمود <b>متوسط عدد الأشخاص</b> وعمود <b>تفسير التخصيص</b> لكل مهمة (دوام جزئي / شخص واحد كامل / عدة أعضاء بالتوازي).</li>
+<li>طلب كل من <b>مدير المشروع (Project Manager)</b> و<b>مدير الهندسة (Engineering Manager)</b> إعداد WBS للمشروع؛ ما النوع الذي يختاره كل منهما عادةً؟ وما الاسم البديل لكل نوع؟</li>
+<li>متى نتوقف عن تجزئة العمل داخل WBS؟ ولماذا يجب ألا تكون الـ Task أصغر من اللازم؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="l14-sol1">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="l14-sol1">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>حساب التخصيص (<code>Effort / Duration</code>):</b>
+<ul>
+<li><b>T1:</b> <code>15 / 10 = 1.5</code> شخص ← الجهد &gt; المدة ← <b>عدة أعضاء يعملون عليها في نفس الوقت</b>.</li>
+<li><b>T2:</b> <code>8 / 15 ≈ 0.53</code> شخص ← الجهد &lt; المدة ← <b>الأشخاص المخصّصون لا يعملون بدوام كامل عليها</b>.</li>
+<li><b>T4:</b> <code>5 / 10 = 0.5</code> شخص ← الجهد &lt; المدة ← <b>عمل غير متفرغ (Not full-time)</b>.</li>
+<li><b>T8:</b> <code>75 / 25 = 3</code> أشخاص ← الجهد &gt; المدة ← <b>3 أعضاء يعملون بالتوازي</b>.</li>
+<li><b>T11:</b> <code>10 / 10 = 1</code> شخص ← <b>شخص واحد بدوام كامل</b>.</li>
+</ul>
+</li>
+<li><b>نوع WBS حسب الدور:</b>
+<ul>
+<li><b>مدير المشروع (Project Manager):</b> يستخدم <b>Process-based WBS</b> (ويُسمى <b>activity-oriented</b>، مثل: تحليل، تصميم، تنفيذ، اختبار).</li>
+<li><b>مدير الهندسة (Engineering Manager):</b> يستخدم <b>Product-based WBS</b> (ويُسمى <b>entity-oriented</b>، مثل: قاعدة البيانات، الواجهة، محرك القواعد).</li>
+</ul>
+</li>
+<li><b>شرط إيقاف التجزئة:</b> نواصل التجزئة حتى تصبح كل مهمة ذرّية (<b>atomic</b>)، يمكن تقدير مدتها بدقة معقولة، وينفّذها <b>شخص واحد</b>. ويجب أن تكون كبيرة بما يكفي <b>لتجنّب الإدارة المجهرية (Micro-management)</b>، مع التركيز على <b>ماذا (What)</b> يُنجز لا <b>كيف (How)</b>.</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يظن كثير من الطلاب أن كون <code>Effort &lt; Duration</code> يعني وجود خطأ في التقدير أو عملاً إضافياً، بينما الصحيح في المحاضرة أنه يدل على أن <b>المكلّفين بالمهمة لا يعملون عليها بدوام كامل</b>.</div>
+</div>
+
+<!-- Exercise 2 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 2: إيجاد المسار الحرج يدوياً وحساب ES / EF / LS / LF / Slack</h2>
+<span class="pp-lvl mid">متوسط</span>
+</div>
+<p>أمامك مخطط شبكي (AoN) لمشروع مكوّن من 6 أنشطة (المدد بالأيام). ارسمه على دفترك وحل المطلوب يدوياً:</p>
+<svg class="pp-svg" viewBox="0 0 580 175" width="580" role="img" aria-label="6-task AoN network">
+<defs><marker id="p14a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="var(--pr)"/></marker></defs>
+<rect x="10" y="68" width="56" height="36" rx="8"/><text class="ttl" x="38" y="91" text-anchor="middle">Start</text>
+<rect class="hi" x="105" y="22" width="76" height="38" rx="8"/><text class="ttl" x="143" y="46" text-anchor="middle">A (4d)</text>
+<rect x="235" y="10" width="76" height="36" rx="8"/><text class="ttl" x="273" y="33" text-anchor="middle">B (5d)</text>
+<rect x="235" y="64" width="76" height="36" rx="8"/><text class="ttl" x="273" y="87" text-anchor="middle">C (2d)</text>
+<rect class="hi" x="365" y="36" width="76" height="38" rx="8"/><text class="ttl" x="403" y="60" text-anchor="middle">E (3d)</text>
+<rect x="155" y="122" width="76" height="36" rx="8"/><text class="ttl" x="193" y="145" text-anchor="middle">D (6d)</text>
+<rect x="315" y="122" width="76" height="36" rx="8"/><text class="ttl" x="353" y="145" text-anchor="middle">F (4d)</text>
+<rect x="498" y="68" width="66" height="36" rx="8"/><text class="ttl" x="531" y="91" text-anchor="middle">Finish</text>
+
+<line class="pr" x1="66" y1="80" x2="103" y2="45" marker-end="url(#p14a)"/>
+<line class="pr" x1="66" y1="92" x2="153" y2="138" marker-end="url(#p14a)"/>
+<line class="pr" x1="181" y1="36" x2="233" y2="28" marker-end="url(#p14a)"/>
+<line class="pr" x1="181" y1="48" x2="233" y2="78" marker-end="url(#p14a)"/>
+<line class="pr" x1="311" y1="28" x2="363" y2="48" marker-end="url(#p14a)"/>
+<line class="pr" x1="311" y1="82" x2="363" y2="62" marker-end="url(#p14a)"/>
+<line class="pr" x1="231" y1="140" x2="313" y2="140" marker-end="url(#p14a)"/>
+<line class="pr" x1="441" y1="56" x2="496" y2="82" marker-end="url(#p14a)"/>
+<line class="pr" x1="391" y1="140" x2="496" y2="92" marker-end="url(#p14a)"/>
+</svg>
+<ol style="margin:6px 0;padding-inline-start:20px">
+<li>استخرج <b>جميع المسارات</b> من <code>Start</code> إلى <code>Finish</code> واحسب مدة كل مسار لتحديد <b>المسار الحرج</b> وأقل زمن ممكن لإنهاء المشروع.</li>
+<li>نفّذ <b>Forward Pass</b> و<b>Backward Pass</b> على دفترك لحساب قيم <code>(ES, EF, LS, LF, Slack)</code> للأنشطة الثلاثة غير الحرجة <code>C</code> و<code>D</code> و<code>F</code>.</li>
+<li><b>تحليل التأخير:</b> إذا تأخر النشاط <code>C</code> بمقدار <b>4 أيام</b>، هل يتأخر المشروع؟ وكم تصبح مدته الجديدة؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="l14-sol2">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="l14-sol2">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>جميع المسارات من Start إلى Finish:</b>
+<ul>
+<li>المسار 1: <code>A(4) → B(5) → E(3)</code> = <b>12 يوماً ← المسار الحرج (الأطول)</b>.</li>
+<li>المسار 2: <code>A(4) → C(2) → E(3)</code> = 9 أيام.</li>
+<li>المسار 3: <code>D(6) → F(4)</code> = 10 أيام.</li>
+<li>إذن أقل زمن ممكن لإنجاز المشروع = <b>12 يوماً</b>.</li>
+</ul>
+</li>
+<li><b>جدول ES / EF / LS / LF / Slack للأنشطة غير الحرجة:</b>
+<ul>
+<li><b>C (2d):</b> <code>ES = EF(A) = 4</code>، <code>EF = 6</code> | <code>LF = LS(E) = 9</code>، <code>LS = 7</code> ← <b>Slack = 9 − 6 = 3 أيام</b>.</li>
+<li><b>D (6d):</b> <code>ES = 0</code>، <code>EF = 6</code> | <code>LF = LS(F) = 8</code>، <code>LS = 2</code> ← <b>Slack = 8 − 6 = يومان</b>.</li>
+<li><b>F (4d):</b> <code>ES = 6</code>، <code>EF = 10</code> | <code>LF = 12</code>، <code>LS = 8</code> ← <b>Slack = 12 − 10 = يومان</b>.</li>
+</ul>
+</li>
+<li><b>تأخير C بمقدار 4 أيام:</b> بما أن <code>Slack(C) = 3</code> أيام فقط، فإن التأخير يتجاوز السماحية بيوم واحد (<code>4 − 3 = 1</code>)، فتصبح مدة <code>C = 6</code> أيام وطول المسار <code>A→C→E = 4+6+3 = 13 يوماً</code>، وبالتالي <b>يتأخر المشروع يوماً واحداً</b> ويصبح المسار <code>A→C→E</code> هو المسار الحرج الجديد!</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> أكثر خطأ شائع في الاختياري هو اختيار <b>"أقصر مسار (Shortest Path)"</b> كتعريف للمسار الحرج؛ تذكّر المعادلة الذهبية: المسار الحرج هو <b>أطول مسار (Longest Path)</b>، وهو الذي يحدد <b>أقل زمن ممكن (Minimum Time)</b> للمشروع.</div>
+</div>
+
+<!-- Exercise 3 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 3: رسم AoA مع Dummy Activity مقابل AoN (تمرين السلايد 494)</h2>
+<span class="pp-lvl adv">متوسط – متقدم</span>
+</div>
+<p>هذا هو التمرين التطبيقي المباشر في المحاضرة 14 على <b>Activity on Arrow (AoA)</b>. لديك الأنشطة <code>A, B, C, K, L, M</code> بالاعتماديات التالية:</p>
+<div class="box" style="margin-top:6px">
+• النشاط <b>K</b> يعتمد على <b>A و B</b>.<br>
+• النشاط <b>L</b> يعتمد على <b>B و C</b>.<br>
+• النشاط <b>M</b> يعتمد على <b>B فقط</b>.
+</div>
+<ol style="margin:8px 0;padding-inline-start:20px">
+<li>ارسم المخطط أولاً على دفترك بطريقة <b>AoN (Activity on Node)</b>.</li>
+<li>ارسم نفس الاعتماديات بطريقة <b>AoA (Activity on Arrow)</b> مستخدماً أقل عدد ممكن من <b>Dummy Activities</b>، وتأكّد أن <code>M</code> لا تعتمد بالخطأ على <code>A</code> أو <code>C</code>، وألا يتشارك سهمان نفس عقدتَي البداية والنهاية.</li>
+<li>ما هما <b>الغرضان (Two Purposes)</b> لاستخدام الـ Dummy في AoA؟ وأي غرض منهما طبّقناه هنا؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="l14-sol3">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="l14-sol3">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>في AoN:</b> نرسم 3 صناديق يساراً (<code>A, B, C</code>) و3 صناديق يميناً (<code>K, M, L</code>) ثم نصل الأسهم مباشرة: <code>A→K</code>، <code>B→K</code>، <code>B→M</code>، <code>B→L</code>، <code>C→L</code> (دون أي Dummy).</li>
+<li><b>في AoA (باستخدام 2 Dummy Arrows):</b> تخرج <code>A</code> إلى العقدة 2، و<code>B</code> إلى العقدة 3، و<code>C</code> إلى العقدة 4. نرسم سهمَين متقطعين (Dummy) من العقدة 3 إلى العقدة 2 ومن العقدة 3 إلى العقدة 4؛ عندها يخرج <code>K</code> من العقدة 2 (بعد A وB فقط)، و<code>M</code> من العقدة 3 (بعد B فقط)، و<code>L</code> من العقدة 4 (بعد B وC فقط):
+<svg class="pp-svg" viewBox="0 0 460 195" width="460" role="img" aria-label="AoA solution with 2 dummies">
+<defs><marker id="p14d" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="var(--tx)"/></marker></defs>
+<circle cx="42" cy="98" r="16"/><text class="ttl" x="42" y="103" text-anchor="middle">1</text>
+<circle cx="210" cy="34" r="16"/><text class="ttl" x="210" y="39" text-anchor="middle">2</text>
+<circle cx="210" cy="98" r="16"/><text class="ttl" x="210" y="103" text-anchor="middle">3</text>
+<circle cx="210" cy="162" r="16"/><text class="ttl" x="210" y="167" text-anchor="middle">4</text>
+<circle cx="410" cy="98" r="16"/><text class="ttl" x="410" y="103" text-anchor="middle">5</text>
+
+<line x1="56" y1="90" x2="194" y2="39" marker-end="url(#p14d)"/><text class="ttl" x="115" y="54">A</text>
+<line x1="58" y1="98" x2="192" y2="98" marker-end="url(#p14d)"/><text class="ttl" x="122" y="92">B</text>
+<line x1="56" y1="106" x2="194" y2="157" marker-end="url(#p14d)"/><text class="ttl" x="115" y="148">C</text>
+
+<line x1="210" y1="82" x2="210" y2="52" stroke-dasharray="5 3" marker-end="url(#p14d)"/><text class="mu" x="242" y="70">dummy</text>
+<line x1="210" y1="114" x2="210" y2="144" stroke-dasharray="5 3" marker-end="url(#p14d)"/><text class="mu" x="242" y="134">dummy</text>
+
+<line x1="226" y1="39" x2="395" y2="92" marker-end="url(#p14d)"/><text class="ttl" x="315" y="54">K</text>
+<line x1="226" y1="98" x2="392" y2="98" marker-end="url(#p14d)"/><text class="ttl" x="315" y="92">M</text>
+<line x1="226" y1="157" x2="395" y2="104" marker-end="url(#p14d)"/><text class="ttl" x="315" y="148">L</text>
+</svg>
+</li>
+<li><b>غرضا الـ Dummy Activity:</b>
+<ul>
+<li><b>1. الغرض النحوي (Grammatical purpose):</b> منع سهمَين من مشاركة نفس عقدة البداية ونفس عقدة النهاية.</li>
+<li><b>2. الغرض المنطقي (Logical purpose):</b> إظهار الاعتماديات الصحيحة بين الأنشطة دون خلق اعتماديات زائفة (وهو الغرض المستخدم هنا؛ ولا يستهلك الـ Dummy أي وقت أو موارد).</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يُطرح سؤال: "لماذا نحتاج Dummy في AoA ولا نحتاجه في AoN؟" — الخطأ الشائع هو الظن أن الـ Dummy مهمة سريعة بمدة قصيرة، بينما هو <b>عملية وهمية بصفر وقت وصفر موارد</b> تُستخدم لغرضين محددين فقط: <b>Grammatical</b> و<b>Logical</b>.</div>
+</div>
+
+<!-- Exercise 4 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 4: تحليل CPM الكامل بالصناديق الستة — مشروع التحقق (Project 1)</h2>
+<span class="pp-lvl adv">متقدم</span>
+</div>
+<p>الجدول أدناه يمثّل مشروع <b>Verification of a Computer System</b> من المحاضرة 14. استخدم قالب صندوق AoN ذا الخانات الست (<code>ES|D|EF</code> بالأعلى و<code>LS|Slack|LF</code> بالأسفل) لحله يدوياً على دفترك:</p>
+<div class="scroll">
+<table class="pp-tbl">
+<thead><tr><th>ID</th><th>النشاط (Activity)</th><th>Immediate Predecessor</th><th>Duration (Days)</th><th>Resource ID</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="ltr">Test Module A</td><td>none</td><td>4</td><td>5</td></tr>
+<tr><td>2</td><td class="ltr">Test Module B</td><td>1</td><td>6</td><td>5</td></tr>
+<tr><td>3</td><td class="ltr">Test Module C</td><td>none</td><td>7</td><td>10</td></tr>
+<tr><td>4</td><td class="ltr">Test Combined Modules</td><td>2, 3</td><td>4</td><td>15</td></tr>
+<tr><td>5</td><td class="ltr">Check User Documents</td><td>4</td><td>5</td><td>10</td></tr>
+<tr><td>6</td><td class="ltr">Print User Documents</td><td>5</td><td>2</td><td>5</td></tr>
+<tr><td>7</td><td class="ltr">Final Systems Check</td><td>4</td><td>9</td><td>5</td></tr>
+<tr><td>8</td><td class="ltr">Prepare Invoice</td><td>7</td><td>1</td><td>5</td></tr>
+<tr><td>9</td><td class="ltr">Ship to Customer</td><td>6, 7</td><td>2</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+<ol style="margin:8px 0;padding-inline-start:20px">
+<li>نفّذ <b>Forward Pass</b> و<b>Backward Pass</b> على دفترك لجميع المهام (1–9)، واستخرج <b>المدة الإجمالية للمشروع</b> و<b>المسار الحرج</b>.</li>
+<li>اكتب قيم <code>(ES, EF, LS, LF, Slack)</code> لكل من المهام <code>3</code> و<code>5</code> و<code>6</code> و<code>8</code>، ووضّح كيف حسبت <code>LF</code> للمهمة <code>4</code>.</li>
+<li>هل نُظهر عمود <code>Resource ID</code> داخل مخطط AoN؟ وأي مخطط نستخدمه لتمثيل الموارد المطلوبة للمهام؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="l14-sol4">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="l14-sol4">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>الجدول الكامل للقيم (مدة المشروع = 25 يوماً):</b>
+<div class="scroll">
+<table>
+<tr><th>ID</th><th>D</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Slack</th></tr>
+<tr class="hit"><td>1</td><td>4</td><td>0</td><td>4</td><td>0</td><td>4</td><td>0</td></tr>
+<tr class="hit"><td>2</td><td>6</td><td>4</td><td>10</td><td>4</td><td>10</td><td>0</td></tr>
+<tr><td>3</td><td>7</td><td>0</td><td>7</td><td>3</td><td>10</td><td><b>3</b></td></tr>
+<tr class="hit"><td>4</td><td>4</td><td>10</td><td>14</td><td>10</td><td>14</td><td>0</td></tr>
+<tr><td>5</td><td>5</td><td>14</td><td>19</td><td>16</td><td>21</td><td><b>2</b></td></tr>
+<tr><td>6</td><td>2</td><td>19</td><td>21</td><td>21</td><td>23</td><td><b>2</b></td></tr>
+<tr class="hit"><td>7</td><td>9</td><td>14</td><td>23</td><td>14</td><td>23</td><td>0</td></tr>
+<tr><td>8</td><td>1</td><td>23</td><td>24</td><td>24</td><td>25</td><td><b>1</b></td></tr>
+<tr class="hit"><td>9</td><td>2</td><td>23</td><td>25</td><td>23</td><td>25</td><td>0</td></tr>
+</table>
+</div>
+<p style="margin:6px 0"><b>المسار الحرج:</b> <code class="ltr">Start → 1 → 2 → 4 → 7 → 9 → Finish</code> (4 + 6 + 4 + 9 + 2 = <b>25 يوماً</b>).</p>
+</li>
+<li><b>حساب <code>LF</code> للمهمة 4:</b> للمهمة 4 لاحقان هما المهمة 5 (<code>LS = 16</code>) والمهمة 7 (<code>LS = 14</code>)؛ في Backward Pass نأخذ <b>الأصغر (min)</b>: <code>LF(4) = min(16, 14) = 14</code>.</li>
+<li><b>تمثيل الموارد:</b> نص المحاضرة صريح: <b>لا تظهر الموارد في مخطط AoN</b> (<i>Resources are not shown in the AoN diagram</i>)، ويمكننا رسم <b>Gantt Chart</b> لبيان الموارد المطلوبة لكل مهمة.</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> أكثر خطأ حسابي في الاختبار هو أخذ <code>max</code> بدلاً من <code>min</code> في الـ Backward Pass (مثلاً وضع <code>LF(4) = 16</code> بدلاً من <code>14</code>، أو وضع <code>LF(8) = 24</code> بدلاً من مدة المشروع <code>25</code> رغم أن 8 مهمة نهائية!).</div>
+</div>
+
+<!-- Exercise 5 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 5: قراءة Gantt Chart وتحليل تقليص المسار الحرج (What-If)</h2>
+<span class="pp-lvl adv">متقدم</span>
+</div>
+<p>تأمل مخطط <b>Gantt Chart</b> التالي لمشروع من 5 مهام (الزمن بالأسابيع) مع معلم <code>M1: Design Review</code>، ثم حل المطلوب على دفترك:</p>
+<svg class="pp-svg" viewBox="0 0 560 185" width="560" role="img" aria-label="Gantt Chart with Slack and Progress">
+<text class="mu" x="95" y="18">W1</text><text class="mu" x="150" y="18">W2</text><text class="mu" x="205" y="18">W3</text><text class="mu" x="260" y="18">W4</text><text class="mu" x="315" y="18">W5</text><text class="mu" x="370" y="18">W6</text><text class="mu" x="425" y="18">W7</text><text class="mu" x="480" y="18">W8</text>
+<line x1="75" y1="24" x2="520" y2="24"/>
+<text class="ttl" x="14" y="47">T1 (2w)</text>
+<rect class="crit" x="75" y="32" width="110" height="22" rx="5"/><text class="mu" x="130" y="47" text-anchor="middle">Critical</text>
+
+<text class="ttl" x="14" y="79">T2 (4w)</text>
+<rect class="crit" x="185" y="64" width="220" height="22" rx="5"/>
+<rect class="hi" x="185" y="64" width="110" height="22" rx="5"/><text class="ttl" x="240" y="79" text-anchor="middle">50% منجز</text>
+
+<text class="ttl" x="14" y="111">T3 (2w)</text>
+<rect class="hi" x="185" y="96" width="110" height="22" rx="5"/>
+<rect class="okb" x="295" y="96" width="55" height="22" rx="5" opacity="0.6"/><text class="mu" x="322" y="111" text-anchor="middle">Slack</text>
+
+<text class="ttl" x="14" y="143">T4 (1w)</text>
+<rect class="hi" x="295" y="128" width="55" height="22" rx="5"/>
+<rect class="okb" x="350" y="128" width="55" height="22" rx="5" opacity="0.6"/><text class="mu" x="377" y="143" text-anchor="middle">Slack</text>
+
+<text class="ttl" x="14" y="175">T5 (2w)</text>
+<rect class="crit" x="405" y="160" width="110" height="22" rx="5"/>
+<text class="mu" x="405" y="155" text-anchor="middle">◆ M1 (W6)</text>
+</svg>
+<p class="mu">الاعتماديات: <code>T2, T3</code> تعتمدان على <code>T1</code>؛ <code>T4</code> تعتمد على <code>T3</code>؛ <code>T5</code> تعتمد على <code>T2</code> و<code>T4</code>.</p>
+<ol style="margin:6px 0;padding-inline-start:20px">
+<li>ماذا يمثل طول الشريط في مخطط Gantt؟ وماذا يمثل التظليل الداخلي (<code>50%</code> على <code>T2</code>) والجزء الأخضر (<code>Slack</code> على <code>T3, T4</code>)؟</li>
+<li><b>اختبار التعديلات (كل حالة مستقلة عن الأخرى):</b> ما مدة المشروع الجديدة والمسار الحرج إذا:
+<ul>
+<li>(أ) قلّصنا مدة <code>T3</code> بمقدار أسبوع واحد (من 2 إلى 1)؟</li>
+<li>(ب) قلّصنا مدة <code>T2</code> بمقدار أسبوعين (من 4 إلى 2)؟</li>
+<li>(ج) تأخّرت <code>T4</code> بمقدار أسبوعين (لتصبح 3 أسابيع)؟</li>
+</ul>
+</li>
+<li>متى يُفضّل استخدام مخططات <b>PERT</b>؟ ومتى ولأي مشروع تاريخي طُوّرت؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="l14-sol5">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="l14-sol5">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>مكوّنات Gantt Chart:</b> طول الشريط يتناسب مع <b>مدة النشاط (Duration)</b>؛ والشريط الداخلي المظلل يتناسب مع <b>مقدار العمل المُنجز (Progress — هنا 50%)</b>؛ والجزء الأخضر يمثل <b>Slack Time</b> (أسبوع واحد) المسموح بالتأخير ضمنه مجاناً.</li>
+<li><b>تحليل الحالات الثلاث (الأصل: المسار الحرج <code>T1→T2→T5 = 8w</code>، المسار الموازي <code>T1→T3→T4→T5 = 7w</code>):</b>
+<ul>
+<li>(أ) تقليص <code>T3</code> (غير حرجة): <b>لا تتغير مدة المشروع (تبقى 8 أسابيع)</b> ويبقى المسار الحرج كما هو.</li>
+<li>(ب) تقليص <code>T2</code> بمقدار أسبوعين (4→2): يصبح <code>T1→T2→T5 = 2+2+2 = 6w</code>، لكن المسار الموازي <code>T1→T3→T4→T5</code> ما زال <b>7 أسابيع</b>! إذن تقصر المدة إلى <b>7 أسابيع فقط (وليس 6!)</b> ويتحوّل <code>T1→T3→T4→T5</code> إلى المسار الحرج الجديد.</li>
+<li>(ج) تأخير <code>T4</code> بمقدار أسبوعين (تجاوز الـ Slack بأسبوع): يصبح <code>T1→T3→T4→T5 = 9 أسابيع</code>، فيتأخر المشروع أسبوعاً وتصبح مدته <b>9 أسابيع</b>.</li>
+</ul>
+</li>
+<li><b>PERT:</b> طُوّرت أواخر الخمسينيات لدعم برنامج صواريخ <b>Polaris</b> للبحرية الأمريكية، وتُفيد في المشاريع الكبيرة والمعقدة التي يوجد فيها <b>عدم يقين (Uncertainties)</b> حول الوقت اللازم لإنجاز كل مهمة.</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> في سؤال تقليص مهمة حرجة مثل <code>T2</code> بأسبوعين، يقع معظم الطلاب في فخ طرح الرقم مباشرة (<code>8 − 2 = 6</code>) متجاهلين وجود مسار موازٍ طوله <b>7 أسابيع</b> يصبح هو الأطول ويوقف التقليص عند 7!</div>
+</div>
+
+<!-- Exercise 6 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 6: بناء مصفوفة المسؤوليات (LRC) وتمييز رموزها ومرحلتَي الربط</h2>
+<span class="pp-lvl tricky">مخادع</span>
+</div>
+<p>بناءً على وصف المسؤوليات التالي لمشروع برمجي، انقل الجدول إلى دفترك واملأ الخلايا بالرموز الدقيقة من المحاضرة (<code>P, S, A, R, O, I</code>):</p>
+<ul style="margin:6px 0;padding-inline-start:20px;font-size:.93rem">
+<li><b>Develop Plan:</b> مدير المشروع (PM) مسؤول أساسي، وقائد الفريق (TL) يمدّ بمدخلات، بينما العميل/الإدارة ليست ضمن الجدول.</li>
+<li><b>Run Weekly Meeting:</b> قائد الفريق مسؤول أساسي، ومدير المشروع يعتمد دون أن ينفذ العمل، والعضو A يشارك بمسؤولية ثانوية.</li>
+<li><b>Write SDD:</b> قائد الفريق مسؤول أساسي، والعضوان A وB يتحملان مسؤولية ثانوية، ومدير المشروع يراجع الوثيقة ويعلّق عليها.</li>
+<li><b>Final Report Delivery:</b> العضو A مسؤول أساسي، والعضو B يراجع، ومدير المشروع يستلم مخرج النشاط.</li>
+</ul>
+<div class="scroll">
+<table class="pp-tbl">
+<thead><tr><th>النشاط (WBS Activity)</th><th>Project Manager</th><th>Team Leader</th><th>Member A</th><th>Member B</th></tr></thead>
+<tbody>
+<tr><td><b>Develop Plan</b></td><td>؟</td><td>؟</td><td>—</td><td>—</td></tr>
+<tr><td><b>Run Weekly Meeting</b></td><td>؟</td><td>؟</td><td>؟</td><td>—</td></tr>
+<tr><td><b>Write SDD</b></td><td>؟</td><td>؟</td><td>؟</td><td>؟</td></tr>
+<tr><td><b>Final Report Delivery</b></td><td>؟</td><td>—</td><td>؟</td><td>؟</td></tr>
+</tbody>
+</table>
+</div>
+<ol style="margin:8px 0;padding-inline-start:20px">
+<li>أكمل الجدول بالرموز الصحيحة (<code>P, S, A, R, O, I</code>).</li>
+<li>وضّح الفرق الدقيق بين <b>A (Approval)</b> و<b>R (Review)</b>، وبين <b>O (Output)</b> و<b>I (Input)</b>.</li>
+<li>وفق مخطط <b>Assigning Responsibilities to People</b> في المحاضرة: في أي مرحلة يتم ربط <b>المهام بالأدوار</b>؟ وفي أي مرحلة يتم ربط <b>الأدوار بالأشخاص</b>؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="l14-sol6">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="l14-sol6">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>مصفوفة LRC المكتملة:</b>
+<div class="scroll">
+<table>
+<tr><th>النشاط</th><th>PM</th><th>TL</th><th>Member A</th><th>Member B</th></tr>
+<tr><td>Develop Plan</td><td><b>P</b></td><td><b>I</b></td><td>—</td><td>—</td></tr>
+<tr><td>Run Weekly Meeting</td><td><b>A</b></td><td><b>P</b></td><td><b>S</b></td><td>—</td></tr>
+<tr><td>Write SDD</td><td><b>R</b></td><td><b>P</b></td><td><b>S</b></td><td><b>S</b></td></tr>
+<tr><td>Final Report Delivery</td><td><b>O</b></td><td>—</td><td><b>P</b></td><td><b>R</b></td></tr>
+</table>
+</div>
+</li>
+<li><b>الفروقات الدقيقة بين الرموز:</b>
+<ul>
+<li><b>A (Approval):</b> <b>لا ينفّذ العمل</b> ولكنه يعتمد العمل ويوافق عليه؛ بينما <b>R (Review):</b> يراجع مخرج النشاط ويقدّم تعليقاته عليه.</li>
+<li><b>I (Input):</b> يزوّد المهمة أو النشاط بمدخلات؛ بينما <b>O (Output):</b> يستلم منتج/مخرج النشاط بعد إنجازه.</li>
+</ul>
+</li>
+<li><b>مرحلتا ربط المسؤوليات (Two-stage Binding):</b>
+<ul>
+<li>ربط <b>المهام بالأدوار (To-Do Items → Roles):</b> يتم خلال <b>مرحلة بدء المشروع (Project Initiation Phase)</b>.</li>
+<li>ربط <b>الأدوار بالأشخاص (Roles → People):</b> يتم خلال <b>التوظيف أو مرحلة التخطيط الأولي (Hiring / Initial Planning Phase — مثل أول اجتماع للفريق)</b>.</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يخلط الطلاب بين <b>A (Approval)</b> و<b>P (Primary)</b>، وبين توقيت ربط الأدوار: تذكّر أن صاحب <b>A</b> لا ينفّذ العمل بنفسه، وأن ربط المهام بالأدوار يسبق تعيين الأشخاص (<b>Initiation</b> أولاً ثم <b>Initial Planning / Hiring</b>).</div>
+</div>
+</section>
 </main>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const tabs=['WBS والمفاهيم','المسار الحرج','AoA و AoN','المسؤوليات','مراجعة'];
+const tabs=['WBS والمفاهيم','المسار الحرج','AoA و AoN','المسؤوليات','مراجعة','📝 ورقة وقلم'];
 $('#nav').innerHTML=tabs.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
 function go(i){$$('section').forEach((s,j)=>s.classList.toggle('on',i==j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i==j));}
 $('#nav').onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};go(0);
@@ -184,6 +628,9 @@ $('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].m
 $('#quiz').onclick=e=>{const b=e.target.closest('.o');if(!b||b.parentNode.dataset.d)return;const i=+b.dataset.q,j=+b.dataset.o;b.parentNode.dataset.d=1;
 b.classList.add(j==Q[i][2]?'right':'wrong');if(j==Q[i][2])sc++;else b.parentNode.querySelectorAll('.o')[Q[i][2]].classList.add('right');
 if(++ans==Q.length){$('#score').style.display='block';$('#score').textContent=`نتيجتك: ${sc} / ${Q.length}`}};
+
+/* paper & pen solutions toggle */
+$$('.pp-tog').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.sol);if(!el)return;const open=el.classList.toggle('open');b.textContent=open?'أخفِ الحل':'اكشف الحل خطوة بخطوة';b.classList.toggle('p',!open)});
 </script>
 <script>
 (function(){

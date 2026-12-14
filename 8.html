@@ -73,6 +73,9 @@
           <span>5. اختبر فهمك</span>
           <span id="quizBadge" class="px-1.5 py-0.2 rounded-md bg-emerald-100 text-emerald-700 text-[10px] code-font">0/6</span>
         </button>
+        <button type="button" data-tab="paper" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-1">
+          <span>6. 📝 ورقة وقلم</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -433,6 +436,477 @@
 
       <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 6: PAPER & PENCIL DRILLS (NOTEBOOK CHEAT-SHEET + 6 EXERCISES)
+         ============================================================ -->
+    <section id="tab-paper" class="tab-panel hidden space-y-5">
+      <!-- Intro Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">تدريب يدوي + مصائد MCQ</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">📝 ورقة وقلم — تدريبات المحاضرة 8</h2>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            انقل جدول المقارنات السريعة في صفحة واحدة بدفترك، ثم حلّ التمارين الستة بيدك أولاً قبل الضغط على <strong>«اكشف الحل خطوة بخطوة»</strong>، وانتبه لصندوق <strong>فخ الاختياري</strong> في كل تمرين.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btnToggleAllDrills" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+            إظهار / إخفاء جميع الحلول
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION A: QUICK COMPARISON CHEAT-SHEET FOR NOTEBOOK -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📋 خريطة المقارنات السريعة للدفتر (صفحة واحدة مركّزة)</h3>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">مراجعة ليلة الاختبار</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5 font-extrabold border border-slate-200">المفهوم / العلاقة</th>
+                <th class="p-2.5 font-extrabold border border-slate-200">الزمن والطبيعة</th>
+                <th class="p-2.5 font-extrabold border border-slate-200">الرمز الدقيق في UML</th>
+                <th class="p-2.5 font-extrabold border border-slate-200">القاعدة الذهبية (لا تخلط بينها!)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-indigo-800 border border-slate-200 code-font" dir="ltr">Package vs Component vs Class</td>
+                <td class="p-2.5 border border-slate-200">Class: منطقي<br/>Package: مفاهيمي (Development)<br/>Component: مادي (Runtime)</td>
+                <td class="p-2.5 border border-slate-200">Package: مجلد بلسان<br/>Component: مستطيل + <span class="code-font">«component»</span></td>
+                <td class="p-2.5 border border-slate-200">الفئة تملك Attributes + Operations؛ أما المكوّن فعملياته تُوصَل <strong>عبر الواجهات فقط</strong>. عند عرض محتوى Package يُكتب الاسم على <strong>اللسان (Tab)</strong> لا المنتصف.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-indigo-800 border border-slate-200 code-font" dir="ltr">«import» vs «access» vs Dependency</td>
+                <td class="p-2.5 border border-slate-200">علاقات بين الحزم (Packages)</td>
+                <td class="p-2.5 border border-slate-200">خط متقطع مفتوح الرأس مع <span class="code-font">«import»</span> أو <span class="code-font">«access»</span></td>
+                <td class="p-2.5 border border-slate-200"><strong>«import»</strong> عام ومتعدٍ (Transitive).<br/><strong>«access»</strong> خاص وغير متعدٍ (Non-transitive).<br/><strong>Dependency</strong> العادية <strong>غير متعدية</strong> تلقائياً.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-indigo-800 border border-slate-200 code-font" dir="ltr">Namespace, Aliasing &amp; Hiding</td>
+                <td class="p-2.5 border border-slate-200">استيراد العناصر داخل حزمة</td>
+                <td class="p-2.5 border border-slate-200 code-font" dir="ltr">pkg::Class &nbsp;|&nbsp; b::F → G</td>
+                <td class="p-2.5 border border-slate-200">العنصر يرى حزمته والحزم المحيطة به بدون مؤهل، وغير المحيطة بمؤهل (<span class="code-font">q::E</span>). تكرار الاسم داخل نفس الحزمة يفرض <strong>Aliasing</strong>؛ وتكراره مع حزمة خارجية يجعل المستورد <strong>يُخفي (Hides)</strong> الخارجي.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-emerald-800 border border-slate-200 code-font" dir="ltr">Provided vs Required Interface</td>
+                <td class="p-2.5 border border-slate-200">واجهات المكوّن (Component)</td>
+                <td class="p-2.5 border border-slate-200">Provided: كرة (Ball) أو <strong>خط متقطع + مثلث أبيض مفرّغ</strong>.<br/>Required: مقبس (Socket) أو <strong>خط متقطع مفتوح + «use»</strong>.</td>
+                <td class="p-2.5 border border-slate-200">Realization تختلف عن Uses! ونفس السهم المتقطع المفتوح <strong>بدون</strong> <span class="code-font">«use»</span> يُعد Dependency عامة.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-emerald-800 border border-slate-200 code-font" dir="ltr">Black-Box vs White-Box &amp; Port</td>
+                <td class="p-2.5 border border-slate-200">منظوران لنفس المكوّن</td>
+                <td class="p-2.5 border border-slate-200">Port: مربع صغير على حافة المكوّن<br/>Delegation: وصلة من المنفذ للداخل</td>
+                <td class="p-2.5 border border-slate-200">Black-box يُظهر الواجهات الخارجية فقط؛ White-box يكشف <strong>Realizing Classifiers</strong> الداخلية، و<strong>Delegation Port</strong> يربط العقد الخارجي بالتنفيذ الداخلي.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-bold text-amber-800 border border-slate-200 code-font" dir="ltr">Artifact vs Node &amp; «manifest»</td>
+                <td class="p-2.5 border border-slate-200">وقت التشغيل (Deployment)</td>
+                <td class="p-2.5 border border-slate-200">Node: مكعب ثلاثي الأبعاد<br/>Artifact: مستطيل + <span class="code-font">«artifact»</span> (اسم ملف)<br/>Link: خط متصل بين العقد</td>
+                <td class="p-2.5 border border-slate-200">الـ Artifact (مثل <span class="code-font">Order.jar</span>) يجسّد المكوّن بسهم متقطع <span class="code-font">«manifest»</span>. وإذا اعتمد Artifact على آخر في عقدة مختلفة <strong>يجب وجود رابط اتصال مادي</strong> بين العقدتين.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION B: 6 GRADED PAPER-AND-PENCIL EXERCISES -->
+      <div class="space-y-4">
+        <!-- Exercise 1 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 1</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">قواعد الرؤية والأسماء المؤهلة داخل الحزم المتداخلة (Package Membership)</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">متوسط</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            تأمّل مخطط الحزم التالي (الحزمة الخارجية <span class="code-font font-bold">p</span> تضم الفئة <span class="code-font font-bold">D</span> وثلاث حزم فرعية <span class="code-font font-bold">r, q, s</span>).
+            <strong>على دفترك:</strong> داخل الفئة <span class="code-font font-bold">A</span> الموجودة في الحزمة <span class="code-font font-bold">s</span>، نريد تعريف خاصية <span class="code-font font-bold">foo</span>. حدّد لكل فئة من الفئات الأربع (<span class="code-font font-bold">B, C, D, E</span>) هل يمكن استخدامها بالاسم المختصر مباشرة أم بالاسم المؤهل الكامل، واكتب الصيغة الصحيحة لكل حالة.
+          </p>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center" dir="ltr">
+            <svg viewBox="0 0 500 175" class="w-full max-w-lg h-auto">
+              <!-- Outer package p -->
+              <rect x="15" y="10" width="52" height="18" rx="3" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+              <text x="41" y="23" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" font-weight="700" fill="#3730a3">p</text>
+              <rect x="15" y="28" width="470" height="138" rx="6" fill="#eef2ff" fill-opacity="0.45" stroke="#4f46e5" stroke-width="1.8"/>
+              <!-- Class D in p -->
+              <rect x="412" y="45" width="56" height="32" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+              <text x="440" y="65" text-anchor="middle" font-size="12" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">D</text>
+              <!-- Package r -->
+              <rect x="32" y="42" width="38" height="16" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+              <text x="51" y="54" text-anchor="middle" font-size="10.5" font-family="Fira Code, monospace" font-weight="700" fill="#0369a1">r</text>
+              <rect x="32" y="58" width="95" height="92" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+              <rect x="52" y="86" width="55" height="32" rx="4" fill="#f0f9ff" stroke="#334155" stroke-width="1.5"/>
+              <text x="79.5" y="106" text-anchor="middle" font-size="12" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">C</text>
+              <!-- Package q -->
+              <rect x="145" y="42" width="38" height="16" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+              <text x="164" y="54" text-anchor="middle" font-size="10.5" font-family="Fira Code, monospace" font-weight="700" fill="#0369a1">q</text>
+              <rect x="145" y="58" width="95" height="92" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+              <rect x="165" y="86" width="55" height="32" rx="4" fill="#f0f9ff" stroke="#334155" stroke-width="1.5"/>
+              <text x="192.5" y="106" text-anchor="middle" font-size="12" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">E</text>
+              <!-- Package s -->
+              <rect x="258" y="42" width="38" height="16" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="277" y="54" text-anchor="middle" font-size="10.5" font-family="Fira Code, monospace" font-weight="700" fill="#047857">s</text>
+              <rect x="258" y="58" width="136" height="92" rx="5" fill="#ecfdf5" fill-opacity="0.55" stroke="#059669" stroke-width="1.8"/>
+              <rect x="270" y="72" width="112" height="38" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+              <text x="326" y="88" text-anchor="middle" font-size="11.5" font-family="Fira Code, monospace" font-weight="800" fill="#047857">A</text>
+              <text x="326" y="103" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" fill="#334155">foo : ??</text>
+              <rect x="296" y="116" width="60" height="26" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+              <text x="326" y="133" text-anchor="middle" font-size="11.5" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">B</text>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="toggleDrillSolution('drill-sol-1', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              اكشف الحل خطوة بخطوة
+            </button>
+          </div>
+
+          <div id="drill-sol-1" class="drill-solution hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي:</div>
+              <p><strong>القاعدة من المحاضرة 8:</strong> يستطيع العنصر الإشارة بدون اسم مؤهل (Unqualified) إلى العناصر الموجودة في <strong>حزمته نفسها</strong> وفي <strong>الحزم المحيطة به (Enclosing packages)</strong>؛ أما أي حزمة لا تحويه فيجب استخدام الاسم المؤهل الكامل.</p>
+              <ul class="list-disc pr-5 space-y-1">
+                <li><strong>الفئة <span class="code-font">B</span>:</strong> في نفس الحزمة <span class="code-font">s</span> ← تُكتب مباشرة: <span class="code-font font-bold">foo : B</span></li>
+                <li><strong>الفئة <span class="code-font">D</span>:</strong> في الحزمة المحيطة <span class="code-font">p</span> ← تُكتب مباشرة: <span class="code-font font-bold">foo : D</span></li>
+                <li><strong>الفئة <span class="code-font">C</span>:</strong> في حزمة شقيقة <span class="code-font">r</span> (لا تحوي <span class="code-font">A</span>) ← تتطلب مؤهلاً: <span class="code-font font-bold">foo : r::C</span></li>
+                <li><strong>الفئة <span class="code-font">E</span>:</strong> في حزمة شقيقة <span class="code-font">q</span> (لا تحوي <span class="code-font">A</span>) ← تتطلب مؤهلاً: <span class="code-font font-bold">foo : q::E</span></li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> يظن كثير من الطلاب أن <span class="code-font">D</span> تحتاج كتابة <span class="code-font">p::D</span> لأنها خارج <span class="code-font">s</span>، أو يظنون أن <span class="code-font">C</span> تُرى مباشرة لأنها داخل <span class="code-font">p</span>. تذكّر: الرؤية المباشرة تصعد <strong>للأعلى فقط</strong> (Enclosing)، ولا تقفز أفقياً للحزم الشقيقة!
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 2 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 2</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">تتبع «import» و «access» مع Aliasing و Hiding (أهم تمرين في الحزم)</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">متوسط – متقدم</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            الحزمة <span class="code-font font-bold">e</span> تحيط بالحزمة <span class="code-font font-bold">a</span> وتضم فئة <span class="code-font font-bold">C</span>. والحزمة <span class="code-font font-bold">a</span> تضم فئة <span class="code-font font-bold">F</span>. وتقوم <span class="code-font font-bold">a</span> باستيراد عناصر من الحزمة <span class="code-font font-bold">b</span> كالتالي:
+            <span class="code-font font-bold" dir="ltr">b::C</span> عبر <span class="code-font font-bold">«import»</span>، و<span class="code-font font-bold" dir="ltr">b::F</span> عبر <span class="code-font font-bold">«import»</span> باسم مستعار <span class="code-font font-bold">G</span>، و<span class="code-font font-bold" dir="ltr">b::D</span> عبر <span class="code-font font-bold">«access»</span>.
+            أخيراً، الحزمة <span class="code-font font-bold">h</span> تستورد الحزمة <span class="code-font font-bold">a</span> عبر <span class="code-font font-bold">«import»</span>.
+            <br/><strong>على دفترك:</strong> (1) داخل <span class="code-font font-bold">a</span>: ما الفئة التي يعنيها الاسم <span class="code-font font-bold">C</span>؟ وكيف نصل إلى <span class="code-font font-bold">e::C</span>؟ ولماذا احتاجت <span class="code-font font-bold">b::F</span> اسماً مستعاراً؟
+            (2) داخل <span class="code-font font-bold">h</span>: أيُّ عناصر <span class="code-font font-bold">b</span> مرئية وبأي اسم، وأيُّها غير مرئي ولماذا؟
+          </p>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center" dir="ltr">
+            <svg viewBox="0 0 540 165" class="w-full max-w-xl h-auto">
+              <defs>
+                <marker id="d2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
+                </marker>
+              </defs>
+              <!-- Package h -->
+              <rect x="12" y="55" width="32" height="14" rx="2" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+              <text x="28" y="65" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" font-weight="700" fill="#334155">h</text>
+              <rect x="12" y="69" width="70" height="58" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+              <!-- h --<<import>>--> a -->
+              <line x1="82" y1="98" x2="170" y2="98" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#d2-arr)"/>
+              <text x="126" y="91" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" font-weight="700" fill="#4f46e5">«import»</text>
+              <!-- Outer package e -->
+              <rect x="155" y="10" width="36" height="15" rx="2" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+              <text x="173" y="21" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" font-weight="700" fill="#3730a3">e</text>
+              <rect x="155" y="25" width="160" height="130" rx="6" fill="#eef2ff" fill-opacity="0.45" stroke="#4f46e5" stroke-width="1.6"/>
+              <!-- e::C -->
+              <rect x="255" y="34" width="46" height="24" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+              <text x="278" y="50" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">C</text>
+              <!-- Inner package a -->
+              <rect x="174" y="62" width="34" height="14" rx="2" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+              <text x="191" y="72" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" font-weight="700" fill="#047857">a</text>
+              <rect x="174" y="76" width="126" height="66" rx="5" fill="#ecfdf5" fill-opacity="0.6" stroke="#059669" stroke-width="1.6"/>
+              <rect x="192" y="96" width="44" height="26" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+              <text x="214" y="113" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">F</text>
+              <!-- Package b -->
+              <rect x="425" y="18" width="36" height="15" rx="2" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+              <text x="443" y="29" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" font-weight="700" fill="#b45309">b</text>
+              <rect x="425" y="33" width="102" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+              <rect x="450" y="45" width="52" height="24" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+              <text x="476" y="61" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">C</text>
+              <rect x="450" y="82" width="52" height="24" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+              <text x="476" y="98" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">F</text>
+              <rect x="450" y="119" width="52" height="24" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+              <text x="476" y="135" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" font-weight="700" fill="#0f172a">D</text>
+              <!-- 3 Arrows from a to b::C, b::F, b::D -->
+              <line x1="300" y1="88" x2="446" y2="57" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#d2-arr)"/>
+              <text x="372" y="64" text-anchor="middle" font-size="9.5" font-family="Fira Code, monospace" font-weight="700" fill="#047857">«import»</text>
+              <line x1="300" y1="104" x2="446" y2="94" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#d2-arr)"/>
+              <text x="372" y="94" text-anchor="middle" font-size="9.5" font-family="Fira Code, monospace" font-weight="700" fill="#047857">«import» G</text>
+              <line x1="300" y1="122" x2="446" y2="131" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#d2-arr)"/>
+              <text x="372" y="140" text-anchor="middle" font-size="9.5" font-family="Fira Code, monospace" font-weight="700" fill="#b91c1c">«access»</text>
+            </svg>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDrillSolution('drill-sol-2', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              اكشف الحل خطوة بخطوة
+            </button>
+          </div>
+
+          <div id="drill-sol-2" class="drill-solution hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي (مطابق تماماً لشريحة Element Import):</div>
+              <ol class="list-decimal pr-5 space-y-1">
+                <li><strong>داخل الحزمة <span class="code-font">a</span>:</strong>
+                  <ul class="list-disc pr-5 mt-1 space-y-0.5">
+                    <li>الاسم <span class="code-font font-bold">C</span> يُشير الآن إلى <span class="code-font font-bold">b::C</span> (برؤية Public)، ويُخفي (Hides) الفئة الخارجية <span class="code-font">e::C</span>؛ لذا للوصول إلى الخارجية لا بد من كتابة <span class="code-font font-bold">e::C</span>.</li>
+                    <li>الفئة <span class="code-font font-bold">b::F</span> احتاجت اسماً مستعاراً <span class="code-font font-bold">G</span> لأن الحزمة <span class="code-font">a</span> تحتوي أصلاً على فئة باسم <span class="code-font">F</span>، والأسماء يجب أن تكون فريدة داخل نفس الـ Namespace.</li>
+                    <li>الفئة <span class="code-font font-bold">b::D</span> يُشار إليها داخل <span class="code-font">a</span> باسم <span class="code-font">D</span>، لكن برؤية <strong>خاصة (Private)</strong> بسبب <span class="code-font">«access»</span>.</li>
+                  </ul>
+                </li>
+                <li><strong>داخل الحزمة <span class="code-font">h</span> (التي تستورد <span class="code-font">a</span> بـ «import»):</strong>
+                  <ul class="list-disc pr-5 mt-1 space-y-0.5">
+                    <li>ترى <span class="code-font font-bold">b::C</span> باسم <span class="code-font font-bold">C</span> (لأن «import» عام ومتعدٍ).</li>
+                    <li>ترى <span class="code-font font-bold">b::F</span> باسمها المستعار <span class="code-font font-bold">G</span>.</li>
+                    <li><strong>لا تستطيع الوصول إلى <span class="code-font font-bold">b::D</span></strong> لأن رؤيتها داخل <span class="code-font">a</span> خاصة (<span class="code-font">«access»</span> غير متعدٍ).</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> الفخ الشائع أن يُقال لك في الخيارات «بما أن <span class="code-font">h</span> استوردت <span class="code-font">a</span> بـ «import» فإنها ترى كل ما تستورده <span class="code-font">a</span>» — خطأ! أي عنصر دخل إلى <span class="code-font">a</span> عبر <span class="code-font">«access»</span> يتوقف عند <span class="code-font">a</span> ولا يعبر إلى <span class="code-font">h</span>.
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 3 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 3</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">تحليل أثر التغيير في سلسلة اعتماديات الحزم (Dependency Impact)</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">متوسط</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            لديك سلسلة الاعتماديات التالية بين أربع حزم: <span class="code-font font-bold" dir="ltr">UI ---> Service ---> Data ---> ExternalAPI</span>.
+            <br/><strong>على دفترك:</strong> أجب عن الحالتين التاليتين مع التبرير الدقيق:
+            (أ) إذا تغيّرت واجهة <span class="code-font font-bold">ExternalAPI</span>، أي حزمة <strong>يجب</strong> فحصها أولاً، ومتى نحتاج لفحص <span class="code-font font-bold">Service</span> ثم <span class="code-font font-bold">UI</span>؟
+            (ب) إذا تغيّرت <span class="code-font font-bold">Service</span> فقط، هل يجب فحص <span class="code-font font-bold">Data</span> أو <span class="code-font font-bold">UI</span>؟
+          </p>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center" dir="ltr">
+            <svg viewBox="0 0 540 66" class="w-full max-w-xl h-auto">
+              <defs>
+                <marker id="d3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+                </marker>
+              </defs>
+              <g font-family="Fira Code, monospace" font-size="11.5" font-weight="700" text-anchor="middle">
+                <rect x="8" y="8" width="32" height="11" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="8" y="19" width="96" height="38" rx="4" fill="#eef2ff" stroke="#64748b" stroke-width="1.5"/><text x="56" y="42" fill="#0f172a">UI</text>
+                <line x1="104" y1="38" x2="146" y2="38" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#d3-arr)"/>
+                <rect x="150" y="8" width="32" height="11" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="150" y="19" width="96" height="38" rx="4" fill="#eef2ff" stroke="#64748b" stroke-width="1.5"/><text x="198" y="42" fill="#0f172a">Service</text>
+                <line x1="246" y1="38" x2="288" y2="38" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#d3-arr)"/>
+                <rect x="292" y="8" width="32" height="11" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="292" y="19" width="96" height="38" rx="4" fill="#eef2ff" stroke="#64748b" stroke-width="1.5"/><text x="340" y="42" fill="#0f172a">Data</text>
+                <line x1="388" y1="38" x2="430" y2="38" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#d3-arr)"/>
+                <rect x="434" y="8" width="32" height="11" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="434" y="19" width="98" height="38" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="483" y="42" fill="#0f172a">ExternalAPI</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDrillSolution('drill-sol-3', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              اكشف الحل خطوة بخطوة
+            </button>
+          </div>
+
+          <div id="drill-sol-3" class="drill-solution hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي:</div>
+              <ul class="list-disc pr-5 space-y-1">
+                <li><strong>الحالة (أ) تغيّر <span class="code-font">ExternalAPI</span>:</strong> السهم <span class="code-font">Data ---> ExternalAPI</span> يعني أن <span class="code-font">Data</span> تعتمد على <span class="code-font">ExternalAPI</span>. إذن <strong>يجب فحص <span class="code-font">Data</span> فقط أولاً</strong>. وإذا احتاجت <span class="code-font">Data</span> لتعديل يؤثر في واجهتها، حينها فقط نفحص <span class="code-font">Service</span>، وإذا تأثرت <span class="code-font">Service</span> قد نعدّل <span class="code-font">UI</span> (لأن الاعتمادية غير متعدية تلقائياً).</li>
+                <li><strong>الحالة (ب) تغيّر <span class="code-font">Service</span> فقط:</strong> <span class="code-font">UI</span> تعتمد على <span class="code-font">Service</span>، لذا <strong>يجب فحص <span class="code-font">UI</span></strong>. أما <span class="code-font">Data</span> فلا تعتمد على <span class="code-font">Service</span>، فلا تتأثر بتغيّرها ولا يلزم فحصها.</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> في اختبار 2025 (Q1) جاء هذا الفخ حرفياً: أحد الخيارات يقول «لأن الاعتماديات متعدية يجب فحص A تلقائياً عند تغير C»، وخيار آخر يعكس الاتجاه ويقول «عند تغير A نفحص B». دائماً اقرأ السهم المتقطع: <strong>الذيل يعتمد على الرأس</strong> (التغيير يمشي <strong>عكس</strong> اتجاه السهم خطوة بخطوة!).
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 4 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 4</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">التحويل بين Black-Box و White-Box ورسم أسهم الواجهات بدقة</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">متقدم</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            لدينا المكوّن <span class="code-font font-bold">Billing</span> يُقدّم الواجهة <span class="code-font font-bold">InvoiceAPI</span> ويحتاج الواجهة <span class="code-font font-bold">TaxService</span>، وبداخله فئة داخلية <span class="code-font font-bold">InvoiceCalc</span> تحقق العمليات.
+            <br/><strong>على دفترك:</strong>
+            (1) أعد رسم المكوّن بنمط <strong>الأسهم الكاملة (Full Interface Class Notation)</strong> بدلاً من Ball-and-Socket، واكتب نوع كل سهم بدقة.
+            (2) أضف منظور <strong>White-Box</strong> برسم منفذ التفويض (Delegation Connector) إلى <span class="code-font font-bold">InvoiceCalc</span>.
+            (3) لماذا يُعد ربط مكوّن خارجي <span class="code-font font-bold">Portal</span> بسهم اعتمادية مباشرة نحو <span class="code-font font-bold">InvoiceCalc</span> خطأً تصميمياً في UML؟
+          </p>
+
+          <div>
+            <button type="button" onclick="toggleDrillSolution('drill-sol-4', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              اكشف الحل خطوة بخطوة
+            </button>
+          </div>
+
+          <div id="drill-sol-4" class="drill-solution hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-2">
+              <div class="font-extrabold text-emerald-800">✅ خطوات الحل النموذجي:</div>
+              <ol class="list-decimal pr-5 space-y-1">
+                <li><strong>واجهة <span class="code-font">InvoiceAPI</span> (Provided):</strong> نرسمها كمربع <span class="code-font">«interface» InvoiceAPI</span> ونربط <span class="code-font">Billing</span> بها بسهم <strong>Realization</strong> = <strong>خط متقطع ينتهي بمثلث أبيض مفرّغ</strong> يتجه من المكوّن إلى الواجهة.</li>
+                <li><strong>واجهة <span class="code-font">TaxService</span> (Required):</strong> نرسمها كمربع <span class="code-font">«interface» TaxService</span> ونربط <span class="code-font">Billing</span> بها بسهم <strong>Uses</strong> = <strong>خط متقطع مفتوح الرأس عليه <span class="code-font">«use»</span></strong> يتجه من المكوّن إلى الواجهة.</li>
+                <li><strong>منظور White-Box و Delegation:</strong> نضع مربع Port على حافة <span class="code-font">Billing</span> ونمد منه وصلة تفويض (Delegation connector) إلى الفئة الداخلية <span class="code-font">InvoiceCalc</span> لربط العقد الخارجي بالتنفيذ الداخلي.</li>
+                <li><strong>المشكلة التصميمية:</strong> الاعتماد المباشر على <span class="code-font">InvoiceCalc</span> يكسر التغليف (Encapsulation)؛ في UML يجب أن تتجه اعتماديات المكوّنات الخارجية إلى <strong>Provided Interfaces</strong> أو العناصر العامة فقط.</li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> في اختبار 2025 (Q4) أخطأ الطالب واختار Composition بدل Realization، وفي Q7 سُئل مباشرة عن ربط مكوّن بفئة داخلية لمكوّن آخر. احفظ المعادلة: <strong>Provided = Ball = Dashed + Hollow Triangle</strong>، و<strong>Required = Socket = Dashed Open Arrow + «use»</strong>.
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 5 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 5</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">اكتشف 3 أخطاء في مخطط النشر (Deployment Diagram Audit)</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">مخادع</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            تأمّل مخطط النشر «المعيب» أدناه لنظام متجر إلكتروني. <strong>على دفترك:</strong> استخرج <strong>الأخطاء الثلاثة</strong> المخالفة لقواعد UML في المحاضرة 8، واكتب التصحيح الدقيق لكل خطأ.
+          </p>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center" dir="ltr">
+            <svg viewBox="0 0 540 205" class="w-full max-w-xl h-auto">
+              <defs>
+                <marker id="d5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                </marker>
+              </defs>
+              <!-- Node 1: UserPC -->
+              <polygon points="20,30 32,18 212,18 200,30" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+              <polygon points="200,30 212,18 212,118 200,130" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+              <rect x="20" y="30" width="180" height="100" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+              <text x="110" y="49" text-anchor="middle" font-size="11.5" font-family="Fira Code, monospace" font-weight="800" text-decoration="underline" fill="#0f172a">userPC : PC</text>
+              <rect x="38" y="66" width="144" height="44" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+              <text x="110" y="83" text-anchor="middle" font-size="9.5" font-family="Fira Code, monospace" fill="#4f46e5" font-weight="700">«artifact»</text>
+              <text x="110" y="99" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" fill="#0f172a" font-weight="700">clientApp.exe</text>
+
+              <!-- Missing physical link between nodes! Only dashed dependency between artifacts -->
+              <line x1="182" y1="88" x2="352" y2="88" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#d5-arr)"/>
+              <text x="267" y="79" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" fill="#b91c1c" font-weight="700">depends on</text>
+              <text x="267" y="106" text-anchor="middle" font-size="9.5" font-family="Cairo, sans-serif" fill="#64748b">(لا يوجد خط بين العقدتين)</text>
+
+              <!-- Node 2: AppServer -->
+              <polygon points="335,30 347,18 527,18 515,30" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+              <polygon points="515,30 527,18 527,118 515,130" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+              <rect x="335" y="30" width="180" height="100" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+              <text x="425" y="49" text-anchor="middle" font-size="11.5" font-family="Fira Code, monospace" font-weight="800" text-decoration="underline" fill="#0f172a">appSrv : Server</text>
+              <rect x="355" y="66" width="140" height="44" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+              <text x="425" y="83" text-anchor="middle" font-size="9.5" font-family="Fira Code, monospace" fill="#047857" font-weight="700">«artifact»</text>
+              <text x="425" y="99" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" fill="#0f172a" font-weight="700">Order.jar</text>
+
+              <!-- Wrong arrow & wrong direction to component -->
+              <rect x="355" y="158" width="140" height="38" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+              <text x="425" y="173" text-anchor="middle" font-size="9.5" font-family="Fira Code, monospace" fill="#b45309" font-weight="700">«component»</text>
+              <text x="425" y="188" text-anchor="middle" font-size="11" font-family="Fira Code, monospace" fill="#0f172a" font-weight="800">Order</text>
+
+              <line x1="425" y1="158" x2="425" y2="114" stroke="#dc2626" stroke-width="1.8" marker-end="url(#d5-arr)"/>
+              <text x="466" y="143" text-anchor="middle" font-size="10" font-family="Fira Code, monospace" fill="#b91c1c" font-weight="700">«deploy»</text>
+            </svg>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDrillSolution('drill-sol-5', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              اكشف الحل خطوة بخطوة
+            </button>
+          </div>
+
+          <div id="drill-sol-5" class="drill-solution hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ الأخطاء الثلاثة وتصحيحها:</div>
+              <ol class="list-decimal pr-5 space-y-1">
+                <li><strong>غياب الرابط المادي بين العقدتين:</strong> بما أن <span class="code-font">clientApp.exe</span> يعتمد على <span class="code-font">Order.jar</span> على عقدة أخرى، <strong>يجب رسم خط اتصال مادي متصل (Association)</strong> بين <span class="code-font">userPC</span> و<span class="code-font">appSrv</span> (مثلاً <span class="code-font">«TCP/IP»</span> أو <span class="code-font">«LAN»</span>).</li>
+                <li><strong>كلمة مفتاحية ونمط سهم خاطئان (<span class="code-font">«deploy»</span> بخط متصل):</strong> العلاقة بين الـ Artifact والـ Component تُكتب بالكلمة المفتاحية <strong><span class="code-font">«manifest»</span></strong> على <strong>سهم اعتمادية متقطع (Dashed arrow)</strong> وليس خطاً متصلاً ولا <span class="code-font">«deploy»</span>.</li>
+                <li><strong>اتجاه سهم التجسيد معكوس:</strong> الـ Artifact هو الذي يجسّد (manifests) الـ Component، لذا يجب أن يخرج السهم المتقطع <span class="code-font">«manifest»</span> <strong>من <span class="code-font">Order.jar</span> متجهاً إلى <span class="code-font">Order</span></strong> (وليس العكس).</li>
+              </ol>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> كثير من الطلاب يختارون <span class="code-font">«deploy»</span> أو <span class="code-font">«realize»</span> عند السؤال عن العلاقة بين <span class="code-font">Order.jar</span> ومكوّن <span class="code-font">Order</span>. تذكّر الكلمة الوحيدة الصحيحة في المحاضرة 8 هي: <strong><span class="code-font">«manifest»</span></strong>!
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercise 6 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold code-font">تمرين 6</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">التصنيف الدقيق: Class vs Package vs Component vs Artifact vs Node</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">مخادع</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            أمامك 6 عناصر في نظام حجز طيران. <strong>على دفترك:</strong> ارسم جدولاً وصنّف كل عنصر إلى (<span class="code-font">Class / Package / Component / Artifact / Node</span>)، وحدّد هل هو <strong>Conceptual (Development time)</strong> أم <strong>Physical (Runtime)</strong>:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs code-font" dir="ltr">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">1. com.airline.booking</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">2. PaymentProcessor (with Provided/Required interfaces)</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">3. payment-v2.jar</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">4. webCluster : LinuxServer</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">5. Ticket.class / bookings_table</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">6. Seat (attributes: row, col; ops: reserve())</div>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDrillSolution('drill-sol-6', this)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              اكشف الحل خطوة بخطوة
+            </button>
+          </div>
+
+          <div id="drill-sol-6" class="drill-solution hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-emerald-800">✅ التصنيف النموذجي:</div>
+              <ul class="list-disc pr-5 space-y-1">
+                <li><strong>1. <span class="code-font">com.airline.booking</span>:</strong> <strong>Package</strong> — Conceptual (Development time)، يشكّل Namespace لتجميع الفئات.</li>
+                <li><strong>2. <span class="code-font">PaymentProcessor</span>:</strong> <strong>Component</strong> — Physical unit (Runtime)، وحدة قابلة للاستبدال سلوكها محدد بالواجهات فقط.</li>
+                <li><strong>3. <span class="code-font">payment-v2.jar</span>:</strong> <strong>Artifact</strong> — Physical (Runtime)، ملف تنفيذي مادي يجسّد (<span class="code-font">«manifest»</span>) المكوّن.</li>
+                <li><strong>4. <span class="code-font">webCluster : LinuxServer</span>:</strong> <strong>Node</strong> — Physical hardware/computational unit (Runtime) تُنشر عليها الـ Artifacts.</li>
+                <li><strong>5. <span class="code-font">Ticket.class / bookings_table</span>:</strong> <strong>Artifact</strong> — Physical piece of information (ملف كلاس مترجم أو جدول قاعدة بيانات، بنص شريحة المحاضرة 8).</li>
+                <li><strong>6. <span class="code-font">Seat</span>:</strong> <strong>Class</strong> — Logical abstraction يمتلك Attributes و Operations مباشرة.</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>⚠️ فخ الاختياري (MCQ Trap):</strong> انتبه للعنصر 5! كثير من الطلاب لا يعلمون أن <strong>جدول قاعدة البيانات (Database table)</strong> وملف <strong>DLL</strong> وملف <strong>Java .class</strong> كلها أمثلة صريحة على <strong>Artifact</strong> في شريحة المحاضرة 8، وليس على Component أو Class!
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1133,6 +1607,38 @@
       quizAnswers = {};
       renderQuiz();
       showToast('تمت إعادة ضبط الاختبار');
+    });
+
+    /* ============================================================================
+       5B. TAB 6: PAPER & PENCIL DRILLS TOGGLE HELPERS
+       ============================================================================ */
+    function toggleDrillSolution(id, btn) {
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      const isHidden = panel.classList.toggle('hidden');
+      if (btn) {
+        btn.textContent = isHidden ? 'اكشف الحل خطوة بخطوة' : 'إخفاء الحل';
+        btn.classList.toggle('bg-indigo-600', isHidden);
+        btn.classList.toggle('hover:bg-indigo-700', isHidden);
+        btn.classList.toggle('bg-slate-700', !isHidden);
+        btn.classList.toggle('hover:bg-slate-800', !isHidden);
+      }
+    }
+
+    let allDrillsOpen = false;
+    document.getElementById('btnToggleAllDrills').addEventListener('click', () => {
+      allDrillsOpen = !allDrillsOpen;
+      document.querySelectorAll('#tab-paper .drill-solution').forEach(panel => {
+        panel.classList.toggle('hidden', !allDrillsOpen);
+        const btn = panel.previousElementSibling ? panel.previousElementSibling.querySelector('button') : null;
+        if (btn) {
+          btn.textContent = allDrillsOpen ? 'إخفاء الحل' : 'اكشف الحل خطوة بخطوة';
+          btn.classList.toggle('bg-indigo-600', !allDrillsOpen);
+          btn.classList.toggle('hover:bg-indigo-700', !allDrillsOpen);
+          btn.classList.toggle('bg-slate-700', allDrillsOpen);
+          btn.classList.toggle('hover:bg-slate-800', allDrillsOpen);
+        }
+      });
     });
 
     /* ============================================================================

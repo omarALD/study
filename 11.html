@@ -58,7 +58,7 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 .n.done rect{fill:var(--oks);stroke:var(--ok)}.n.cur rect{fill:var(--was);stroke:var(--wa)}.n.stub rect{stroke-dasharray:5 3;stroke:var(--mu)}
 .q{margin:14px 0}.q .o{display:block;width:100%;text-align:start;margin:4px 0}
 .o.right{background:var(--oks);border-color:var(--ok)}.o.wrong{background:var(--ers);border-color:var(--er)}
-.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}.back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}.back-exam .qtag{font-size:.75rem;opacity:.85}</style></head>
+.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}.back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}.back-exam .qtag{font-size:.75rem;opacity:.85}.drill-sol{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}.drill-sol.open{display:block}.tbl-r{text-align:right}.tbl-r th,.tbl-r td{text-align:right;vertical-align:top;padding:7px 9px}.badge-lvl{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:700}</style></head>
 <body>
 <header>
 <div class="hdr-row">
@@ -137,11 +137,153 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 <section id="s5">
 <div class="card"><h2>اختبر نفسك</h2><div id="quiz"></div><div class="box" id="score" style="display:none"></div></div>
 </section>
+
+<section id="s6">
+<div class="card">
+<div class="hdr-row">
+<div><h2>📝 ورقة وقلم — تدريبات المحاضرة 11</h2><p class="mu">انقل جدول المقارنات السريعة في صفحة واحدة بدفترك، ثم حلّ التمارين الستة بيدك قبل الضغط على <b>«اكشف الحل خطوة بخطوة»</b>.</p></div>
+<button class="btn p" id="toggleAll11">إظهار / إخفاء جميع الحلول</button>
+</div>
+</div>
+
+<div class="card">
+<h2>📋 خريطة المقارنات السريعة للدفتر</h2>
+<div class="scroll"><table class="tbl-r">
+<tr><th>المحور</th><th>العناصر الأساسية</th><th>الفرق الدقيق / القاعدة الذهبية</th></tr>
+<tr><td><b>وجهات نظر الجودة (3)</b></td><td><b>Business:</b> Time to market, Cost/benefit, Lifetime, Legacy.<br><b>End-user:</b> Performance, Availability, Usability, Security.<br><b>Developer:</b> Maintainability, Portability, Reusability, Testability.</td><td>أصحاب المصلحة قد تتعارض أولوياتهم (الأداء والتكلفة للإدارة، والصيانة للمطوّرين).</td></tr>
+<tr><td><b>أنواع القيود الستة</b></td><td><b>Business</b> (بيع كإضافة) · <b>Development</b> (منهجية مهيكلة) · <b>Schedule</b> (شهر) · <b>Technical</b> (Linux/C++) · <b>Resource</b> (طاقم/خوادم) · <b>Practical</b> (تكلفة &lt; 5000 ريال / راتب).</td><td><b>Resource</b> = عدد الأشخاص أو الأجهزة المتاحة؛ <b>Practical</b> = سقف التكلفة المالية والرواتب.</td></tr>
+<tr><td><b>Scalability vs Elasticity</b></td><td><b>Vertical (Scale-up):</b> تقوية جهاز واحد (CPU/RAM).<br><b>Horizontal (Scale-out):</b> إضافة خوادم خلف Load Balancer.<br><b>Functional:</b> توسع وظيفي | <b>Geographical:</b> عبر مناطق (CDN).</td><td><b>Scalability</b> = القدرة على النمو؛ <b>Elasticity</b> = التعديل <b>التلقائي</b> للموارد صعوداً وهبوطاً. التوسع الخطي: مضاعفة الخوادم ⇒ مضاعفة Throughput.</td></tr>
+<tr><td><b>الأداء والإتاحة</b></td><td><b>Performance (3):</b> Throughput، Response time، Deadline.<br><b>Availability:</b> زمن التوقف = Detect + Correct + Restart.</td><td>الحل الأساسي للإتاحة العالية: إزالة <b>Single Point of Failure</b> عبر Load-Balancing وFailover.</td></tr>
+<tr><td><b>الأمان: تهديدات ومبادئ</b></td><td><b>Threats:</b> SQLi، XSS، CSRF، Broken Auth، Insecure Storage، DoS.<br><b>Principles:</b> Least Privilege، Defense in Depth، Fail Securely، Secure by Design، Keep It Simple.</td><td><b>XSS</b> = حقن سكربت في صفحة الويب؛ <b>CSRF</b> = خداع مستخدم مسجّل لتنفيذ إجراء غير مقصود؛ <b>Fail Securely</b> = رسائل خطأ عامة بلا تفاصيل.</td></tr>
+<tr><td><b>اختبار NFRs و Wicked Problem</b></td><td><b>الأداء:</b> Load (حمل متوقع) vs Stress (أقصى حد).<br><b>Usability:</b> Hallway (عشوائي، Likert 7)، Remote، Expert review.</td><td>التصميم <b>Wicked Problem</b>: عدة بدائل مقبولة وحل جانب قد يقيّد آخر (No silver bullet). نتائج اختبار NFR: <code>Met / Not met / Not known</code>.</td></tr>
+</table></div>
+</div>
+
+<!-- Exercise 1 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 1: تصنيف القيود الستة بدون خلط (Constraints Audit)</h3><span class="badge-lvl ok">متوسط</span></div>
+<p><b>على دفترك:</b> صنّف كل قيد من القيود الستة التالية إلى نوعه الدقيق (<code>Business / Development / Schedule / Technical / Resource / Practical</code>):
+<br>1) «يجب ألا يتجاوز سعر الخادم 5,000 ريال قطري وألا يتجاوز راتب المبرمج 20,000 ريال».
+<br>2) «خُصص للمشروع مبرمجان ومصمم ومختبِر وخادمان مخصصان».
+<br>3) «يجب أن يعمل البرنامج كإضافة لـ Microsoft BizTalk Server لأننا نريد بيعه لمايكروسوفت».
+<br>4) «يجب استخدام لغة C++ على نظام Linux فقط وحماية نواة النظام من الوصول المباشر».
+<br>5) «يجب استخدام منهجية تطوير الأنظمة المهيكلة (Structured Systems Development)».
+<br>6) «يجب تسليم الإصدار الأول من المنتج خلال شهر واحد».</p>
+<button class="btn p" onclick="toggleSol11('sol11-1',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol11-1">
+<div class="box ok"><b>✅ الحل النموذجي (من جدول المحاضرة 11):</b><br>
+1) <b>Practical constraint</b> (قيود مالية/تكلفة عملية).<br>
+2) <b>Resource constraint</b> (قيود موارد بشرية وعتادية متاحة).<br>
+3) <b>Business constraint</b> (هدف تجاري/سوقي).<br>
+4) <b>Technical constraint</b> (قيود لغة ومنصة وحماية تقنية).<br>
+5) <b>Development constraint</b> (قيد على منهجية التطوير).<br>
+6) <b>Schedule constraint</b> (قيد زمني للتسليم).</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> أكثر فخ يقع فيه الطلاب هو الخلط بين <b>Practical</b> (التكلفة والراتب بالريال) و<b>Resource</b> (عدد المبرمجين والخوادم)، أو الخلط بين <b>Business</b> و<b>Technical</b> في مثال BizTalk!</div>
+</div>
+</div>
+
+<!-- Exercise 2 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 2: تحويل NFRs الغامضة إلى قابلة للقياس وتحديد وجهة النظر</h3><span class="badge-lvl ok">متوسط</span></div>
+<p><b>على دفترك:</b> لكل عبارة غامضة أدناه: (أ) حدّد اسم سمة الجودة، (ب) أعد صياغتها كمتطلب قابل للقياس والاختبار، (ج) حدّد أي وجهة نظر (<code>End-user / Developer / Business</code>) تهتم بها أساساً:
+<br>1) «النظام يجب أن يكون سريعاً».
+<br>2) «النظام يجب أن يسهل تعديله عند استبدال مزوّد التعرف على الصوت».
+<br>3) «النظام يجب أن يعمل طوال الوقت بلا انقطاع».
+<br>4) «النظام يجب أن يعمل على Linux وWindows والسحابة بدون إعادة كتابة».</p>
+<button class="btn p" onclick="toggleSol11('sol11-2',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol11-2">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+1) <b>Performance</b> (End-user): «زمن الاستجابة ≤ 2 ثانية لـ 90% من الطلبات» أو «معالجة 1000 معاملة/ثانية».<br>
+2) <b>Modifiability / Maintainability</b> (Developer): «استبدال مكوّن التعرف على الصوت خلال 4 أسابيع بـ 2 مطورين» (وتُعزَّز بتقليل الترابط وإخفاء التنفيذ خلف واجهات واضحة).<br>
+3) <b>Availability</b> (End-user): «يعمل 24×7×365 بإتاحة إجمالية 99%» أو «توقف مجدول ≤ ساعتين أسبوعياً».<br>
+4) <b>Portability</b> (Developer): «تشغيل التطبيق على Linux وWindows وحاويات السحابة دون تعديل الكود الجوهري».</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> قد يعرض السؤال أربع صياغات لسمة جودة ويسألك أيها <b>مقبول معمارياً</b>؛ الخيار الصحيح دائماً يحتوي <b>رقماً ومعياراً قابلاً للقياس والاختبار</b> (مثل نسبة مئوية أو ثوانٍ أو عدد مطورين وأسابيع).</div>
+</div>
+</div>
+
+<!-- Exercise 3 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 3: أنواع التوسع (Scalability) و Elasticity وحساب Scalability Ratio</h3><span class="badge-lvl wa">متوسط – متقدم</span></div>
+<p><b>على دفترك:</b>
+(أ) صنّف كل حالة من الحالات الأربع إلى (<code>Vertical / Horizontal / Functional / Geographical Scalability</code> أو <code>Elasticity</code>):
+<br>1) ترقية خادم قاعدة بيانات واحد من 32GB RAM إلى 64GB RAM.
+<br>2) توزيع فيديوهات YouTube عبر خوادم Edge قريبة من المستخدمين حول العالم (CDN).
+<br>3) إضافة خدمة مصغّرة جديدة للتحليلات دون تعطيل خدمات الرفع والتوصيات القائمة.
+<br>4) إطلاق خوادم حوسبة إضافية <b>تلقائياً</b> أثناء ذروة كأس العالم وإيقافها عند هدوء الزيارات.
+<br>(ب) نظام ويب يعمل على خادمين ويعالج <b>800 طلب/ثانية</b>. عند مضاعفة الخوادم إلى 4، ارتفع الأداء في التصميم (A) إلى <b>1600 طلب/ثانية</b>، وفي التصميم (B) إلى <b>1100 طلب/ثانية</b>. أي التصميمين يُعد <b>Linearly Scalable</b> ولماذا؟</p>
+<button class="btn p" onclick="toggleSol11('sol11-3',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol11-3">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+(أ) 1) <b>Vertical Scalability (Scale-up)</b> | 2) <b>Geographical Scalability</b> | 3) <b>Functional Scalability</b> | 4) <b>Horizontal Scalability + Elasticity</b> (توسع أفقي + مرونة تلقائية).<br>
+(ب) التصميم <b>(A)</b> هو <b>Linearly Scalable</b>؛ لأن مضاعفة عدد الخوادم (×2) ضاعفت الـ Throughput تماماً (800 → 1600، أي Scalability ratio = 2/2 = 1.0)، بينما في (B) ارتفع بـ 1.375× فقط (توسع دون الخطي بسبب اختناق في قاعدة البيانات أو التزامن).</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> انتبه للفرق بين <b>Scalability</b> (القدرة على التوسع عند زيادة الحمل) و<b>Elasticity</b> (التعديل <b>التلقائي</b> للموارد صعوداً وهبوطاً). إذا ذكر السؤال «تلقائياً دون تدخل يدوي» فالمفهوم الثاني حتماً هو <b>Elasticity</b>!</div>
+</div>
+</div>
+
+<!-- Exercise 4 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 4: تشخيص التهديدات الأمنية ومبادئ الحماية</h3><span class="badge-lvl wa">متوسط – متقدم</span></div>
+<p><b>على دفترك:</b> لكل سيناريو أمني أدناه، اكتب (1) اسم <b>التهديد</b> أو <b>المبدأ الأمني</b> بدقة من المحاضرة 11، و(2) <b>الآلية التقنية</b> الأنسب لمعالجته:
+<br>1) إدخال <code>' OR 1=1;--</code> في خانة اسم المستخدم لتجاوز شاشة الدخول.
+<br>2) حقن كود JavaScript خبيث داخل تعليق مستخدم في صفحة HTML ليُنفّذ في متصفح الزوار.
+<br>3) خداع عميل بنك مسجّل الدخول لينقر رابطاً مخفياً ينفّذ تحويلاً مالياً غير مقصود عبر جلسته النشطة.
+<br>4) عرض رسالة عامة «تعذر إكمال العملية» عند تعطل قاعدة البيانات بدلاً من طباعة SQL stack trace.
+<br>5) تقييد حساب «الضيف» بصلاحية العرض فقط دون التعديل، مع تطبيق جدار ناري + تشفير + مصادقة متعددة العوامل معاً.</p>
+<button class="btn p" onclick="toggleSol11('sol11-4',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol11-4">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+1) التهديد: <b>SQL Injection</b> ← الآلية: <b>Input Validation</b> (وتعقيم المدخلات/الاستعلامات المعامَلة).<br>
+2) التهديد: <b>Cross-Site Scripting (XSS)</b> ← الآلية: <b>Input Validation / Output Encoding</b>.<br>
+3) التهديد: <b>Cross-Site Request Forgery (CSRF)</b> ← الآلية: التحقق من مصدر الطلب ورموز الجلسة (Anti-CSRF / Authentication).<br>
+4) المبدأ: <b>Fail Securely</b> ← الآلية: <b>Error Handling</b> (رسائل خطأ عامة فقط).<br>
+5) المبدآن: <b>Least Privilege</b> (أقل صلاحية عبر RBAC / Authorization) + <b>Defense in Depth</b> (طبقات حماية متعددة).</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> الخلط الكلاسيكي هو بين <b>XSS</b> (حقن سكربت يُعرض في صفحة الويب) و<b>CSRF</b> (استغلال جلسة مستخدم مسجّل لتنفيذ إجراء غير مقصود كتحويل مالي).</div>
+</div>
+</div>
+
+<!-- Exercise 5 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 5: تحليل مفاضلات الجودة (Quality Trade-offs &amp; Wicked Problem)</h3><span class="badge-lvl er">مخادع</span></div>
+<p><b>على دفترك:</b> في كل حالة أدناه، حدّد <b>السمتين المتعارضتين</b> واذكر القرار أو النتيجة المعمارية وفق المحاضرة 11:
+<br>1) نظام مركبة فضائية: تقليل الوزن يتطلب شرائح أقل، وتقليل الطاقة يتطلب شرائح منخفضة الطاقة (لكنها أضعف فتحتاج عدداً أكبر!).
+<br>2) نظام كبح طوارئ لسيارة ذاتية القيادة: الحد الأقصى للتأخير <code>&lt; 5 ms</code>، لكن تشفير بيانات الحساسات يضيف <code>3 ms</code>.
+<br>3) نظام بنكي يطبق أعلى مستويات التشفير والمصادقة الصارمة.
+<br>4) نظام عالي الأداء كُتب بلغة تجميع/خصائص مرتبطة بعتاد منصة واحدة محددة.</p>
+<button class="btn p" onclick="toggleSol11('sol11-5',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol11-5">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+1) تعارض بين <b>تقليل الوزن</b> و<b>تقليل استهلاك الطاقة</b> — يوضح لماذا التصميم <b>Wicked Problem</b> (لا يوجد حل مثالي يرضي كل القيود معاً؛ يجب تحديد المتطلب الأكثر حرجاً).<br>
+2) تعارض بين <b>Performance (Latency)</b> و<b>Security</b> — الحل الأمثل هو <b>Hardware Offloading</b> (نقل التشفير لوحدة عتادية منفصلة تعمل بالتوازي).<br>
+3) تعارض بين <b>Security</b> و<b>Usability / Interoperability</b> (النظام شديد الأمان يكون أصعب في الاستخدام والتكامل، والنظام شديد التشغيل البيني قد يضعف أمانه).<br>
+4) تعارض بين <b>Performance</b> و<b>Portability</b> (الارتباط بمنصة محددة يرفع الأداء لكنه يُضعف قابلية النقل).</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> إذا سألك السؤال «لماذا يُعد التصميم Wicked Problem؟» فالمفتاح الدقيق: <b>وجود عدة بدائل مقبولة، وحل جانب معين قد يفرض قيوداً أو يخلق تعارضاً مع جانب آخر</b> (ليس تحليلياً بحتاً ولا يوجد Silver Bullet).</div>
+</div>
+</div>
+
+<!-- Exercise 6 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 6: اختيار أسلوب اختبار الـ NFRs وتوثيق النتائج</h3><span class="badge-lvl er">مخادع</span></div>
+<p><b>على دفترك:</b> أجب بدقة عن الأسئلة الأربعة التالية من شرائح اختبار NFRs في المحاضرة 11:
+<br>1) نريد التحقق من استقرار موقع تسجيل المقررات تحت الحمل الواقعي المتوقع (1000 طالب متزامن)، ثم دفعه إلى 5000 طالب لمعرفة متى وكيف ينهار. ما اسما الاختبارين بالترتيب؟
+<br>2) باحثون يعرضون لعبة واقع افتراضي للتدريب على الإخلاء على طلاب يُختارون عشوائياً في ممر الجامعة مع استبيان Likert من 7 نقاط. ما اسم أسلوب اختبار Usability هذا، وما الأسلوبان الآخران في المحاضرة؟
+<br>3) هل نختبر جميع المتطلبات غير الوظيفية دفعة واحدة أم كل متطلب على حدة؟
+<br>4) ما القيم الثلاث الرسمية التي تُسجّل بها نتيجة اختبار كل NFR؟</p>
+<button class="btn p" onclick="toggleSol11('sol11-6',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol11-6">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+1) الأول: <b>Load Testing</b> (الحمل المتوقع في ظروف الواقع)، والثاني: <b>Stress Testing</b> (الحدود القصوى المتطرفة لمعرفة نقطة الانهيار).<br>
+2) الأسلوب: <b>Hallway Testing</b> (اختبار الممرات بمستخدمين عشوائيين). والأسلوبان الآخران: <b>Remote Usability Testing</b> (عن بُعد من مواقع مختلفة) و<b>Expert Review</b> (تقييم خبراء).<br>
+3) نختبر <b>كل متطلب غير وظيفي على حدة (Separately)</b> ببيانات وسياق استخدام مناسبين.<br>
+4) القيم الثلاث: <b>Met</b> (متحقق)، <b>Not met</b> (غير متحقق)، <b>Not known</b> (غير معروف). وإذا كان Not met نفهم الانحراف ونعيد الاختبار لتقليله.</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> قد يعكس السؤال تعريفي <b>Load</b> و<b>Stress</b> أو يضع <code>Exploratory / Acceptance</code> كمشتتات بدل <b>Hallway Testing</b> (وهي دراسة د. شاتاي كاتال 2020 المذكورة بالاسم في الشريحة!).</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const tabs=['المبادئ','القيود','الأداء والتوسع','الأمان','المفاضلات','مراجعة'];
+const tabs=['المبادئ','القيود','الأداء والتوسع','الأمان','المفاضلات','مراجعة','📝 ورقة وقلم'];
 $('#nav').innerHTML=tabs.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
 function go(i){$$('section').forEach((s,j)=>s.classList.toggle('on',i==j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i==j));}
 $('#nav').onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};go(0);
@@ -204,6 +346,11 @@ $('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].m
 $('#quiz').onclick=e=>{const b=e.target.closest('.o');if(!b||b.parentNode.dataset.d)return;const i=+b.dataset.q,j=+b.dataset.o;b.parentNode.dataset.d=1;
 b.classList.add(j==Q[i][2]?'right':'wrong');if(j==Q[i][2])sc2++;else b.parentNode.querySelectorAll('.o')[Q[i][2]].classList.add('right');
 if(++ans==Q.length){$('#score').style.display='block';$('#score').textContent=`نتيجتك: ${sc2} / ${Q.length}`}};
+
+/* paper & pencil drills */
+function toggleSol11(id,btn){const el=document.getElementById(id);if(!el)return;const open=el.classList.toggle('open');if(btn)btn.textContent=open?'إخفاء الحل':'اكشف الحل خطوة بخطوة';}
+let all11=false;
+$('#toggleAll11').onclick=()=>{all11=!all11;$$('#s6 .drill-sol').forEach(el=>{el.classList.toggle('open',all11);const b=el.previousElementSibling;if(b&&b.tagName=='BUTTON')b.textContent=all11?'إخفاء الحل':'اكشف الحل خطوة بخطوة';});};
 </script>
 <script>
 (function(){

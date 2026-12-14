@@ -62,6 +62,11 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 .back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}
 .back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}
 .back-exam .qtag{font-size:.75rem;opacity:.85}
+.drill-sol{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
+.drill-sol.open{display:block}
+.tbl-r{text-align:right}
+.tbl-r th,.tbl-r td{text-align:right;vertical-align:top;padding:7px 9px}
+.badge-lvl{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -150,11 +155,182 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 <p><b>Acceptance:</b> <span class="tag">Alpha</span> داخل المؤسسة المطورة، <span class="tag">Beta</span> عملاء ودودون يجرّبون. <b>Stress:</b> دفع النظام لأقصى حدوده (JMeter). <b>Interface:</b> اختبار واجهة المكوّن المركّب. <b>Release:</b> إقناع العميل أنه جاهز.</p></div>
 <div class="card"><h2>اختبر نفسك</h2><div id="quiz"></div><div class="box" id="score" style="display:none"></div></div>
 </section>
+
+<section id="s7">
+<div class="card">
+<div class="hdr-row">
+<div><h2>📝 ورقة وقلم — تدريبات المحاضرة 9</h2><p class="mu">انقل جدول المقارنات السريعة في صفحة واحدة بدفترك، ثم حلّ التمارين الستة بيدك قبل الضغط على <b>«اكشف الحل خطوة بخطوة»</b>.</p></div>
+<button class="btn p" id="toggleAll9">إظهار / إخفاء جميع الحلول</button>
+</div>
+</div>
+
+<div class="card">
+<h2>📋 خريطة المقارنات السريعة للدفتر</h2>
+<div class="scroll"><table class="tbl-r">
+<tr><th>المقارنة</th><th>الوجه الأول</th><th>الوجه الثاني / البقية</th><th>القاعدة الذهبية للاختبار</th></tr>
+<tr><td><b>Static vs Dynamic (Unit)</b></td><td><b>Static:</b> بدون تشغيل (Walkthrough غير رسمي، Inspection رسمي، أدوات فحص النحو والمعايير)</td><td><b>Dynamic:</b> بتشغيل الكود (White-box، Black-box، Experience-based: Error guessing &amp; Exploratory، Data-structure)</td><td>الـ Static يكتشف العيوب (Defects) دون تنفيذ، والـ Dynamic يختبر السلوك بالتنفيذ.</td></tr>
+<tr><td><b>Stub vs Driver</b></td><td><b>Stub:</b> دالة وهمية <u>تُستدعى</u> من المكوّن المختبَر (بديل لوحدة سفلية)</td><td><b>Driver:</b> دالة وهمية <u>تستدعي</u> المكوّن المختبَر (بديل لوحدة علوية)</td><td>Top-down يحتاج <b>Stubs فقط</b>؛ Bottom-up يحتاج <b>Drivers فقط</b>.</td></tr>
+<tr><td><b>Horizontal Integration (4)</b></td><td><b>Top-down:</b> من Main نزولاً (Depth أو Breadth-first)، Stubs فقط.<br><b>Bottom-up:</b> من Terminal modules في Clusters، Drivers فقط.</td><td><b>Sandwich:</b> الاثنان معاً (Stubs + Drivers).<br><b>Big-bang:</b> دمج الكل دفعة واحدة (لا Stub ولا Driver).</td><td>في Big-bang عزل الأخطاء صعب جداً؛ وفي Bottom-up فقط الوحدات الطرفية تُختبَر منعزلة.</td></tr>
+<tr><td><b>Vertical Integration (ATDD)</b></td><td><b>Outer loop:</b> كتابة اختبار قبول فاشل (Acceptance test) لـ User Story</td><td><b>Inner loop:</b> دورة اختبارات وحدة (فشل ← نجاح ← Refactor)</td><td>ينجح اختبار القبول الخارجي عندما تخضرّ كل اختبارات الوحدة لتلك الشريحة.</td></tr>
+<tr><td><b>أنواع الاختبارات السوداء</b></td><td><b>Interface:</b> على واجهة المكوّن المركّب (A+B+C).<br><b>Release:</b> إقناع العميل من المواصفات فقط.</td><td><b>Alpha:</b> بموقع المطوّر مع الفريق.<br><b>Beta:</b> مستخدمون خارجيون.<br><b>Acceptance:</b> العميل للقبول والنشر.<br><b>Stress:</b> أقصى حدود (JMeter / LoadRunner).</td><td>JMeter مفتوح المصدر (Java) وLoadRunner تجاري؛ وAcceptance للأنظمة المخصصة غالباً.</td></tr>
+<tr><td><b>تقنيات BS 7925-2 الخمس</b></td><td><b>EP:</b> قيمة داخلية لكل قسم.<br><b>BVA:</b> قيم على حافتي كل حد.<br><b>Decision Table:</b> توليفات الشروط و<code>X</code>.</td><td><b>State Transition:</b> 4 أجزاء (States, Transitions, Events, Actions).<br><b>Use Case:</b> سيناريو النجاح + كل Extension.</td><td>نطبّق EP وBVA منفصلين لمعرفة هل الفشل في القسم كله أم الحد فقط؛ والـ State Table يكشف الانتقالات غير الصالحة.</td></tr>
+</table></div>
+</div>
+
+<!-- Exercise 1 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 1: Stubs و Drivers وترتيب الدمج (Depth-First vs Breadth-First)</h3><span class="badge-lvl ok">متوسط</span></div>
+<p>تأمّل هيكل الاستدعاءات التالي (من شريحة الكتاب ص460 في المحاضرة 9). <b>على دفترك:</b>
+(1) إذا أردنا إجراء Unit Test للمكوّن <code>M2</code> وحده، ما المكوّنات التي نحتاج لها <b>Stubs</b> وأيها نحتاج له <b>Driver</b>؟
+(2) اكتب ترتيب دمج المكوّنات في <b>Top-down Depth-first</b> مقابل <b>Top-down Breadth-first</b>.
+(3) في <b>Bottom-up Integration</b>، أي المكوّنات تُعد وحدات طرفية (Terminal modules) وتُختبَر في العزل أولاً؟</p>
+<div style="text-align:center;margin:10px 0">
+<svg viewBox="0 0 460 195" width="100%" style="max-width:460px">
+<g stroke="var(--bd)" stroke-width="2">
+<line x1="230" y1="36" x2="100" y2="78"/><line x1="230" y1="36" x2="230" y2="78"/><line x1="230" y1="36" x2="360" y2="78"/>
+<line x1="100" y1="106" x2="55" y2="146"/><line x1="100" y1="106" x2="145" y2="146"/>
+<line x1="230" y1="106" x2="230" y2="146"/>
+</g>
+<g class="n"><rect x="206" y="10" width="48" height="28" rx="7"/><text x="230" y="28" text-anchor="middle">M1</text></g>
+<g class="n cur"><rect x="76" y="78" width="48" height="28" rx="7"/><text x="100" y="96" text-anchor="middle">M2</text></g>
+<g class="n"><rect x="206" y="78" width="48" height="28" rx="7"/><text x="230" y="96" text-anchor="middle">M3</text></g>
+<g class="n"><rect x="336" y="78" width="48" height="28" rx="7"/><text x="360" y="96" text-anchor="middle">M4</text></g>
+<g class="n"><rect x="31" y="146" width="48" height="28" rx="7"/><text x="55" y="164" text-anchor="middle">M5</text></g>
+<g class="n"><rect x="121" y="146" width="48" height="28" rx="7"/><text x="145" y="164" text-anchor="middle">M6</text></g>
+<g class="n"><rect x="206" y="146" width="48" height="28" rx="7"/><text x="230" y="164" text-anchor="middle">M7</text></g>
+</svg>
+</div>
+<button class="btn p" onclick="toggleSol9('sol9-1',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol9-1">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+1) لاختبار <code>M2</code> وحده: يستدعي <code>M5</code> و<code>M6</code> ← نحتاج <b>Stubs</b> لـ <code>M5, M6</code>. ويُستدعى من <code>M1</code> ← نحتاج <b>Driver</b> يحاكي <code>M1</code>.<br>
+2) <b>Depth-first:</b> ندمج مساراً عميقاً أولاً: <code>M1 → M2 → M5</code> ثم <code>M6</code> ثم <code>M3 → M7</code> ثم <code>M4</code>.<br>
+<b>Breadth-first:</b> ندمج مستوى بمستوى: <code>M1</code> ← ثم <code>M2, M3, M4</code> ← ثم <code>M5, M6, M7</code>.<br>
+3) <b>Terminal modules (في Bottom-up):</b> هي الوحدات التي لا تستدعي غيرها: <code>M5, M6, M7, M4</code>.</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يخلط الطلاب كثيراً بين اتجاه Stub وDriver فيسأل الدكتور عن وحدة في الوسط (مثل <code>AIControl</code> أو <code>M2</code>) ويعكس الخيارات بينهما. تذكّر: <b>الـ Stub تحتك (تستدعيه)، والـ Driver فوقك (يستدعيك)</b>!</div>
+</div>
+</div>
+
+<!-- Exercise 2 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 2: استخراج EP و BVA بدقة خطوة عشرية (Step = 0.1)</h3><span class="badge-lvl ok">متوسط</span></div>
+<p>شركة شحن تحسب الأجرة حسب الوزن المقاس لأقرب <b>0.1 كجم</b>:
+أقل من <code>0.1</code> غير صالح؛ من <code>0.1</code> إلى <code>5.0</code> ⟵ 20 ريالاً؛ أكثر من <code>5.0</code> حتى <code>20.0</code> ⟵ 45 ريالاً؛ أكثر من <code>20.0</code> حتى <code>50.0</code> ⟵ 80 ريالاً؛ أكثر من <code>50.0</code> مرفوض.
+<br><b>على دفترك:</b> (1) اكتب جميع الأقسام (EP) الصالحة وغير الصالحة واختر قيمة <b>داخلية غير حدّية</b> لكل قسم. (2) استخرج جميع القيم الحدية الثمانية (BVA) بدقة <code>0.1</code>. (3) لماذا لا نكتفي بـ BVA وحده؟</p>
+<button class="btn p" onclick="toggleSol9('sol9-2',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol9-2">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+1) <b>أقسام EP (5 أقسام: 2 غير صالحين + 3 صالحة) مع قيم داخلية غير حدّية:</b><br>
+• غير صالح سفلي (<code>&lt; 0.1</code>): مثلاً <code>-2.0</code><br>
+• صالح 20 ريالاً (<code>0.1 .. 5.0</code>): مثلاً <code>2.5</code><br>
+• صالح 45 ريالاً (<code>5.1 .. 20.0</code>): مثلاً <code>12.0</code><br>
+• صالح 80 ريالاً (<code>20.1 .. 50.0</code>): مثلاً <code>35.0</code><br>
+• غير صالح علوي (<code>&gt; 50.0</code>): مثلاً <code>65.0</code><br>
+2) <b>القيم الحدية (BVA) بخطوة 0.1 (8 قيم):</b> <code>0.0, 0.1, 5.0, 5.1, 20.0, 20.1, 50.0, 50.1</code>.<br>
+3) <b>لماذا الاثنين معاً؟</b> إذا فشل اختبار حدّي فقط (مثلاً <code>5.0</code>)، فلن نعرف هل خطأ البرمجة في موضع الحد (<code>&lt;</code> بدل <code>&lt;=</code>) أم في منطق القسم كله.</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> في اختبار 2025 (Q12) كانت الخطوة <code>10</code> أميال فوقع الطلاب في خيار <code>999</code> بدل <code>990</code>! انتبه دائماً لـ <b>دقة القياس (Step)</b> في السؤال (هل هي 1 أم 10 أم 0.1 أم 0.01).</div>
+</div>
+</div>
+
+<!-- Exercise 3 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 3: شروط صحة التقسيم المتكافئ (EP) واختبار المدخلات غير الصالحة</h3><span class="badge-lvl wa">متوسط – متقدم</span></div>
+<p>للمتغير <code>SeasonQuarter</code> المجال <code>{Q1, Q2, Q3, Q4}</code>.
+<b>على دفترك:</b>
+(1) أيّ من التقسيمات التالية <b>غير صحيح</b> رياضياً ومنطقياً مع ذكر السبب:
+<br><span class="ltr" style="display:block;margin:6px 0">
+(a) {Q1}, {Q2}, {Q3}, {Q4}<br>
+(b) {Q1, Q2, Q3, Q4}<br>
+(c) {Q1, Q2}, {Q2, Q3, Q4}<br>
+(d) {Q1, Q3}, {Q2}
+</span>
+(2) في نموذج تسجيل مستخدم، لدينا حالتان غير صالحتين: <code>Age = -5</code> و<code>Balance = -100</code>. وفق نصيحة المحاضرة 9، هل نختبرهما في حالة اختبار واحدة أم في حالتين منفصلتين؟ ولماذا؟</p>
+<button class="btn p" onclick="toggleSol9('sol9-3',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol9-3">
+<div class="box ok"><b>✅ الحل النموذجي:</b><br>
+1) يجب أن تكون أقسام EP <b>منفصلة دون تقاطع (Disjoint)</b> و<b>تغطي المجال كاملاً (Complete)</b>:<br>
+• <code>(a)</code> و<code>(b)</code> صحيحان.<br>
+• <code>(c)</code> <b>غير صحيح</b> لتكرار <code>Q2</code> في قسمين (ليست Disjoint).<br>
+• <code>(d)</code> <b>غير صحيح</b> لأن <code>Q4</code> غير موجود في أي قسم (ليست Complete).<br>
+2) نختبرهما في <b>حالتين منفصلتين</b> (شرط غير صالح واحد فقط مع بقية المدخلات صالحة)، لأن جمع مدخلين غير صالحين قد يجعل رسالة خطأ الأول <b>تُخفي (Mask)</b> عدم فحص الثاني!</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> قد يبدو <code>{Q1, Q2, Q3, Q4}</code> قسماً واحداً «غريباً» فيستبعده الطالب، مع أنه تقسيم صحيح رياضياً إذا افترضنا سلوكاً موحداً. ابحث دائماً عن <b>التكرار (Overlap)</b> أو <b>النقص (Missing element)</b>!</div>
+</div>
+</div>
+
+<!-- Exercise 4 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 4: بناء Decision Table كامل (8 قواعد + التوليفات المستحيلة X)</h3><span class="badge-lvl wa">متوسط – متقدم</span></div>
+<p>مكتبة جامعية تطبّق قواعد الخصم التالية:
+(1) طالب مستجد (<code>Freshman</code>) يحصل على <b>15%</b>؛
+(2) طالب خريج (<code>Alumni</code>) يحصل على <b>10%</b>؛
+(3) حامل قسيمة معرض الكتاب (<code>Voucher</code>) يحصل على <b>20%</b>، ولكن <b>لا يمكن جمع القسيمة مع خصم المستجد</b> (يُمنح الأعلى 20% فقط)؛
+(4) الخصومات القابلة للجمع تُجمع، ولا يمكن للشخص أن يكون مستجداً وخريجاً في آن واحد.
+<br><b>على دفترك:</b> ابنِ جدول القرار المكوّن من 8 قواعد (<code>R1..R8</code>) واستخرج الخصم أو <code>X</code> لكل قاعدة.</p>
+<button class="btn p" onclick="toggleSol9('sol9-4',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol9-4">
+<div class="box ok"><b>✅ جدول القرار النموذجي:</b>
+<div class="scroll" style="margin-top:8px"><table>
+<tr><th>الشرط</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th></tr>
+<tr><td>Freshman (15%)</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>Alumni (10%)</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>Voucher (20%)</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td><b>الخصم %</b></td><td><b>X</b></td><td><b>X</b></td><td><b>20%</b></td><td><b>15%</b></td><td><b>30%</b></td><td><b>10%</b></td><td><b>20%</b></td><td><b>0%</b></td></tr>
+</table></div>
+<p style="margin:6px 0 0">• <b>R1 و R2 = X</b> (مستحيل أن يكون مستجداً وخريجاً معاً).<br>• <b>R3 = 20%</b> (القسيمة لا تُجمع مع خصم المستجد، فيأخذ 20%).<br>• <b>R5 = 30%</b> (الخريج + القسيمة تُجمع: 10% + 20%).</p></div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> في <code>R3</code> (Freshman=T, Voucher=T) يقع الطلاب بين كتابة <code>35%</code> أو كتابة <code>X</code>؛ انتبه للفرق بين <b>حالة مستحيلة منطقياً (<code>X</code>)</b> وبين <b>حالة ممكنة لكنها لا تجمع الخصمين (20%)</b> — تماماً كشريحة البطاقة الائتمانية في المحاضرة 9!</div>
+</div>
+</div>
+
+<!-- Exercise 5 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 5: بناء State Table لكشف الانتقالات غير الصالحة (Negative Tests)</h3><span class="badge-lvl er">مخادع</span></div>
+<p>بوابة دخول إلكترونية لها 4 حالات: <code>Locked</code>، <code>WaitPIN</code>، <code>Unlocked</code>، <code>Alarm</code>، و3 أحداث: <code>SwipeCard</code>، <code>ValidPIN</code>، <code>InvalidPIN</code>.
+الانتقالات الصالحة فقط هي:
+<code>Locked --SwipeCard--&gt; WaitPIN</code>،
+<code>WaitPIN --ValidPIN--&gt; Unlocked</code>،
+<code>WaitPIN --InvalidPIN--&gt; Alarm</code>.
+<br><b>على دفترك:</b> (1) ابنِ جدول الحالات (<code>State Table</code> بمقاس 4×3) واضعاً <code>Invalid</code> في كل خلية لا يوجد لها انتقال صالح. (2) كم عدد الانتقالات غير الصالحة؟ (3) اذكر حالتي اختبار سلبيتين (Negative tests) يكشفهما الجدول بسهولة مقارنة بالرسم.</p>
+<button class="btn p" onclick="toggleSol9('sol9-5',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol9-5">
+<div class="box ok"><b>✅ جدول الحالات النموذجي (4×3):</b>
+<div class="scroll" style="margin-top:8px"><table>
+<tr><th>الحالة \ الحدث</th><th>SwipeCard</th><th>ValidPIN</th><th>InvalidPIN</th></tr>
+<tr><td><b>Locked</b></td><td>WaitPIN</td><td>Invalid</td><td>Invalid</td></tr>
+<tr><td><b>WaitPIN</b></td><td>Invalid</td><td>Unlocked</td><td>Alarm</td></tr>
+<tr><td><b>Unlocked</b></td><td>Invalid</td><td>Invalid</td><td>Invalid</td></tr>
+<tr><td><b>Alarm</b></td><td>Invalid</td><td>Invalid</td><td>Invalid</td></tr>
+</table></div>
+<p style="margin:6px 0 0">• عدد الانتقالات الصالحة = <b>3</b>، وعدد الانتقالات غير الصالحة = <b>9</b>.<br>• أمثلة اختبارات سلبية: إدخال <code>ValidPIN</code> في حالة <code>Locked</code> قبل تمرير البطاقة، أو تمرير <code>SwipeCard</code> أثناء حالة <code>Alarm</code> للتأكد أن البوابة لا تُفتح.</p></div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يسأل الدكتور كثيراً: «لماذا نبني <b>State Table</b> إلى جانب <b>State Diagram</b>؟» الجواب الدقيق: لأن الرسم يبرز الانتقالات الصالحة، بينما الجدول يكشف <b>الانتقالات غير الصالحة (Invalid transitions)</b> لتصميم الاختبارات السلبية.</div>
+</div>
+</div>
+
+<!-- Exercise 6 -->
+<div class="card">
+<div class="hdr-row"><h3>تمرين 6: التمييز السريع بين أنواع الاختبارات السوداء المتشابهة</h3><span class="badge-lvl er">مخادع</span></div>
+<p><b>على دفترك:</b> اكتب الاسم الدقيق لنوع/تقنية الاختبار من المحاضرة 9 لكل سيناريو من السيناريوهات الخمسة التالية:
+<br>1) دمج المكوّنات <code>Auth, Cart, Pay</code> في نظام فرعي واحد <code>Checkout</code> واختبار الواجهة الخارجية لـ <code>Checkout</code> فقط.
+<br>2) دعوة مستخدمين من العميل للعمل مع فريق التطوير داخل مقر الشركة لتجربة النسخة قبل إطلاقها.
+<br>3) تشغيل Apache JMeter لمحاكاة معدل إدخال متطرف جداً لاكتشاف نقطة انهيار النظام.
+<br>4) كتابة اختبار قبول فاشل لـ User Story ثم حلقة اختبارات وحدة داخلية حتى ينجح اختبار القبول.
+<br>5) كتابة حالة اختبار واحدة لمسار النجاح الرئيسي وحالة اختبار لكل مسار بديل (Extension) في وصف عملية «تحويل بنكي».</p>
+<button class="btn p" onclick="toggleSol9('sol9-6',this)">اكشف الحل خطوة بخطوة</button>
+<div class="drill-sol" id="sol9-6">
+<div class="box ok"><b>✅ التصنيف النموذجي:</b><br>
+1) <b>Interface Testing</b> (اختبار واجهة المكوّن المركّب).<br>
+2) <b>Alpha Testing</b> (داخل موقع المطوّر مع فريق التطوير؛ أما Beta فيكون خارجياً لدى العملاء).<br>
+3) <b>Stress Testing</b> (دفع النظام لأقصى حدوده المتطرفة باستخدام JMeter أو LoadRunner).<br>
+4) <b>Vertical Integration Testing / ATDD</b> (حلقة قبول خارجية + حلقة وحدة داخلية).<br>
+5) <b>Use Case Testing</b> (اختبار سيناريو النجاح + اختبار لكل Extension).</div>
+<div class="box wa"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يخلط الطلاب بين <b>Interface Testing</b> و<b>Integration Testing</b> أو <b>Unit Testing</b>؛ تذكّر عبارة المحاضرة الحرفية: إذا دُمجت <code>A, B, C</code> في مكوّن مركّب وطُبّقت الاختبارات على <b>واجهة المكوّن المركّب فقط</b> فهذا <b>Interface Testing</b>!</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const tabs=['الخريطة','Stubs و Drivers','الدمج','EP و BVA','Decision Table','الحالات','مراجعة'];
+const tabs=['الخريطة','Stubs و Drivers','الدمج','EP و BVA','Decision Table','الحالات','مراجعة','📝 ورقة وقلم'];
 $('#nav').innerHTML=tabs.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
 function go(i){$$('section').forEach((s,j)=>s.classList.toggle('on',i==j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i==j));}
 $('#nav').onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};go(0);
@@ -239,6 +415,11 @@ $('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].m
 $('#quiz').onclick=e=>{const b=e.target.closest('.o');if(!b||b.parentNode.dataset.d)return;const i=+b.dataset.q,j=+b.dataset.o;b.parentNode.dataset.d=1;
 b.classList.add(j==Q[i][2]?'right':'wrong');if(j==Q[i][2])sc++;else b.parentNode.querySelectorAll('.o')[Q[i][2]].classList.add('right');
 if(++ans==Q.length){$('#score').style.display='block';$('#score').textContent=`نتيجتك: ${sc} / ${Q.length} ${sc==Q.length?'🎉':'، راجع التبويبات وأعد المحاولة'}`}};
+
+/* paper & pencil drills */
+function toggleSol9(id,btn){const el=document.getElementById(id);if(!el)return;const open=el.classList.toggle('open');if(btn)btn.textContent=open?'إخفاء الحل':'اكشف الحل خطوة بخطوة';}
+let all9=false;
+$('#toggleAll9').onclick=()=>{all9=!all9;$$('#s7 .drill-sol').forEach(el=>{el.classList.toggle('open',all9);const b=el.previousElementSibling;if(b&&b.tagName=='BUTTON')b.textContent=all9?'إخفاء الحل':'اكشف الحل خطوة بخطوة';});};
 </script>
 <script>
 (function(){

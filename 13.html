@@ -77,6 +77,9 @@
           <span>5. اختبر فهمك</span>
           <span id="quizBadge" class="px-1.5 py-0.2 rounded-md bg-emerald-100 text-emerald-700 text-[10px] code-font">0/8</span>
         </button>
+        <button type="button" data-tab="paper-pen" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900">
+          📝 ورقة وقلم
+        </button>
       </nav>
     </div>
   </header>
@@ -608,6 +611,456 @@
         </div>
       </div>
       <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 6: PAPER & PEN WORKSHEET (COMPARISON MAP + 6 EXERCISES)
+         ============================================================ -->
+    <section id="tab-paper-pen" class="tab-panel hidden space-y-5">
+
+      <!-- Section 1: Quick Comparison Map for Notebook -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">📋 خريطة المقارنات السريعة للدفتر</h2>
+            <p class="text-xs text-slate-500">ملخص مركّز في صفحة واحدة يجمع أدق الفروقات والمصطلحات والقواعد التي يكثر الخلط بينها في المحاضرة 13 (CMPS 310).</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold self-start">صفحة مراجعة الدفتر</span>
+        </div>
+
+        <!-- Table 1: The 5 Architectural Families -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead>
+              <tr class="bg-indigo-50 text-indigo-900 font-extrabold">
+                <th class="p-2.5 border-b border-l border-slate-200">العائلة المعمارية</th>
+                <th class="p-2.5 border-b border-l border-slate-200">الأنماط الفرعية</th>
+                <th class="p-2.5 border-b border-l border-slate-200">المكونات والموصلات</th>
+                <th class="p-2.5 border-b border-l border-slate-200">الميزة الجوهرية vs العيب الأهم</th>
+                <th class="p-2.5 border-b border-slate-200">أمثلة المحاضرة</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50/70">
+                <td class="p-2.5 border-l border-slate-200 font-extrabold text-indigo-800">1. Call-and-Return</td>
+                <td class="p-2.5 border-l border-slate-200 font-bold code-font">Layered Style<br><span class="text-[11px] font-sans text-slate-500">(+ مقارنة MVC)</span></td>
+                <td class="p-2.5 border-l border-slate-200"><strong>Layers</strong> + بروتوكولات تواصل بين <strong>الطبقات المتجاورة فقط</strong> (Adjacent).</td>
+                <td class="p-2.5 border-l border-slate-200"><span class="text-emerald-700 font-bold">✓</span> تماسك عالٍ، Modifiability (يؤثر على طبقتين كحد أقصى)، Portability.<br><span class="text-rose-700 font-bold">✗</span> كثرة الطبقات تبطئ الأداء + طبقة البيانات عنق زجاجة.</td>
+                <td class="p-2.5">OSI (7 Layers)، نظام التشغيل OS، محرك بحث Google.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="p-2.5 border-l border-slate-200 font-extrabold text-emerald-800">2. Independent Components</td>
+                <td class="p-2.5 border-l border-slate-200 font-bold code-font">2.1 Implicit (Pub-Sub, Event)<br>2.2 C/S &amp; P2P</td>
+                <td class="p-2.5 border-l border-slate-200"><strong>MOM Queues</strong> (<span class="code-font">Put/Fetch</span>)، <strong>Event Bus</strong>، أو <strong>Network Protocols</strong> في C/S وP2P.</td>
+                <td class="p-2.5 border-l border-slate-200"><span class="text-emerald-700 font-bold">✓</span> فك ارتباط (Decoupling) عالٍ وتوسّع وآلاف الرسائل/ثانية.<br><span class="text-rose-700 font-bold">✗</span> MOM نقطة فشل وحيدة (SPOF) + ضعف الفهم (لا نعرف الترتيب).</td>
+                <td class="p-2.5">Redis/RabbitMQ (Pub-Sub)، Kafka/Spring (Event-Based)، C/S، P2P.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="p-2.5 border-l border-slate-200 font-extrabold text-amber-800">3. Data Flow</td>
+                <td class="p-2.5 border-l border-slate-200 font-bold code-font">3.1 Pipes &amp; Filters<br>3.2 Batch Sequential</td>
+                <td class="p-2.5 border-l border-slate-200"><strong>Filters</strong> (مكونات تحويل) + <strong>Pipes</strong> (قنوات تدفق) أو تمرير كتلة <strong>Aggregate</strong>.</td>
+                <td class="p-2.5 border-l border-slate-200"><span class="text-emerald-700 font-bold">✓</span> Pipe&amp;Filter: توازي ممكن + نتائج فورية + إعادة ترتيب.<br><span class="text-rose-700 font-bold">✗</span> ضعيف مع UI؛ وBatch Sequential بلا توازي وبـ High Latency.</td>
+                <td class="p-2.5">UNIX Shell (<span class="code-font" dir="ltr">ls | grep | sort</span>)، Compilers، Payroll/Financial Batch.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="p-2.5 border-l border-slate-200 font-extrabold text-violet-800">4. Virtual Machines</td>
+                <td class="p-2.5 border-l border-slate-200 font-bold code-font">4.1 Interpreters<br>4.2 Rule-Based</td>
+                <td class="p-2.5 border-l border-slate-200">Interpreter+State+UI أو <strong>Inference Engine + Knowledge Base</strong>؛ موصلات: Direct Calls &amp; Shared Memory.</td>
+                <td class="p-2.5 border-l border-slate-200"><span class="text-emerald-700 font-bold">✓</span> يمكّن المستخدم من البرمجة بنفسه أو الاستنتاج المنطقي.<br><span class="text-rose-700 font-bold">✗</span> مكونات مترابطة بشدة (Tightly Interconnected).</td>
+                <td class="p-2.5">Excel Formulas، لغات DSL، الأنظمة الخبيرة القائمة على القواعد.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="p-2.5 border-l border-slate-200 font-extrabold text-rose-800">5. Data-Centric</td>
+                <td class="p-2.5 border-l border-slate-200 font-bold code-font">5.1 Blackboard<br>5.2 Repository</td>
+                <td class="p-2.5 border-l border-slate-200">مخزن بيانات مركزي ("مركز القيادة") + أنظمة مستقلة عبر <strong>تنبيهات (Active)</strong> أو <strong>استعلامات (Queries)</strong>.</td>
+                <td class="p-2.5 border-l border-slate-200"><span class="text-emerald-700 font-bold">✓</span> سهولة Backup/Security وتماسك عالٍ.<br><span class="text-rose-700 font-bold">✗</span> اقتران عالٍ بـ Data Format/Schema + المخزن <strong>SPOF</strong>.</td>
+                <td class="p-2.5">AI &amp; Compilers (Blackboard)، حجز الطيران وتتبع السفن (Repository)، قاعدة بيانات المستشفى.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table 2: High-Confusion Distinctions -->
+        <div class="pt-1 space-y-2">
+          <h3 class="text-sm font-extrabold text-slate-900">⚡ فروقات دقيقة يكثر الخلط بينها (للنقل في هامش الدفتر)</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 font-extrabold">
+                  <th class="p-2.5 border-b border-l border-slate-200 w-44">المقارنة الحاسمة</th>
+                  <th class="p-2.5 border-b border-l border-slate-200">الطرف الأول</th>
+                  <th class="p-2.5 border-b border-slate-200">الطرف الثاني</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td class="p-2.5 border-l border-slate-200 font-bold text-slate-900">Style vs. Pattern</td>
+                  <td class="p-2.5 border-l border-slate-200"><strong>Architectural Style:</strong> مبادئ شاملة لتنظيم الهيكل العام للنظام (مثل Layered).</td>
+                  <td class="p-2.5"><strong>Architectural Pattern:</strong> حل محدد لتحدٍّ معماري متكرر (مثل MVC، Microkernel/Plug-in، Microservices).</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border-l border-slate-200 font-bold text-slate-900">Component vs. Connector</td>
+                  <td class="p-2.5 border-l border-slate-200"><strong>Component:</strong> يقدّم خدمات <strong>خاصة بالتطبيق (Application-specific)</strong> عبر واجهة صريحة.</td>
+                  <td class="p-2.5"><strong>Connector:</strong> ينظّم التفاعل بآليات <strong>مستقلة عن التطبيق (Application-independent)</strong>: Procedure call, Message passing, Pipe, Shared memory, Event broadcast.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border-l border-slate-200 font-bold text-slate-900">Web vs. App Server</td>
+                  <td class="p-2.5 border-l border-slate-200"><strong>Web Server:</strong> محتوى <strong>ثابت</strong> عبر HTTP (Nginx, IIS, Cloudflare, Tomcat) — <em>وهو مجموعة جزئية من App Server</em>.</td>
+                  <td class="p-2.5"><strong>Application Server:</strong> محتوى <strong>ديناميكي</strong> وتنفيذ كود الخادم (JBoss, Glassfish, Geronimo, WebSphere, WebLogic).</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border-l border-slate-200 font-bold text-slate-900">Layered vs. MVC</td>
+                  <td class="p-2.5 border-l border-slate-200"><strong>Layered:</strong> يشمل النظام كله؛ يمنع تخطي الطبقات (Adjacent only).</td>
+                  <td class="p-2.5"><strong>MVC:</strong> غالباً لطبقة العرض (Presentation)؛ مكوناته الثلاثة تتخاطب مباشرة.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border-l border-slate-200 font-bold text-slate-900">Pipe&amp;Filter vs. Batch Seq.</td>
+                  <td class="p-2.5 border-l border-slate-200"><strong>Pipe-and-Filter:</strong> التوازي ممكن (Concurrency) وتدفق مستمر بنتائج فورية.</td>
+                  <td class="p-2.5"><strong>Batch Sequential:</strong> "The Granddaddy of Styles" — لا توازي، Latency مرتفع، تمرير البيانات ككتلة (Aggregate).</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border-l border-slate-200 font-bold text-slate-900">Blackboard vs. Repository</td>
+                  <td class="p-2.5 border-l border-slate-200"><strong>Blackboard (Active):</strong> المخزن <strong>يُنبّه (Alerts)</strong> المشتركين تلقائياً عند تغيير البيانات.</td>
+                  <td class="p-2.5"><strong>Repository (Passive):</strong> الأنظمة المستقلة <strong>تفحص وتستعلم (Queries/Updates)</strong> المخزن بنفسها.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: 6 Progressive Paper & Pen Exercises -->
+      <div class="space-y-4">
+
+        <!-- Exercise 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">✏️ تمرين 1: تفكيك العناصر المعمارية وخصائص Style الثلاث (Taylor 2009)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">متوسط</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            أمامك قائمة من عناصر وأسماء معمارية مأخوذة من نظام برمجي متكامل. حلّ المطلوب على دفترك بدقة:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-slate-900 mb-1">القائمة (أ) — عناصر معمارية:</div>
+              <div class="code-font text-slate-700 leading-6" dir="ltr">1) Billing Service &nbsp; 2) UNIX Pipe<br>3) Event Broadcast &nbsp; 4) Patient Record Module<br>5) Shared Memory</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-slate-900 mb-1">القائمة (ب) — أسماء معمارية:</div>
+              <div class="code-font text-slate-700 leading-6" dir="ltr">1) Layered &nbsp; 2) MVC &nbsp; 3) Microkernel (Plug-in)<br>4) Client-Server &nbsp; 5) Microservices</div>
+            </div>
+          </div>
+          <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>صنّف كل عنصر في القائمة (أ) إلى <strong>Component</strong> أم <strong>Connector</strong> مع ذكر معيار التمييز من المحاضرة.</li>
+            <li>صنّف كل اسم في القائمة (ب) إلى <strong>Architectural Style</strong> أم <strong>Architectural Pattern</strong> وفق تصنيف السلايد 3.</li>
+            <li>اذكر <strong>الخصائص الثلاث الأساسية</strong> لأي Architectural Style (حسب Taylor et al., 2009) وطبّقها بمثال مختصر على <strong>Layered Style</strong>.</li>
+          </ol>
+          <button type="button" data-sol="l13-sol1" class="pp-tog px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">اكشف الحل خطوة بخطوة</button>
+          <div id="l13-sol1" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed">
+            <div class="font-extrabold text-emerald-900">✅ الحل خطوة بخطوة</div>
+            <ol class="list-decimal list-inside space-y-1.5">
+              <li><strong>تصنيف القائمة (أ):</strong>
+                <br>• <strong>Components</strong> (خدمات خاصة بالتطبيق <em>Application-specific</em> مع واجهة صريحة): <code>Billing Service</code>، <code>Patient Record Module</code>.
+                <br>• <strong>Connectors</strong> (آليات تفاعل مستقلة عن التطبيق <em>Application-independent</em>): <code>UNIX Pipe</code>، <code>Event Broadcast</code>، <code>Shared Memory</code>.
+              </li>
+              <li><strong>تصنيف القائمة (ب):</strong>
+                <br>• <strong>Architectural Styles</strong> (مبادئ شاملة للهيكل العام): <code>Layered</code>، <code>Client-Server</code>.
+                <br>• <strong>Architectural Patterns</strong> (حلول محددة لتحدٍّ متكرر): <code>MVC</code>، <code>Microkernel (Plug-in)</code>، <code>Microservices</code>.
+              </li>
+              <li><strong>الخصائص الثلاث (Taylor 2009) وتطبيقها على Layered Style:</strong>
+                <br>• <strong>Vocabulary:</strong> أنواع المكونات والموصلات (الطبقات وبروتوكولات التواصل بينها).
+                <br>• <strong>Configuration Rules:</strong> القيود الطوبولوجية (كل طبقة تتواصل فقط مع الطبقات المجاورة لها — Adjacent layers only).
+                <br>• <strong>Semantic Interpretation:</strong> المعنى الدلالي للتركيب (كل طبقة تقدم خدمات للطبقة التي تعلوها وتستخدم خدمات الطبقة التي أسفلها فقط).
+              </li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-xs text-slate-800 leading-relaxed">
+            <strong class="text-amber-900">⚠️ فخ الاختياري (MCQ Trap):</strong> يُخدع الطلاب بسؤال "أيٌّ مما يلي يُعد Connector وليس Component؟" فيختارون خدمة بيانات، أو يخلطون في صفة الموصّل فيظنون أنه <em>Application-specific</em>؛ تذكّر القاعدة العكسية: <strong>Component = Application-specific</strong>، أما <strong>Connector = Application-independent</strong>.
+          </div>
+        </div>
+
+        <!-- Exercise 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">✏️ تمرين 2: تحليل المعمارية الطبقية (4-Tier) وWeb vs. Application Server</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">متوسط</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            تأمل مخطط النشر رباعي المستويات (4-Tier Layered System) أدناه، ثم أجب على الأسئلة في دفترك:
+          </p>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 overflow-x-auto">
+            <svg class="w-full max-w-[620px] mx-auto h-auto" viewBox="0 0 620 155" role="img" aria-label="4-Tier Layered Architecture with Cross-Cutting Concerns">
+              <rect x="14" y="14" width="435" height="28" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+              <text x="231" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">Tier 1: Presentation Layer (Client Browser / UI)</text>
+              <rect x="14" y="48" width="435" height="28" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <text x="231" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">Tier 2: Web Server (Static Content via HTTP)</text>
+              <rect x="14" y="82" width="435" height="28" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="231" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">Tier 3: Application Server (Business / Dynamic Logic)</text>
+              <rect x="14" y="116" width="435" height="28" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="231" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Tier 4: Data / Persistence Layer (Database Server)</text>
+
+              <rect x="466" y="14" width="140" height="130" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <text x="536" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Cross-Cutting</text>
+              <text x="536" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">• Authentication</text>
+              <text x="536" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">• Authorization</text>
+              <text x="536" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">• Logging</text>
+            </svg>
+          </div>
+          <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>إذا عدّلنا البنية الداخلية لـ <strong>Tier 3</strong> مع بقاء واجهتها ثابتة، كم طبقة تتأثر كحد أقصى حسب قاعدة Layered Style؟ وهل يُسمح لـ Tier 1 بمخاطبة Tier 4 مباشرة؟</li>
+            <li>صنّف المنتجات التالية إلى <strong>Web Server</strong> أم <strong>Application Server</strong>: (<span class="code-font">Nginx, JBoss, Microsoft-IIS, Oracle WebLogic, Cloudflare, IBM WebSphere</span>)، ثم اذكر العلاقة التعريفية الدقيقة بينهما.</li>
+            <li>في تقييم صفات الجودة (Quality Attributes): كيف نحقق <strong>Availability</strong> و<strong>Scalability</strong> في هذا التصميم؟ وأي طبقة تصبح غالباً <strong>عنق الزجاجة (Bottleneck)</strong>؟</li>
+          </ol>
+          <button type="button" data-sol="l13-sol2" class="pp-tog px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">اكشف الحل خطوة بخطوة</button>
+          <div id="l13-sol2" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed">
+            <div class="font-extrabold text-emerald-900">✅ الحل خطوة بخطوة</div>
+            <ol class="list-decimal list-inside space-y-1.5">
+              <li><strong>قاعدة الجوار والأثر:</strong> التعديل في طبقة واحدة يؤثر على <strong>طبقتين مجاورتين كحد أقصى</strong> (Tier 2 وTier 4)، بل إذا بقيت الواجهة ثابتة تماماً لا تضطرب الطبقات الأخرى (Modifiability). <strong>ولا يُسمح</strong> لـ Tier 1 بمخاطبة Tier 4 مباشرة لأن القيود الطوبولوجية تحصر التفاعل في الطبقات المتجاورة (Adjacent layers).</li>
+              <li><strong>التصنيف والعلاقة الدقيقة:</strong>
+                <br>• <strong>Web Servers (محتوى ثابت):</strong> <code>Nginx</code>، <code>Microsoft-IIS</code>، <code>Cloudflare</code> (وكذلك <code>Apache Tomcat</code> في السلايد 18).
+                <br>• <strong>Application Servers (محتوى ديناميكي):</strong> <code>JBoss</code>، <code>Oracle WebLogic</code>، <code>IBM WebSphere</code> (وكذلك <code>Glassfish</code> و<code>Apache Geronimo</code>).
+                <br>• <strong>العلاقة:</strong> بالتعريف الدقيق يُعدّ <strong>Web Server مجموعة جزئية (Subset) من Application Server</strong> لأن Application Server يستطيع عادةً تسليم محتوى الويب أيضاً.
+              </li>
+              <li><strong>تحليل صفات الجودة:</strong> تتحقق <strong>Availability</strong> و<strong>Scalability</strong> عبر <strong>تكرار الخوادم (Replication)</strong> في كل Tier (فإذا تعطل خادم يُحوّل الطلب تلقائياً لنسخة حية مع انخفاض مؤقت في جودة الخدمة). وتصبح <strong>طبقة إدارة البيانات (Data Management Tier)</strong> في الواقع العملي هي <strong>عنق الزجاجة (Bottleneck)</strong> على سعة النظام.</li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-xs text-slate-800 leading-relaxed">
+            <strong class="text-amber-900">⚠️ فخ الاختياري (MCQ Trap):</strong> يعكس الاختبار العبارة ليكتب "Application Server is a subset of Web Server" أو يسأل عن الطبقة التي تسبب Bottleneck فيختار الطالب Presentation؛ الصحيح أن <strong>Web Server ⊂ Application Server</strong>، وطبقة <strong>Data</strong> هي عنق الزجاجة.
+          </div>
+        </div>
+
+        <!-- Exercise 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">✏️ تمرين 3: تتبّع دورة MVC ومقارنتها بالمعمارية الطبقية (Layered)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">متوسط – متقدم</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            في تطبيق متجر إلكتروني يخدم مستخدمي الويب والجوال معاً، ضغط المستخدم على زر <strong>«إضافة منتج إلى سلة التسوق»</strong>. تأمل الهيكل التالي وحل المطلوب على دفترك:
+          </p>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 overflow-x-auto">
+            <svg class="w-full max-w-[560px] mx-auto h-auto" viewBox="0 0 560 140" role="img" aria-label="MVC Request Flow">
+              <circle cx="48" cy="70" r="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+              <text x="48" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">User</text>
+
+              <rect x="135" y="14" width="135" height="44" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+              <text x="202" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">Controller</text>
+              <text x="202" y="49" text-anchor="middle" font-size="10" fill="#4f46e5">Step ① → Step ②</text>
+
+              <rect x="370" y="48" width="145" height="44" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="442" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Model</text>
+              <text x="442" y="83" text-anchor="middle" font-size="10" fill="#059669">Data &amp; Logic</text>
+
+              <rect x="135" y="84" width="135" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+              <text x="202" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">View</text>
+              <text x="202" y="119" text-anchor="middle" font-size="10" fill="#b45309">Step ③ → Step ④</text>
+
+              <line x1="72" y1="60" x2="133" y2="38" stroke="#4f46e5" stroke-width="2"/>
+              <line x1="270" y1="38" x2="368" y2="62" stroke="#4f46e5" stroke-width="2"/>
+              <line x1="368" y1="78" x2="270" y2="104" stroke="#059669" stroke-width="2"/>
+              <line x1="133" y1="104" x2="72" y2="80" stroke="#d97706" stroke-width="2"/>
+            </svg>
+          </div>
+          <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>تتبّع <strong>الخطوات الأربع (① إلى ④)</strong> لعملية إضافة المنتج للسلة، وحدّد أين يوضع <strong>منطق التنسيق (Coordination Logic)</strong> وأين يوضع <strong>منطق التطبيق وحفظ البيانات</strong>.</li>
+            <li>كيف يثبت هذا المثال (ويب + جوال) ميزتَي <strong>Flexibility</strong> و<strong>Reusability</strong> في MVC؟ وما <strong>العيب الوحيد</strong> المذكور في المحاضرة؟</li>
+            <li>هل يتعارض استخدام MVC مع المعمارية الطبقية (Layered)؟ اشرح كيف يجتمعان في تطبيق مؤسسي واحد مع ذكر فرقَين بينهما.</li>
+          </ol>
+          <button type="button" data-sol="l13-sol3" class="pp-tog px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">اكشف الحل خطوة بخطوة</button>
+          <div id="l13-sol3" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed">
+            <div class="font-extrabold text-emerald-900">✅ الحل خطوة بخطوة</div>
+            <ol class="list-decimal list-inside space-y-1.5">
+              <li><strong>تتبّع الخطوات الأربع:</strong>
+                <br>• <strong>①</strong> يستقبل <strong>Controller</strong> إدخال المستخدم (النقرة/الطلب) — وهو المكان الذي يوضع فيه <strong>منطق التنسيق (Coordination Logic)</strong>.
+                <br>• <strong>②</strong> يُوجّه الـ Controller الـ <strong>Model</strong> لتنفيذ الإجراء (إضافة المنتج للسلة وحفظ الحالة) — فالـ Model يحمل <strong>بيانات التطبيق ومنطقه</strong>.
+                <br>• <strong>③</strong> يُمرَّر الـ Model المحدّث إلى الـ <strong>View</strong> ليحوّله إلى صيغة العرض المناسبة.
+                <br>• <strong>④</strong> يُعيد الـ View الاستجابة المرئية النهائية للمستخدم.
+              </li>
+              <li><strong>الميزات والعيب:</strong>
+                <br>• <strong>Flexibility:</strong> يمكن تغيير واجهة الـ View بالكامل دون لمس الـ Model.
+                <br>• <strong>Reusability:</strong> يمكن استخدام <strong>نفس الـ Model</strong> مع عدة Views مختلفة (Web View وMobile View).
+                <br>• <strong>العيب:</strong> الاعتماد الكبير على إطار عمل وأدوات تدعم MVC (مثل <code>ASP.NET MVC</code>، <code>Ruby on Rails</code>).
+              </li>
+              <li><strong>العلاقة مع Layered:</strong> لا يتعارضان؛ فتطبيق مؤسسي مبني بـ <strong>Layered</strong> (يشمل النظام كله بتواصل بين الطبقات المتجاورة فقط) يمكن أن يستخدم <strong>MVC</strong> داخل <strong>طبقة العرض (Presentation Layer)</strong> فقط، بينما تبقى طبقات API والبيانات والاتصال مهيكلة طبقياً.</li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-xs text-slate-800 leading-relaxed">
+            <strong class="text-amber-900">⚠️ فخ الاختياري (MCQ Trap):</strong> يخلط الطلاب بين أدوار MVC فيسندون <em>Coordination Logic</em> إلى الـ Model، أو يعتقدون أن MVC لا يسمح بتخاطب مكوناته مباشرة مثل Layered؛ الصحيح أن <strong>Controller = Coordination Logic</strong>، ومكونات MVC تتخاطب فيما بينها بعكس قيود Layered.
+          </div>
+        </div>
+
+        <!-- Exercise 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">✏️ تمرين 4: تصميم خط أنابيب Pipe-and-Filter ومقارنته مع Batch Sequential</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">متقدم</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            في سيناريو معالجة طلبات المؤسسة (سلايد 40)، تصل رسائل الطلبات <strong>مشفّرة</strong> وتحمل <strong>شهادة رقمية للمصادقة</strong> وقد تكون <strong>مكررة</strong> من أطراف خارجية، ونريد تحويلها إلى تدفق طلبات نصية فريدة ونظيفة. كما أمامك أمر UNIX التالي: <code class="code-font px-1.5 py-0.5 rounded bg-slate-100" dir="ltr">ls invoices | grep -e August | sort</code>.
+          </p>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 overflow-x-auto">
+            <svg class="w-full max-w-[600px] mx-auto h-auto" viewBox="0 0 600 84" role="img" aria-label="Pipe and Filter Pipeline">
+              <rect x="8" y="20" width="96" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+              <text x="56" y="39" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">Encrypted</text>
+              <text x="56" y="54" text-anchor="middle" font-size="10" fill="#64748b">Dup Stream</text>
+
+              <line x1="104" y1="42" x2="146" y2="42" stroke="#4f46e5" stroke-width="2.2"/>
+              <text x="125" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4f46e5">Pipe</text>
+
+              <rect x="148" y="20" width="96" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+              <text x="196" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#312e81">Filter 1: ?</text>
+
+              <line x1="244" y1="42" x2="286" y2="42" stroke="#4f46e5" stroke-width="2.2"/>
+              <text x="265" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4f46e5">Pipe</text>
+
+              <rect x="288" y="20" width="96" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="336" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Filter 2: ?</text>
+
+              <line x1="384" y1="42" x2="426" y2="42" stroke="#4f46e5" stroke-width="2.2"/>
+              <text x="405" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4f46e5">Pipe</text>
+
+              <rect x="428" y="20" width="96" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+              <text x="476" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Filter 3: ?</text>
+
+              <line x1="524" y1="42" x2="554" y2="42" stroke="#4f46e5" stroke-width="2.2"/>
+              <text x="576" y="46" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">Clean✓</text>
+            </svg>
+          </div>
+          <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>رتّب الفلاتر الثلاثة (<code>Decrypt</code>، <code>Authenticate</code>، <code>De-Duplicate</code>) في أماكنها المنطقية الصحيحة، ثم حدّد الـ <strong>Components</strong> والـ <strong>Connectors</strong> في أمر UNIX أعلاه.</li>
+            <li>كيف نصمّم البنية التحتية لخط أنابيب (Pipeline) في نظام مؤسسي عملياً حسب السلايد 44؟</li>
+            <li>قارن في 3 نقاط بين <strong>Pipe-and-Filter</strong> و<strong>Batch Sequential</strong>، واذكر متى يكون Pipe-and-Filter خياراً <strong>سيئاً</strong>.</li>
+          </ol>
+          <button type="button" data-sol="l13-sol4" class="pp-tog px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">اكشف الحل خطوة بخطوة</button>
+          <div id="l13-sol4" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed">
+            <div class="font-extrabold text-emerald-900">✅ الحل خطوة بخطوة</div>
+            <ol class="list-decimal list-inside space-y-1.5">
+              <li><strong>ترتيب الفلاتر وتفكيك UNIX:</strong>
+                <br>• الترتيب المنطقي: <strong>Filter 1 = Decrypt</strong> (لفك تشفير الرسالة أولاً) ← <strong>Filter 2 = Authenticate</strong> (للتحقق من الشهادة الرقمية وإسقاط غير الموثوقين) ← <strong>Filter 3 = De-Duplicate</strong> (لإزالة الطلبات المكررة).
+                <br>• في أمر UNIX: الـ <strong>Components (Filters)</strong> هي <code>ls</code>، <code>grep</code>، <code>sort</code>؛ والـ <strong>Connectors (Pipes)</strong> هي الرمز <code>|</code>.
+              </li>
+              <li><strong>التنفيذ العملي (Slide 44):</strong> يمكن استخدام <strong>سلسلة من طوابير الرسائل (Sequence of Message Queues)</strong> لتوفير البنية التحتية لخط الأنابيب.</li>
+              <li><strong>المقارنة ومتى يفشل Pipe-and-Filter:</strong>
+                <br>• <strong>Pipe-and-Filter:</strong> التوازي ممكن (Concurrency Possible)، النتائج تبدأ بالظهور فوراً، وتمر البيانات كتدفق مستمر (Stream).
+                <br>• <strong>Batch Sequential:</strong> يُلقّب بـ <em>"The Granddaddy of Styles"</em>، <strong>لا يوجد توازي (No Concurrency)</strong>، زمن انتظار مرتفع (<strong>High Latency</strong>)، وتُمرّر البيانات <strong>ككتلة مجمّعة (Aggregate)</strong> بعد اكتمال كل برنامج.
+                <br>• <strong>عيب Pipe-and-Filter:</strong> يناسب المعالجة الدفعية الثقيلة، لكنه <strong>لا يعمل جيداً مع أي نوع من التفاعل المباشر مع المستخدم (User Interaction / UI)</strong>.
+              </li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-xs text-slate-800 leading-relaxed">
+            <strong class="text-amber-900">⚠️ فخ الاختياري (MCQ Trap):</strong> يتكرر السؤال: "أي نمط بيانات لا يدعم التوازي وله High Latency ويُعرف بـ Granddaddy of Styles؟" — كثير من الطلاب يختارون <em>Pipe-and-Filter</em> لتشابه الاسم، بينما الإجابة الدقيقة هي <strong>Batch Sequential</strong>.
+          </div>
+        </div>
+
+        <!-- Exercise 5 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">✏️ تمرين 5: تتبّع MOM (Put/Fetch) والتفريق بين أنماط Independent Components</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">متقدم</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            تأمل مخطط التواصل غير المتزامن عبر <strong>Message-Oriented Middleware (MOM)</strong> أدناه، ثم حل المطلوب في دفترك:
+          </p>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 overflow-x-auto">
+            <svg class="w-full max-w-[580px] mx-auto h-auto" viewBox="0 0 580 96" role="img" aria-label="MOM Put and Fetch Queue">
+              <rect x="14" y="22" width="130" height="52" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+              <text x="79" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#312e81">Invoking Thread</text>
+              <text x="79" y="62" text-anchor="middle" font-size="10" fill="#4f46e5">(Sender / Publisher)</text>
+
+              <line x1="144" y1="48" x2="210" y2="48" stroke="#4f46e5" stroke-width="2.2"/>
+              <text x="177" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">Put(q, m)</text>
+
+              <rect x="212" y="18" width="156" height="60" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+              <text x="290" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#fcd34d">MOM Queue</text>
+              <text x="290" y="63" text-anchor="middle" font-size="10" fill="#cbd5e1">[Msg1] [Msg2] [Msg3]</text>
+
+              <line x1="368" y1="48" x2="434" y2="48" stroke="#059669" stroke-width="2.2"/>
+              <text x="401" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Fetch(q, m)</text>
+
+              <rect x="436" y="22" width="130" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="501" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Invoked Thread</text>
+              <text x="501" y="62" text-anchor="middle" font-size="10" fill="#059669">(Listener / Receiver)</text>
+            </svg>
+          </div>
+          <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>قارن بين أثر تعطل <strong>الـ Listener</strong> مؤقتاً مقابل أثر تعطل <strong>الـ MOM</strong> نفسه على استمرار عمل النظام، واذكر <strong>العيوب الثلاثة</strong> لـ MOM كما وردت في السلايد 33.</li>
+            <li>اربط كل وصف بالنمط الفرعي الأدق ضمن عائلة <strong>Independent Components</strong>:
+              <br>أ) أدواته <code>Redis</code> و<code>RabbitMQ</code> والمشتركون ينفذون <code>register/deregister</code>.
+              <br>ب) أدواته <code>Apache Kafka</code> و<code>Java Spring</code> وموصلاته <code>Event Buses</code>.
+              <br>ج) العميل يعرف هوية الخادم، لكن الخادم لا يعرف عدد أو هويات العملاء.
+              <br>د) كل عقدة تعمل كعميل وكخادم معاً ولها حالتها وخيط تنفيذها المستقل.
+            </li>
+            <li>كيف نُعالج مشكلة التوافر (Availability) في MOM رغم أنه نقطة فشل وحيدة؟ وماذا يحدث للـ Modifiability لو تغيّرت صيغة الرسالة (Message Format)؟</li>
+          </ol>
+          <button type="button" data-sol="l13-sol5" class="pp-tog px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">اكشف الحل خطوة بخطوة</button>
+          <div id="l13-sol5" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed">
+            <div class="font-extrabold text-emerald-900">✅ الحل خطوة بخطوة</div>
+            <ol class="list-decimal list-inside space-y-1.5">
+              <li><strong>تعطل Listener مقابل تعطل MOM:</strong>
+                <br>• تعطل الـ Listener لا يوقف المرسل (Sender) لأن الرسائل تبقى محفوظة في الطابور (Decoupling).
+                <br>• أما تعطل <strong>MOM</strong> فيُسقط النظام بالكامل لأنه <strong>Single Point of Failure (SPOF)</strong>.
+                <br>• <strong>العيوب الثلاثة لـ MOM:</strong> (1) تعطل MOM يُسقط النظام كله، (2) يُعد Single Point of Failure، (3) <strong>انخفاض قابلية الفهم (Lower Understandability)</strong> لأننا لا نعرف أي مكونات ستستجيب للحدث ولا ترتيب الاستجابات.
+              </li>
+              <li><strong>الربط الصحيح للأنماط الفرعية:</strong>
+                <br>(أ) <strong>Publish-Subscribe</strong> | (ب) <strong>Event-Based Style</strong> | (ج) <strong>Client-Server</strong> | (د) <strong>Peer-to-Peer (P2P)</strong>.
+              </li>
+              <li><strong>Availability وModifiability في MOM:</strong>
+                <br>• نرفع <strong>Availability</strong> عبر تكرار الطوابير الفيزيائية بنفس الاسم المنطقي عبر عدة خوادم رسائل (Replica Queues / Clusters).
+                <br>• رغم أن Messaging منخفض الاقتران، فإن تغيير <strong>صيغة الرسالة (Message Format)</strong> قد يفرض تعديلات على الخوادم المستقبلة (Dependency on message formats).
+              </li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-xs text-slate-800 leading-relaxed">
+            <strong class="text-amber-900">⚠️ فخ الاختياري (MCQ Trap):</strong> فخّان شهيران: الأول عكس قاعدة <strong>Client-Server</strong> (الصحيح: العميل يعرف الخادم، والخادم <strong>لا</strong> يعرف هويات/عدد العملاء)، والثاني الخلط بين <strong>Kafka</strong> (Event-Based عبر Event Bus) و<strong>RabbitMQ/Redis</strong> (Publish-Subscribe).
+          </div>
+        </div>
+
+        <!-- Exercise 6 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">✏️ تمرين 6: اختبار القرار المعماري الشامل (Data-Centric + Virtual Machines + Lunar Lander)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">مخادع</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            في الجدول التالي 6 حالات امتحانية دقيقة. انقل أرقام الحالات إلى دفترك وحدّد لكل حالة: <strong>(1) النمط المعماري الفرعي الأدق</strong>، <strong>(2) العائلة التي ينتمي إليها</strong>، و<strong>(3) المبرّر الحاسم من المحاضرة</strong>:
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 font-extrabold">
+                  <th class="p-2.5 border-b border-l border-slate-200 w-10">#</th>
+                  <th class="p-2.5 border-b border-slate-200">السيناريو / الموقف الامتحاني</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr><td class="p-2.5 border-l border-slate-200 font-extrabold">1</td><td class="p-2.5">نظام مستشفى وذكاء اصطناعي: بمجرد تحديث نتيجة فحص المريض في قاعدة البيانات المشتركة، يُرسل المخزن إشعارات تلقائية فوراً للطبيب والصيدلية.</td></tr>
+                <tr><td class="p-2.5 border-l border-slate-200 font-extrabold">2</td><td class="p-2.5">نظام حجز طيران عالمي وتتبع سفن: قاعدة بيانات مركزية ذات Schema محدد، وتقوم الأنظمة المستقلة بالاستعلام منها وتحديثها (Queries &amp; Updates).</td></tr>
+                <tr><td class="p-2.5 border-l border-slate-200 font-extrabold">3</td><td class="p-2.5">تطبيق جداول بيانات (مثل Excel Formulas) أو لغة مجال مخصصة (DSL) نريد فيها تمكين المستخدم من البرمجة بنفسه وتحديث حالة البرنامج.</td></tr>
+                <tr><td class="p-2.5 border-l border-slate-200 font-extrabold">4</td><td class="p-2.5">نظام تشخيص يضم <code>Inference Engine</code> و<code>Knowledge Base</code>: إذا أدخل المستخدم حقيقة/قاعدة يضيفها، وإذا أدخل استعلاماً يبحث في القواعد لحله.</td></tr>
+                <tr><td class="p-2.5 border-l border-slate-200 font-extrabold">5</td><td class="p-2.5">مترجم (Compiler) ولعبة <strong>Lunar Lander</strong>: هل يُلزم نظام برمجي واحد بنمط معماري وحيد فقط؟ اذكر الأنماط التي طُبّقت عليهما في المحاضرة.</td></tr>
+                <tr><td class="p-2.5 border-l border-slate-200 font-extrabold">6</td><td class="p-2.5">ما هما <strong>العيبان الرئيسيان</strong> المشتركان في الأنظمة المعتمدة على البيانات المركزية (Data-Centric Style)؟</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" data-sol="l13-sol6" class="pp-tog px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">اكشف الحل خطوة بخطوة</button>
+          <div id="l13-sol6" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed">
+            <div class="font-extrabold text-emerald-900">✅ الحل خطوة بخطوة</div>
+            <ol class="list-decimal list-inside space-y-1.5">
+              <li><strong>Blackboard (Active Repository)</strong> — عائلة <strong>Data-Centric</strong> — لأن المخزن المركزي يُنبّه المشتركين تلقائياً عند تغيير البيانات (مناسب للـ AI وبيئات التطوير المتكاملة مثل Interlisp).</li>
+              <li><strong>Repository (Passive)</strong> — عائلة <strong>Data-Centric</strong> — لأن قاعدة البيانات المركزية تمثل الحالة الحالية، وتقوم الأنظمة المستقلة بفحصها عبر <code>Queries &amp; Updates</code> (مثال: Global Flight Reservation، Global Shipping Traffic).</li>
+              <li><strong>Interpreters</strong> — عائلة <strong>Virtual Machines</strong> — لأن المفسّر يحلل وينفذ أوامر المستخدم ويحدّث الحالة الداخلية (مثالي لـ Excel وDSLs).</li>
+              <li><strong>Rule-Based Systems</strong> — عائلة <strong>Virtual Machines</strong> — لأن مكوناته الثلاثة هي <code>UI</code> و<code>Inference Engine</code> و<code>Knowledge Base</code> مع منطق الإضافة (Fact/Rule) مقابل الاستعلام (Query).</li>
+              <li><strong>لا يُلزم بنمط وحيد!</strong> في المحاضرة: لعبة <strong>Lunar Lander</strong> صُممت بثلاثة أنماط (<code>Layered</code>، <code>Pipe &amp; Filter</code>، <code>Blackboard</code>)، والـ <strong>Compiler</strong> عُرض بنمطَي <code>Pipe &amp; Filter</code> و<code>Repository / Blackboard</code>.</li>
+              <li><strong>العيوب المشتركة لـ Data-Centric:</strong> (1) <strong>اقتران عالٍ بالبيانات المشتركة (High Coupling to Shared Data)</strong> فأي تغيير في صيغة البيانات/Schema يؤثر على الوحدات، (2) مخزن البيانات يصبح <strong>Single Point of Failure (SPOF)</strong> يتطلب قاعدة بيانات احتياطية ونسخاً احتياطياً.</li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-xs text-slate-800 leading-relaxed">
+            <strong class="text-amber-900">⚠️ فخ الاختياري (MCQ Trap):</strong> الفخ الأكثر شيوعاً هو سؤال "ما الفرق الجوهري بين Blackboard وRepository؟" فيظن الطالب أن أحدهما بلا قاعدة بيانات مركزية؛ الصحيح أن كليهما يملك مخزناً مركزياً، والفرق الوحيد الحاسم هو <strong>Push/Alert (Blackboard = Active)</strong> مقابل <strong>Pull/Query (Repository = Passive)</strong>.
+          </div>
+        </div>
+
+      </div>
     </section>
 
   </main>
@@ -1171,6 +1624,24 @@
 
     document.getElementById('btnResetQuiz').addEventListener('click', () => {
       quizAnswers = {}; renderQuiz(); showToast('تمت إعادة ضبط الاختبار');
+    });
+
+    /* ============================================================================
+       5B. TAB 6: PAPER & PEN SOLUTION TOGGLES
+       ============================================================================ */
+    document.querySelectorAll('.pp-tog').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.sol);
+        if (!el) return;
+        const isHidden = el.classList.toggle('hidden');
+        btn.textContent = isHidden ? 'اكشف الحل خطوة بخطوة' : 'أخفِ الحل';
+        btn.classList.toggle('bg-indigo-600', isHidden);
+        btn.classList.toggle('hover:bg-indigo-700', isHidden);
+        btn.classList.toggle('text-white', isHidden);
+        btn.classList.toggle('bg-slate-200', !isHidden);
+        btn.classList.toggle('hover:bg-slate-300', !isHidden);
+        btn.classList.toggle('text-slate-800', !isHidden);
+      });
     });
 
     /* ============================================================================

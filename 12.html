@@ -58,7 +58,30 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 .n.done rect{fill:var(--oks);stroke:var(--ok)}.n.cur rect{fill:var(--was);stroke:var(--wa)}.n.stub rect{stroke-dasharray:5 3;stroke:var(--mu)}
 .q{margin:14px 0}.q .o{display:block;width:100%;text-align:start;margin:4px 0}
 .o.right{background:var(--oks);border-color:var(--ok)}.o.wrong{background:var(--ers);border-color:var(--er)}
-.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}.back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}.back-exam .qtag{font-size:.75rem;opacity:.85}</style></head>
+.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--pr);transition:.3s}.row{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}input[type=range]{width:100%;accent-color:var(--pr)}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp>div{padding:8px;border-radius:10px}.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.back-exam{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.82rem;font-weight:600;text-decoration:none;transition:.15s;white-space:nowrap}.back-exam:hover{color:var(--pr);border-color:var(--pr);background:var(--prs)}.back-exam .qtag{font-size:.75rem;opacity:.85}
+.pp-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pp-lvl{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.pp-lvl.mid{background:var(--oks);color:var(--ok)}
+.pp-lvl.adv{background:var(--was);color:var(--wa)}
+.pp-lvl.tricky{background:var(--ers);color:var(--er)}
+.pp-tbl th{background:var(--prs);color:var(--pr);font-weight:700}
+.pp-tbl td{text-align:start;vertical-align:top}
+.pp-sol{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--ok)}
+.pp-sol.open{display:block}
+.pp-sol h4{margin:0 0 6px;color:var(--ok);font-size:.98rem}
+.pp-sol ol,.pp-sol ul{margin:4px 0;padding-inline-start:20px}
+.pp-trap{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--was);color:var(--tx);border-inline-start:4px solid var(--wa);font-size:.9rem}
+.pp-trap b{color:var(--wa)}
+.pp-svg{display:block;max-width:100%;height:auto;margin:10px auto;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:6px}
+.pp-svg rect{fill:var(--card);stroke:var(--bd);stroke-width:1.6}
+.pp-svg rect.hi{fill:var(--prs);stroke:var(--pr);stroke-width:2}
+.pp-svg rect.warn{fill:var(--was);stroke:var(--wa);stroke-width:1.8}
+.pp-svg line,.pp-svg path{stroke:var(--mu);stroke-width:1.6;fill:none}
+.pp-svg line.pr,.pp-svg path.pr{stroke:var(--pr);stroke-width:2}
+.pp-svg text{font-family:Cairo,system-ui,sans-serif;fill:var(--tx)}
+.pp-svg text.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;direction:ltr}
+.pp-svg text.ttl{font-weight:800;font-size:12.5px}
+.pp-svg text.mu{fill:var(--mu);font-size:11px}</style></head>
 <body>
 <header>
 <div class="hdr-row">
@@ -138,11 +161,458 @@ svg text{font-family:Cairo,sans-serif;font-size:13px;fill:var(--tx)}
 <section id="s6">
 <div class="card"><h2>أي نمط تختار؟</h2><div id="quiz"></div><div class="box" id="score" style="display:none"></div></div>
 </section>
+
+<section id="s7">
+<div class="card">
+<h2>📋 خريطة المقارنات السريعة للدفتر</h2>
+<p class="mu">ملخص صفحة واحدة يجمع أدق الفروقات والمصطلحات والقواعد التي يكثر الخلط بينها في المحاضرة 12 (CMPS 310).</p>
+<div class="scroll">
+<table class="pp-tbl">
+<thead>
+<tr><th>النمط</th><th>فئة GoF</th><th>الهدف الجوهري (Intent)</th><th>الواجهة مع العميل</th><th>ماذا يغلّف / يدير؟</th><th>المثال والقاعدة في المحاضرة</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Factory (Factory Method)</b></td>
+<td><span class="tag">Creational</span></td>
+<td>فصل إنشاء الكائنات عن استخدامها دون كشف منطق الإنشاء أو الاعتماد على الأصناف الملموسة.</td>
+<td>واجهة مشتركة للمنتج (<code>Pizza</code>)</td>
+<td>منطق الإنشاء داخل مصنع واحد (<code>SimplePizzaFactory</code>)</td>
+<td><code>PizzaStore</code> يستدعي <code>factory.createPizza(type)</code>؛ العيب: نعدّل المصنع عند إضافة نوع جديد لكن في مكان واحد فقط.</td>
+</tr>
+<tr>
+<td><b>Singleton</b></td>
+<td><span class="tag">Creational</span></td>
+<td>ضمان وجود نسخة واحدة فقط من الصنف وتوفير نقطة وصول عامة (Global Access).</td>
+<td>دالة ساكنة <code>getInstance()</code></td>
+<td>مثيل واحد <code>private static</code> داخل الصنف نفسه</td>
+<td>مُنشئ <code>private</code> (يمنع <code>new</code> بـ Compile-time Error) + <b>Lazy Allocation</b>. مثال: File System, Window Manager, Façade.</td>
+</tr>
+<tr>
+<td><b>Proxy (Surrogate / الوكيل)</b></td>
+<td><span class="tag">Structural</span></td>
+<td>تمثيل كائن آخر والتحكم في الوصول إليه (تأجيل إنشاء، حماية، اتصال بعيد، تدقيق).</td>
+<td><b>نفس واجهة</b> الكائن الحقيقي (<code>Subject</code>)</td>
+<td>كائناً حقيقياً واحداً (<code>RealSubject</code>)</td>
+<td>الشيك/البطاقة عن الحساب البنكي. أنواعه: <b>Virtual</b> (تأجيل مكلف)، <b>Remote</b> (عنوان/خادم آخر)، <b>Protective</b> (صلاحيات).</td>
+</tr>
+<tr>
+<td><b>Adapter</b></td>
+<td><span class="tag">Structural</span></td>
+<td>تحويل واجهة صنف موجود (<code>Adaptee</code>) إلى واجهة أخرى يتوقعها العميل دون تعديل المصدر.</td>
+<td><b>يستخدم/يكيّف واجهة قديمة</b> ليتوافق واجهتان موجودتان</td>
+<td><b>كائناً واحداً</b> عادة (مثل <code>AnotherCircle</code>)</td>
+<td><code>Circle</code> يكيّف <code>drawIt/fillIt/unDrawIt</code> إلى <code>display/fill/undisplay</code>. نوعان: Object Adapter وClass Adapter.</td>
+</tr>
+<tr>
+<td><b>Façade</b></td>
+<td><span class="tag">Structural</span></td>
+<td>توفير واجهة موحّدة وبسيطة أعلى مستوى لنظام فرعي معقد وفصله عن العميل (Decoupling).</td>
+<td><b>يعرّف واجهة جديدة</b> أبسط (وليس بالضرورة لكل الكلاسات)</td>
+<td><b>عدة كائنات/حزم</b> مترابطة عادة</td>
+<td>نظام السينما المنزلية (<code>watchMovie()</code>) أو تغليف Packages 1,2,3. غالباً يكون <b>Singleton</b> ويصلح كنقطة دخول لطبقات النظام.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 style="margin:14px 0 6px;font-size:1.05rem">⚡ قواعد الحسم السريع (للنقل في هامش الدفتر)</h3>
+<div class="scroll">
+<table class="pp-tbl">
+<thead>
+<tr><th>المقارنة الحاسمة</th><th>الطرف الأول</th><th>الطرف الثاني</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>تاريخ وتصنيف GoF</b></td>
+<td><b>كريستوفر ألكسندر (1977)</b>: مهندس مدني، كتاب <i>A Pattern Language</i>.</td>
+<td><b>عصابة الأربعة GoF (1995)</b>: Gamma, Helm, Johnson, Vlissides — <b>23 نمطاً</b> (5 Creational، 7 Structural، 11 Behavioral). محاضرتنا تغطي <b>2 Creational + 3 Structural</b> و<b>0 Behavioral</b>.</td>
+</tr>
+<tr>
+<td><b>Object Adapter vs. Class Adapter</b></td>
+<td><b>Object Adapter</b>: يرث/يطبّق <code>Shape</code> ويحتفظ بمرجع خاص <code>-aCircle: AnotherCircle</code> ويستدعي <code>aCircle.drawIt()</code> (يعمل في Java).</td>
+<td><b>Class Adapter</b>: يرث من <code>Shape</code> و<code>AnotherCircle</code> معاً ويستدعي <code>drawIt()</code> مباشرة؛ <b>ممكن فقط في اللغات التي تدعم الوراثة المتعددة (Multiple Inheritance)</b>.</td>
+</tr>
+<tr>
+<td><b>Singleton vs. Global Variables</b></td>
+<td><b>Singleton</b>: لا يلوّث الـ Global Namespace + يدعم <b>Lazy Allocation</b> (يقلل وقت الإقلاع Startup Time ويلغي الحجز إن لم يُستخدم).</td>
+<td><b>Global Variables</b>: تلوّث النطاق العام وتستهلك الموارد دائماً منذ بداية التشغيل في كثير من اللغات.</td>
+</tr>
+<tr>
+<td><b>Proxy vs. Adapter vs. Façade</b></td>
+<td><b>Proxy</b>: نفس الواجهة للتحكم بالوصول.</td>
+<td><b>Adapter</b>: يكيّف واجهة موجودة لكائن واحد | <b>Façade</b>: ينشئ واجهة جديدة أبسط لعدة كائنات.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- Exercise 1 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 1: تشخيص كود Singleton ورسم UML وتتبع الذاكرة</h2>
+<span class="pp-lvl mid">متوسط</span>
+</div>
+<p>أمامك محاولة طالب لتطبيق نمط <b>Singleton</b> على صنف <code>WindowManager</code> بلغة Java، تليها دالة <code>main</code>. اقرأ الكود بدقة ثم حل المطلوب على دفترك:</p>
+<pre>public class WindowManager {
+    public WindowManager instance = new WindowManager();
+
+    public WindowManager() { }
+
+    public WindowManager getInstance() {
+        return instance;
+    }
+}
+
+public class TestApp {
+    public static void main(String[] args) {
+        WindowManager w1 = new WindowManager();        // Line A
+        WindowManager w2 = WindowManager.getInstance(); // Line B
+        WindowManager w3 = WindowManager.getInstance(); // Line C
+    }
+}</pre>
+<ol style="margin:6px 0;padding-inline-start:20px">
+<li>حدّد <b>4 أخطاء تصميمية/برمجية</b> في صنف <code>WindowManager</code> تخالف شروط Singleton و<b>Lazy Initialization</b> كما وردت في المحاضرة.</li>
+<li>أعد كتابة الصنف الصحيح كاملاً على دفترك، ثم ارسم مخطط <b>UML Class Diagram</b> الخاص به موضحاً رموز الوصول (<code>-</code> و<code>+</code>) والخصائص/الدوال الساكنة (<code>static</code>).</li>
+<li>بعد التصحيح، ما الذي سيحدث تحديداً عند ترجمة وتشغيل السطور <code>Line A</code> و<code>Line B</code> و<code>Line C</code>؟ وكم كائناً يُنشأ في الذاكرة؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="sol1">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="sol1">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>الأخطاء الأربعة في الكود الأصلي:</b>
+<ul>
+<li>المتغير <code>instance</code> ليس <code>private static</code>، كما أنه مُنشأ فوراً (Eager) بدلاً من <code>null</code> (وهذا يسبب أيضاً استدعاءً متكرراً لا نهائياً <code>StackOverflowError</code> لأنه غير <code>static</code>!).</li>
+<li>المُنشئ <code>WindowManager()</code> معرّف <code>public</code> بدلاً من <code>private</code>، مما يسمح لأي عميل بإنشاء نسخ متعددة عبر <code>new</code>.</li>
+<li>الدالة <code>getInstance()</code> ليست <code>static</code>، فلا يمكن استدعاؤها باسم الصنف <code>WindowManager.getInstance()</code>.</li>
+<li>لا يوجد شرط <code>if (instance == null)</code> داخل <code>getInstance()</code> لتحقيق التهيئة الكسولة (<b>Lazy Initialization</b>).</li>
+</ul>
+</li>
+<li><b>الكود الصحيح + مخطط UML:</b>
+<pre>public class WindowManager {
+    private static WindowManager instance = null;
+    private WindowManager() { }
+    public static WindowManager getInstance() {
+        if (instance == null) {
+            instance = new WindowManager();
+        }
+        return instance;
+    }
+}</pre>
+<svg class="pp-svg" viewBox="0 0 320 130" width="320" role="img" aria-label="Singleton UML">
+<rect class="hi" x="45" y="10" width="230" height="30" rx="4"/>
+<text class="ttl" x="160" y="30" text-anchor="middle">WindowManager</text>
+<rect x="45" y="40" width="230" height="30"/>
+<text class="mono" x="55" y="60" text-decoration="underline">-instance: WindowManager</text>
+<rect x="45" y="70" width="230" height="50"/>
+<text class="mono" x="55" y="90">-WindowManager()</text>
+<text class="mono" x="55" y="110" text-decoration="underline">+getInstance(): WindowManager</text>
+</svg>
+</li>
+<li><b>تتبع سطور <code>main</code> بعد التصحيح:</b>
+<ul>
+<li><code>Line A</code>: يعطي <b>خطأ وقت الترجمة (Compile-time Error)</b> لأن المُنشئ <code>private</code> ولا يمكن للعميل استدعاؤه.</li>
+<li><code>Line B</code> (بعد حذف Line A): تكون <code>instance == null</code> فيُنشأ الكائن الوحيد لأول مرة (Lazy) ويُرجع مرجعه إلى <code>w2</code>.</li>
+<li><code>Line C</code>: يجد أن <code>instance != null</code> فيُعيد نفس المرجع إلى <code>w3</code> (أي <code>w2 == w3</code>)، وبالتالي عدد الكائنات في الذاكرة = <b>كائن واحد فقط</b>.</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يُسأل كثيراً: "ماذا يحدث إذا حاول عميل تنفيذ <code>new Singleton()</code>؟" — الخطأ الأشهر أن يختار الطالب "يرجع <code>null</code>" أو "يحدث Runtime Exception"، بينما الإجابة الدقيقة في المحاضرة هي <b>Compile-time Error</b> لأن المُنشئ <code>private</code>.</div>
+</div>
+
+<!-- Exercise 2 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 2: إعادة هيكلة PizzaStore باستخدام SimplePizzaFactory</h2>
+<span class="pp-lvl mid">متوسط</span>
+</div>
+<p>في تطبيق لسلسلة مطاعم بيتزا، يوجد <b>4 أصناف عميلة</b> مختلفة (<code>DineInStore</code>، <code>DeliveryStore</code>، <code>MobileOrder</code>، <code>KioskOrder</code>) تكرّر جميعها الكود التالي:</p>
+<pre>Pizza pizza;
+if (type == CHEESE)        pizza = new CheesePizza();
+else if (type == PEPPERONI) pizza = new PepperoniPizza();
+else if (type == PESTO)     pizza = new PestoPizza();
+
+pizza.prepare();
+pizza.bake();
+pizza.package();
+pizza.deliver();</pre>
+<ol style="margin:6px 0;padding-inline-start:20px">
+<li>طبّق نمط <b>Factory</b> بكتابة الصنف <code>SimplePizzaFactory</code> على دفترك، ثم اكتب النسخة المُحسَّنة من كود <code>PizzaStore</code> التي تعتمد على المصنع.</li>
+<li>قررت الإدارة إضافة نوعَين جديدَين للقائمة (<code>VeggiePizza</code> و<code>SeafoodPizza</code>). قارن في جدول صغير عدد المواضع البرمجية التي تحتاج لتعديل <b>قبل</b> استخدام المصنع و<b>بعده</b>.</li>
+<li>رغم ميزة <code>SimplePizzaFactory</code>، ذكرت المحاضرة <b>عيباً محدداً (Disadvantage)</b> فيه؛ اذكره بدقة واشرح لماذا يظل مقبولاً عملياً.</li>
+</ol>
+<button class="btn p pp-tog" data-sol="sol2">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="sol2">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>فصل الإنشاء في <code>SimplePizzaFactory</code> وتبسيط العميل:</b>
+<pre>public class SimplePizzaFactory {
+    public Pizza createPizza(String type) {
+        Pizza pizza = null;
+        if (type == CHEESE)         pizza = new CheesePizza();
+        else if (type == PEPPERONI) pizza = new PepperoniPizza();
+        else if (type == PESTO)     pizza = new PestoPizza();
+        return pizza;
+    }
+}
+
+// Inside PizzaStore (and the other 3 client classes):
+Pizza pizza = factory.createPizza(type);
+pizza.prepare();
+pizza.bake();
+pizza.package();
+pizza.deliver();</pre>
+<p class="mu">لاحظ أن العميل يتعامل مع الكائن الجديد عبر الواجهة المشتركة <code>Pizza</code> دون معرفة تفاصيل الإنشاء.</p>
+</li>
+<li><b>مقارنة عدد المواضع المعدّلة عند إضافة نوعين جديدين:</b>
+<ul>
+<li><b>قبل Factory:</b> يجب تعديل <b>4 أصناف عميلة</b> (وإضافة فرعَين في كل منها = 8 تعديلات) مع خطر نسيان أحدها.</li>
+<li><b>بعد Factory:</b> نعدّل <b>مكاناً واحداً فقط</b> (دالة <code>createPizza</code> في <code>SimplePizzaFactory</code>)، ولا نلمس أي سطر في الأصناف العميلة الأربعة.</li>
+</ul>
+</li>
+<li><b>العيب المذكور في المحاضرة:</b> كلما أضفنا نوع بيتزا جديداً، ما زلنا مضطرين إلى <b>الدخول في كود المصنع نفسه وتعديله</b> بإضافة سطر <code>else if</code> جديد (<i>"break into this code and add a new line"</i>)، لكن عزاءنا وميزته أن التعديل محصور في <b>مكان واحد فقط</b>.</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> قد يأتي خيار مغرٍ يقول: "استخدام <code>SimplePizzaFactory</code> يلغي الحاجة لتعديل أي كود عند إضافة منتج جديد" — هذا <b>خاطئ</b>! الفخ أننا لا نعدّل كود <b>العميل</b>، لكننا ما زلنا نعدّل كود <b>المصنع نفسه</b> في مكان واحد.</div>
+</div>
+
+<!-- Exercise 3 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 3: تصميم Object Adapter مقابل Class Adapter (رسم UML + كود)</h2>
+<span class="pp-lvl adv">متوسط – متقدم</span>
+</div>
+<p>تأمل مخطط الأصناف التالي من المحاضرة: تطبيقك يعتمد على الصنف <code>Shape</code>، وطلب منك العميل دمج مكتبة طرف ثالث <code>AnotherCircle</code> من بائع خارجي بواجهة غير متوافقة:</p>
+<svg class="pp-svg" viewBox="0 0 560 155" width="560" role="img" aria-label="Shape and AnotherCircle incompatible interfaces">
+<rect class="hi" x="20" y="15" width="185" height="28" rx="4"/>
+<text class="ttl" x="112" y="34" text-anchor="middle">Shape (Target)</text>
+<rect x="20" y="43" width="185" height="92"/>
+<text class="mono" x="30" y="64">+setLocation()</text>
+<text class="mono" x="30" y="84">+display()</text>
+<text class="mono" x="30" y="104">+fill()</text>
+<text class="mono" x="30" y="124">+undisplay()</text>
+
+<text class="ttl" x="280" y="78" text-anchor="middle" fill="var(--er)">≠ غير متوافقين</text>
+<text class="mu" x="280" y="98" text-anchor="middle">المطلوب: Circle Adapter</text>
+
+<rect class="warn" x="355" y="15" width="185" height="28" rx="4"/>
+<text class="ttl" x="447" y="34" text-anchor="middle">AnotherCircle (Adaptee)</text>
+<rect x="355" y="43" width="185" height="92"/>
+<text class="mono" x="365" y="64">+drawIt()</text>
+<text class="mono" x="365" y="84">+fillIt()</text>
+<text class="mono" x="365" y="104">+setItColor()</text>
+<text class="mono" x="365" y="124">+unDrawIt()</text>
+</svg>
+<ol style="margin:6px 0;padding-inline-start:20px">
+<li>ارسم على دفترك هيكل <b>Object Adapter</b> للصنف <code>Circle</code> (محدداً علاقته مع <code>Shape</code> وعلاقته مع <code>AnotherCircle</code> والخاصية الداخلية)، ثم اكتب كود الدوال <code>display()</code> و<code>fill()</code> و<code>undisplay()</code>.</li>
+<li>كيف يتغير الرسم والكود لو استخدمنا <b>Class Adapter</b>؟ وهل يمكن تطبيقه في لغة <b>Java</b> إذا كان كل من <code>Shape</code> و<code>AnotherCircle</code> صنفَين (Classes)؟ علّل.</li>
+<li>اذكر <b>سببين</b> من المحاضرة يمنعاننا من تعديل الكود المصدري لـ <code>AnotherCircle</code> مباشرة لحل المشكلة.</li>
+</ol>
+<button class="btn p pp-tog" data-sol="sol3">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="sol3">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>Object Adapter (التكوين والتفويض Composition):</b>
+<ul>
+<li><code>Circle</code> يرث/يطبّق <code>Shape</code>، ويمتلك علاقة احتواء/مرجع خاص إلى <code>AnotherCircle</code> باسم <code>-aCircle: AnotherCircle</code>.</li>
+<li>كود التحويل (Delegation):
+<pre>class Circle extends Shape {
+    private AnotherCircle aCircle; // Adaptee reference
+    void display()   { aCircle.drawIt(); }
+    void fill()      { aCircle.fillIt(); }
+    void undisplay() { aCircle.unDrawIt(); }
+}</pre>
+</li>
+</ul>
+</li>
+<li><b>Class Adapter والوراثة المتعددة:</b>
+<ul>
+<li>في <b>Class Adapter</b>، يرث <code>Circle</code> من <b>كلا</b> الصنفين <code>Shape</code> و<code>AnotherCircle</code> معاً، فتصبح الدوال تستدعي دوال الأب مباشرة دون مرجع:
+<pre>void display()   { drawIt(); }
+void fill()      { fillIt(); }
+void undisplay() { unDrawIt(); }</pre>
+</li>
+<li><b>في Java:</b> لا يمكن تطبيق Class Adapter بين صنفين (Classes) لأن Java <b>لا تدعم الوراثة المتعددة للأصناف (Multiple Inheritance)</b>، بينما Object Adapter يعمل في Java بسلاسة.</li>
+</ul>
+</li>
+<li><b>السببان لعدم تعديل المكتبة مباشرة (حسب المحاضرة):</b>
+<ul>
+<li>قد لا نملك الكود المصدري (Source Code) لمكتبة البائع الخارجي أصلاً.</li>
+<li>حتى لو امتلكنا الكود المصدري، لا ينبغي تعديل مكتبة عامة لتناسب كل تطبيق خاص بمجال معين (Domain-specific application).</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يُختبر الطلاب بالتمييز بين <code>aCircle.drawIt()</code> و<code>drawIt()</code>: الأولى <b>Object Adapter</b> (عبر Composition وتعمل في Java)، والثانية <b>Class Adapter</b> (تتطلب Multiple Inheritance). خطأ شائع آخر هو الظن أن Adapter يُستخدم لتعديل كود المكتبة الخارجية.</div>
+</div>
+
+<!-- Exercise 4 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 4: تتبّع خطوات Proxy الخمس وتصنيف أنواعه الثلاثة</h2>
+<span class="pp-lvl adv">متقدم</span>
+</div>
+<p>تأمل مخطط التسلسل العام لنمط <b>Proxy (الوكيل)</b>، ثم أجب على المطلوب في دفترك:</p>
+<svg class="pp-svg" viewBox="0 0 580 120" width="580" role="img" aria-label="Proxy 5-step flow">
+<rect x="16" y="34" width="110" height="44" rx="8"/>
+<text class="ttl" x="71" y="61" text-anchor="middle">Client</text>
+
+<rect class="hi" x="225" y="24" width="130" height="64" rx="8"/>
+<text class="ttl" x="290" y="50" text-anchor="middle">Proxy</text>
+<text class="mu" x="290" y="70" text-anchor="middle">(implements Subject)</text>
+
+<rect x="446" y="24" width="118" height="64" rx="8"/>
+<text class="ttl" x="505" y="50" text-anchor="middle">RealSubject</text>
+<text class="mu" x="505" y="70" text-anchor="middle">(implements Subject)</text>
+
+<line class="pr" x1="126" y1="45" x2="223" y2="45"/>
+<text class="mu" x="175" y="39" text-anchor="middle">② call method</text>
+
+<line class="pr" x1="355" y1="45" x2="444" y2="45"/>
+<text class="mu" x="400" y="39" text-anchor="middle">④ forward</text>
+
+<line x1="444" y1="70" x2="355" y2="70" stroke-dasharray="4 3"/>
+<line x1="223" y1="70" x2="126" y2="70" stroke-dasharray="4 3"/>
+<text class="mu" x="175" y="88" text-anchor="middle">⑤ return result</text>
+<text class="mu" x="290" y="108" text-anchor="middle">③ Pre-processing  |  ⑤ Post-processing</text>
+</svg>
+<ol style="margin:6px 0;padding-inline-start:20px">
+<li>اكتب <b>الخطوات الخمس (1 إلى 5)</b> للسيناريو العام لنمط Proxy كما في المحاضرة، موضحاً مثالاً لعملية <b>Pre-processing</b> (الخطوة 3) ومثالاً لعملية <b>Post-processing</b> (الخطوة 5).</li>
+<li>صنّف كل حالة مما يلي إلى نوع Proxy المناسب (<code>Virtual</code> / <code>Remote</code> / <code>Protective</code>) مع ذكر السبب:
+<ul>
+<li><b>الحالة (أ):</b> نظام مستشفى يعرض قائمة بـ 200 أشعة مقطعية عالية الدقة، ولا يُحمِّل الصورة الفعلية (300MB) في الذاكرة إلا لحظة ضغط الطبيب عليها.</li>
+<li><b>الحالة (ب):</b> تطبيق محاسبي يتعامل مع كائن محلي يبدو كأنه في الذاكرة، بينما الكائن الحقيقي يعمل على خادم في مساحة عنوان (Address Space) أخرى عبر الشبكة.</li>
+<li><b>الحالة (ج):</b> وكيل أمام كائن "حساب بنكي حساس" يتحقق من أن المستخدم يملك صلاحية <code>Manager</code> قبل تمرير أمر إغلاق الحساب.</li>
+</ul>
+</li>
+<li>لماذا يُشترط أن يطبّق <code>Proxy</code> نفس واجهة <code>Subject</code> الخاصة بـ <code>RealSubject</code>؟ وما الاسم البديل (Synonym) لنمط Proxy؟</li>
+</ol>
+<button class="btn p pp-tog" data-sol="sol4">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="sol4">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>الخطوات الخمس في السيناريو العام لـ Proxy:</b>
+<ol>
+<li>يحتاج العميل (<code>Client</code>) إلى إنجاز مهمة معينة.</li>
+<li>يستدعي العميل الدالة المطلوبة على الـ <code>Proxy</code> (يرسل رسالة الخدمة).</li>
+<li>يقوم الـ <code>Proxy</code> داخلياً بمعالجة مسبقة (<b>Pre-processing</b>) مثل التحقق من صحة الرسالة (Message Validation) أو فحص الصلاحيات.</li>
+<li>يُمرّر الـ <code>Proxy</code> رسالة الخدمة الحقيقية إلى الكائن الأصلي (<code>RealSubject</code>).</li>
+<li>يقوم الـ <code>Proxy</code> بمعالجة لاحقة (<b>Post-processing</b>) مثل مهام التدقيق والتسجيل (Audit Tasks) ثم يعيد النتيجة إلى العميل.</li>
+</ol>
+</li>
+<li><b>تصنيف الحالات الثلاث:</b>
+<ul>
+<li><b>الحالة (أ) ← Virtual Proxy:</b> يعمل كـ Placeholder لكائن "مكلف في الإنشاء"، فلا يُنشأ الكائن الحقيقي إلا عند أول وصول فعلي (On-demand Loading).</li>
+<li><b>الحالة (ب) ← Remote Proxy:</b> يوفر ممثلاً محلياً (Local Representative) لكائن مقيم في مساحة عنوان مختلفة (Different Address Space).</li>
+<li><b>الحالة (ج) ← Protective Proxy:</b> يتحكم بالوصول إلى كائن رئيسي حساس ويتحقق من صلاحيات المستدعي قبل تمرير الطلب.</li>
+</ul>
+</li>
+<li><b>شرط واجهة <code>Subject</code> والاسم البديل:</b> يجب أن يطبّق Proxy نفس واجهة <code>Subject</code> حتى يمكن استخدامه <b>في أي مكان يُستخدم فيه <code>RealSubject</code></b> بشفافية تامة دون علم العميل. ويُعرف Proxy أيضاً باسم <b>Surrogate Design Pattern</b> (الوكيل).</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يخلط الطلاب كثيراً بين <b>Virtual Proxy</b> و<b>Singleton</b> لأن كليهما يؤجّل الإنشاء حتى أول استخدام (Lazy)؛ تذكّر أن Singleton هدفه <b>نسخة واحدة ووصول عام</b>، بينما Virtual Proxy هدفه <b>تمثيل كائن ثقيل والتحكم في تحميله</b> عبر نفس الواجهة.</div>
+</div>
+
+<!-- Exercise 5 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 5: تصميم Façade لنظام فرعي معقد وتقييمه أمام Adapter</h2>
+<span class="pp-lvl adv">متقدم</span>
+</div>
+<p>في نظام برمجي متشعب، تتواصل 3 أصناف عميلة مباشرة مع 3 حزم مترابطة (كما في الرسم). استخدم دفترك لحل المطلوب:</p>
+<svg class="pp-svg" viewBox="0 0 560 135" width="560" role="img" aria-label="Complex subsystem before Facade">
+<rect x="18" y="18" width="95" height="28" rx="6"/><text class="ttl" x="65" y="37" text-anchor="middle">Client 1</text>
+<rect x="18" y="54" width="95" height="28" rx="6"/><text class="ttl" x="65" y="73" text-anchor="middle">Client 2</text>
+<rect x="18" y="90" width="95" height="28" rx="6"/><text class="ttl" x="65" y="109" text-anchor="middle">Client 3</text>
+
+<line x1="113" y1="32" x2="365" y2="28"/><line x1="113" y1="32" x2="365" y2="68"/><line x1="113" y1="32" x2="365" y2="108"/>
+<line x1="113" y1="68" x2="365" y2="28"/><line x1="113" y1="68" x2="365" y2="108"/>
+<line x1="113" y1="104" x2="365" y2="68"/><line x1="113" y1="104" x2="365" y2="108"/>
+<text class="mu" x="240" y="128" text-anchor="middle">اعتمادية متشابكة مباشرة (Tight Coupling)</text>
+
+<rect class="warn" x="365" y="14" width="175" height="28" rx="6"/><text class="mono" x="452" y="32" text-anchor="middle">Pkg 1: Lights, Popper</text>
+<rect class="warn" x="365" y="54" width="175" height="28" rx="6"/><text class="mono" x="452" y="72" text-anchor="middle">Pkg 2: Screen, Projector</text>
+<rect class="warn" x="365" y="94" width="175" height="28" rx="6"/><text class="mono" x="452" y="112" text-anchor="middle">Pkg 3: Amp, DvdPlayer</text>
+</svg>
+<ol style="margin:6px 0;padding-inline-start:20px">
+<li>أعد رسم المخطط على دفترك بعد إدخال طبقة <b>Façade</b> (<code>HomeTheaterFacade</code>)، موضحاً كيف يتحقق فصل العميل عن النظام الفرعي (<b>Decoupling</b>) وتبسيط عملية <code>watchMovie()</code>.</li>
+<li>احكم بـ <b>(صح / خطأ)</b> مع التعليل الدقيق وفق نص المحاضرة:
+<ul>
+<li>(أ) يجب على صنف Façade أن يوفّر واجهة وصول إلى <b>جميع</b> أصناف النظام الفرعي دون استثناء.</li>
+<li>(ب) يُعد Façade مفيداً كنقطة دخول وحيدة لكل مستوى في البرمجيات متعددة الطبقات (Layered Software).</li>
+<li>(ج) غالباً ما يُصمَّم كائن Façade كـ <b>Singleton</b>.</li>
+</ul>
+</li>
+<li>استخرج <b>3 فروق جوهرية</b> بين <code>Façade</code> و<code>Adapter</code> رغم أن كليهما يُعدّ Wrapper.</li>
+</ol>
+<button class="btn p pp-tog" data-sol="sol5">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="sol5">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>المخطط بعد Façade:</b> تتصل جميع الأصناف العميلة (<code>Client 1..3</code>) بصنف واحد في المنتصف هو <code>HomeTheaterFacade</code> فقط (عبر دالة عالية المستوى مثل <code>watchMovie("Movie")</code>)، ويتولى الـ Façade داخلياً تنسيق الاستدعاءات نحو <code>Pkg 1, Pkg 2, Pkg 3</code>، مما يُلغي التشابك المباشر ويفصل العميل عن تفاصيل النظام الفرعي (<b>Decoupling</b>).</li>
+<li><b>صح أم خطأ مع التعليل:</b>
+<ul>
+<li>(أ) <b>خطأ ❌:</b> نص المحاضرة واضح: Façade يوفّر واجهة بسيطة لعدة أصناف صغيرة، لكن <i>"ليس بالضرورة لجميع أصناف النظام الفرعي"</i> (Not necessarily to ALL classes).</li>
+<li>(ب) <b>صح ✅:</b> يعمل Façade كنقطة دخول وحيدة (Single Entry Point) لكل مستوى في الأنظمة متعددة الطبقات مما يسمح بتغليف الطبقات (Layering Wrappers).</li>
+<li>(ج) <b>صح ✅:</b> غالباً ما تكون كائنات Façade من نوع <b>Singleton</b> لأننا لا نحتاج إلا إلى كائن Façade واحد فقط.</li>
+</ul>
+</li>
+<li><b>الفروق الثلاثة الجوهرية بين Façade وAdapter:</b>
+<ul>
+<li><b>الهدف (Intent):</b> Façade يهدف لإنتاج <b>واجهة أبسط</b>، بينما Adapter يهدف لـ <b>تكييف واجهة موجودة</b>.</li>
+<li><b>الواجهة:</b> Façade <b>يعرّف واجهة جديدة</b>، بينما Adapter <b>يستخدم واجهة قديمة</b> ليجعل واجهتين موجودتين تعملان معاً.</li>
+<li><b>النطاق:</b> Façade يغلّف عادةً <b>عدة كائنات/أصناف</b>، بينما Adapter يغلّف <b>كائناً واحداً</b>.</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> الفخ المفضّل في الاختبارات هو عبارة: "Façade adapts an existing interface to another expected interface" أو "Façade must expose all subsystem classes" — كلتاهما <b>خاطئة</b>! الأولى تعريف <b>Adapter</b>، والثانية تنقض قاعدة المحاضرة الصريحة حول عدم إلزامية تغطية كل الكلاسات.</div>
+</div>
+
+<!-- Exercise 6 -->
+<div class="card">
+<div class="pp-hdr">
+<h2>✏️ تمرين 6: اختبار التمييز الشامل وفخاخ تصنيف GoF</h2>
+<span class="pp-lvl tricky">مخادع</span>
+</div>
+<p>في الجدول التالي 6 مواقف امتحانية دقيقة. انقل أرقام الحالات إلى دفترك وحدّد لكل حالة: <b>(1) النمط أو الإجابة الدقيقة</b>، <b>(2) فئة GoF (Creational / Structural / Behavioral)</b>، و<b>(3) الكلمة المفتاحية التي حسمت قرارك</b>:</p>
+<div class="scroll">
+<table class="pp-tbl">
+<thead>
+<tr><th>#</th><th>الموقف / السؤال الامتحاني</th></tr>
+</thead>
+<tbody>
+<tr><td><b>1</b></td><td>نريد تجنّب تلويث الـ Global Namespace وتأجيل حجز ذاكرة مدير النظام (<code>FileSystem</code>) حتى لحظة أول طلب لتقليل وقت إقلاع البرنامج.</td></tr>
+<tr><td><b>2</b></td><td>تطبيقنا يطلب دالة <code>pay()</code>، ولدينا مكتبة دفع خارجية لا نملك كودها المصدري وتستخدم <code>makePayment()</code>؛ نريد دمجها دون تعديلها.</td></tr>
+<tr><td><b>3</b></td><td>نريد كائناً يطبّق نفس واجهة <code>BankAccount</code> ليتحقق من الصلاحية ويسجّل سجل تدقيق (Audit Log) قبل وبعد تنفيذ العملية.</td></tr>
+<tr><td><b>4</b></td><td>تطبيق حجوزات ينشئ أنماطاً مختلفة من التذاكر دون أن يعتمد كود الحجز على الأصناف الملموسة (<code>Concrete Classes</code>).</td></tr>
+<tr><td><b>5</b></td><td>نظام تشغيل معقد يتطلب استدعاء 12 دالة عبر 6 أصناف بترتيب دقيق، ونريد إخفاءها خلف دالة واحدة وتقليل الاعتمادية.</td></tr>
+<tr><td><b>6</b></td><td><b>سؤال فخ GoF (1995):</b> أي الأنماط التالية ينتمي إلى فئة <b>Behavioral</b>: (<code>Factory Method</code> / <code>Singleton</code> / <code>Proxy</code> / <code>Observer</code>)؟ وكم نمطاً سلوكياً غطّته المحاضرة 12؟</td></tr>
+</tbody>
+</table>
+</div>
+<button class="btn p pp-tog" data-sol="sol6">اكشف الحل خطوة بخطوة</button>
+<div class="pp-sol" id="sol6">
+<h4>✅ الحل خطوة بخطوة</h4>
+<ol>
+<li><b>Singleton</b> — الفئة: <b>Creational</b> — الكلمات المفتاحية: <i>Global Namespace + تأجيل الحجز (Lazy Allocation) + تقليل وقت الإقلاع + FileSystem</i>.</li>
+<li><b>Adapter</b> — الفئة: <b>Structural</b> — الكلمات المفتاحية: <i>واجهتان غير متوافقتين (<code>pay</code> مقابل <code>makePayment</code>) + مكتبة خارجية لا نملك كودها + دون تعديل</i>.</li>
+<li><b>Proxy (Protective Proxy)</b> — الفئة: <b>Structural</b> — الكلمات المفتاحية: <i>نفس الواجهة (<code>BankAccount</code>) + فحص الصلاحية (Pre) + Audit Log (Post)</i>.</li>
+<li><b>Factory (Factory Method)</b> — الفئة: <b>Creational</b> — الكلمات المفتاحية: <i>فصل الإنشاء عن الاستخدام + عدم الاعتماد على Concrete Classes</i>.</li>
+<li><b>Façade</b> — الفئة: <b>Structural</b> — الكلمات المفتاحية: <i>12 استدعاءً عبر 6 أصناف + دالة واحدة مبسطة + Decoupling</i>.</li>
+<li><b>الإجابة: <code>Observer</code></b> هو النمط السلوكي (<b>Behavioral</b>) الوحيد بين الخيارات. وعدد الأنماط السلوكية المغطاة في المحاضرة 12 هو <b>صفر (0)</b>؛ لأن أنماط المحاضرة الخمسة موزعة فقط بين <b>Creational (2)</b>: Factory Method وSingleton، و<b>Structural (3)</b>: Proxy وAdapter وFaçade.</li>
+</ol>
+</div>
+<div class="pp-trap"><b>⚠️ فخ الاختياري (MCQ Trap):</b> يقع كثير من الطلاب في فخ تصنيف <code>Proxy</code> أو <code>Factory Method</code> ضمن <b>Behavioral</b> لأن اسمهما يوحي بسلوك أو فعل؛ احفظ قاعدة المحاضرة 12 الذهبية: <b>لا يوجد أي نمط Behavioral مغطى في هذه المحاضرة (2 Creational + 3 Structural)</b>.</div>
+</div>
+</section>
 </main>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const tabs=['المقدمة','Factory','Singleton','Proxy','Adapter','Façade','مراجعة'];
+const tabs=['المقدمة','Factory','Singleton','Proxy','Adapter','Façade','مراجعة','📝 ورقة وقلم'];
 $('#nav').innerHTML=tabs.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
 function go(i){$$('section').forEach((s,j)=>s.classList.toggle('on',i==j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i==j));}
 $('#nav').onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};go(0);
@@ -202,6 +672,9 @@ $('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].m
 $('#quiz').onclick=e=>{const b=e.target.closest('.o');if(!b||b.parentNode.dataset.d)return;const i=+b.dataset.q,j=+b.dataset.o;b.parentNode.dataset.d=1;
 b.classList.add(j==Q[i][2]?'right':'wrong');if(j==Q[i][2])sc++;else b.parentNode.querySelectorAll('.o')[Q[i][2]].classList.add('right');
 if(++ans==Q.length){$('#score').style.display='block';$('#score').textContent=`نتيجتك: ${sc} / ${Q.length}`}};
+
+/* paper & pen solutions toggle */
+$$('.pp-tog').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.sol);if(!el)return;const open=el.classList.toggle('open');b.textContent=open?'أخفِ الحل':'اكشف الحل خطوة بخطوة';b.classList.toggle('p',!open)});
 </script>
 <script>
 (function(){
