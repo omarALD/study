@@ -1,0 +1,419 @@
+﻿CMPS310 Software Engineering  
+Fall 2026 Review: Diagrams in UML
+
+Lecture 8
+1. Class Diagram
+
+Package Diagrams 2. Object Diagram
+3. Package Diagram Structural Diagrams
+
+& 4. Component Diagram
+
+Component Diagrams 5. Deployment Diagram
+
+& 
+Deployment Diagrams 1. Use Case Diagram
+
+2. Sequence Diagram Behavioral Diagrams
+3. Collaboration/Communication
+4. State Diagram
+5. Activity Diagram
+
+Systems and subsystems: Basic Concepts Breaking a System into Subsystems?
+• Roman principle: Divide & conquer
+
+– Split up a large system into manageable parts
+
+• In Structured Prg: functional decomposition
+• In OOP: Group classes into higher level units
+
+Packages 
+(conceptual; at development time)
+
+Components 
+(physical; at run time)
+
+
+
+Packages Example of Package Diagram
+
+• Package Diagram can be used to simplify complex class diagrams, it 
+can group classes into packages
+
+• A package is a collection of logically related UML elements
+• Packages are depicted as file folders and can be used on any of the 
+
+UML diagrams
+• General purpose mechanism for organizing elements into groups
+• Package forms a namespace
+
+◼ Names are unique within one package
+
+Notations of Package Nesting and Hierarchy Packages util util myPackage
+
+Date
+
+util Date Date
+
+• All three diagrams are correct and equivalent to each other
+java::util java
+
+util
+
+Date java::util::Date myPackage::Date
+Date
+
+In large systems with hundreds of classes, need to group the classes 
+into packages
+A package in UML can be a collection of any packageable UML elements 
+but it is most commonly a collection of classes
+
+A package in UML corresponds to a package in Java or a namespace in C++
+UML package icon is a tabbed folder
+◼ Can show just name or contents too
+
+ If just name shown, then can be written in the middle of the icon, 
+otherwise on tab
+
+◼ Can show all details of class or even class notatıon within package
+◼ At other extreme, can just list names of classes within the package icon
+
+
+
+Package Membership Relationships between Packages
+p
+
+r q
+
+p
+C B
+
+E s
+
+p
+A
+
+s foo: ??
+Q Q s r D
+
+r T
+
+u
+
+Element can refer to other elements that are in its own package and in 
+V
+
+T u enclosing packages without using fully qualified names
+Element x must use fully qualified name to access element in package 
+that does not contain x
+foo can be of class B or D 
+
+V
+
+foo can be of class q::E or r::C
+
+These diagrams convey the same information
+
+Packages and Dependencies «import»    vs.   «access»   keywords
+The predefined keywords 
+«import» for a public package import
+
+presentation domain «access» for a private package import
+
+• Keyword <<import>>
+Package diagram shows packages and their dependencies • if visibility of imported element within importing package 
+
+is public
+Package A depends on package B if A contains a class which depends 
+on a class in B • Keyword <<access>>
+
+• if visibility of imported element within importing package 
+is private 
+
+Element import identifies an element in another package and 
+allows the element to be referenced using its name without a qualifier
+
+
+
+Element Import
+e b Import vs. Access
+
+a «import» C
+
+Consider the packages X, Y, and Z
+«import» «import» G
+
+F
+
+h F
+
+«access» For example: X<<import>> Y <<import>> Z  
+C
+
+D Import is transitive. So, X imports from Y and Y 
+imports from Z. When we use  <<import>>, it  means 
+
+◼ Class b::C is referred to as just C in package a, and has public visibility that package 'X' can use elements in package 'Z'
+within package a
+
+◼ Imported class C hides outer class e::C which must be referred to by its 
+fully qualified name (before import, C referred to e::C in package a)
+
+◼ Class b::F is imported into package a, but there is already a class called F in Conversely, with the example: 
+a, therefore cannot import b::F without aliasing it X<<access>>Y<<access>>Z 
+ Class b::F is referred to as G in package a Access is non-transitive. So, X will not be able to access 
+
+◼ Imported class b::D can be referred to as D in package a, and has private 
+visibility within package a any of the elements in Z
+
+◼ Package h imports package a which means that, in h, b::C is referred to as 
+C and b::F is referred to as G
+ b::D is not accessible from h because its visibility in a is private
+
+Package Import
+2. Component Diagram
+
+auxiliary
+
+«access» A component in UML represents a modular part of a system
+The behavior is defined in terms of required and provided interfaces
+
+«import»
+
+shoppingCart webShop Captures the Physical Structure of the Implementation
+«import»
+
+types Built as part of Architectural Specification
+
+Purposes
+A package import is a directed relationship  that identifies a package whose 
+members are to be imported by a namespace (package) ◼ Organize Source Code
+Importing namespace adds names of members of imported package to its ◼ Construct an Executable Release
+namespace
+
+Main Concepts: Component, Interface, Dependency, Realization
+In example above, elements in types are imported to shoppingCart and 
+then further imported to webShop
+But elements of auxiliary only accessible from shoppingCart, not Developed by Architects and Programmers
+webShop
+
+
+
+Component Symbol  Components
+
+UML defines a component to be 
+◼ “a modular unit with well-defined interfaces that is replaceable within its 
+
+environment” 
+Component-based design emphasises reuse
+◼ Component is an autonomous unit within a system
+
+A component provides interfaces that it realizes and exposes to its environment
+A component may require interfaces from other components in its environment 
+
+Provided interface in order to be able to provide all its functionality
+
+External / Black box view on a component considers publicly visible properties and 
+Required interface operations
+
+Internal / White box view on a component considers private properties and realizing 
+classifiers (i.e., the classes and other elements inside the component) and shows 
+how the behaviour of the component is realized internally
+
+Component Notation
+Component Diagram Notations
+
+Subsystem components
+
+Provided interface
+
+Required interface
+
+A component has its behavior defined in terms of 
+◼ provided interfaces and 
+◼ required interfaces 
+potentially exposed via ports
+
+Black-box view shows only interfaces provided and required either 
+using “ball-and-socket” notation or listed in a compartment of the 
+component rectangle
+
+• A delegation port is a connector that links the 
+external contract of a component (as specified by 
+its ports) to the realization of that behavior • A simple port
+
+
+
+Code
+Internal White-box View on Components
+
+Interface class
+Realization Uses (dependency if no <<use>>)
+
+«interface» «interface»
+OrderEntry Person
+
+create()
+«component» «use» findByName()
+
+validateDetails()
+Order create()
+
+addOrderline() getDetails()
+
+component
+Interface class
+
+Note that realization is different than uses relationship
+Interfaces can also be displayed in full using class icons 
+◼ Dashed arrow with white triangle head for provided interfaces and
+◼ Dashed arrow with open arrowhead with keyword <<use>> for use
+◼ The same arrow without <<use>> is dependency
+
+Components vs. Classes 3. Deployment Diagram and Nodes
+Both have names and realize interfaces
+
+Show physical relationship among software and 
+Client hardware components
+
+Class (a Node)
+
+◼ Logical abstraction Show where components of a distributed system 
+◼ Attributes & operations TCP/IP are located
+
+Component Server Nodes: Computational units (often: hardware)
+(a Node)
+
+◼ Physical thing that exist on machines
+◼ Physical packaging of logical things (classes, interfaces) Connections: Communication paths
+
+◼ Only has operations (only reachable through interface)
+
+
+
+An Example: Deployment Diagram
+Deployment Diagram
+
+Deployment Diagram: Focus on the placement and configuration of 
+Account Server
+
+components at runtime
+Captures the topology of a system’s hardware
+Built as part of architectural specification
+
+Purposes
+◼ Specify the distribution of components
+◼ Identify performance bottlenecks 1
+
+Main concepts: Node, Component, Dependency, Location 0..* 1
+Developed by architects, networking engineers, and system engineers
+
+0..*
+SalesTerminal
+
+Kiosk
+
+Topology of Deployment Diagram Deployment Components in the Nodes
+
+Captures the Topology of a system’s hardware Deploy Components onto Nodes
+
+HospitalServer:Host
+
+BloodAnalyzer
+
+(COTS) PatientRec
+
+Analyzer update DBMS
+
+TechnicianPC:PC
+
+LabAnalyzer
+results
+
+
+
+Combining Component and Deployment Diagrams Artifacts
+
+«artifact» «component» «manifest» «artifact»
+Order.jar Order Order.jar
+
+An artifact is a concrete element in the physical world
+An artifact is the specification of a physical piece of information such 
+as a binary executable, a database table or an implemented 
+component such as a DLL or a Java class file
+Each artifact has a filename
+An artifact is represented by a normal class rectangle with the 
+keyword <<artifact>> or an artifact icon in the top right corner
+Name of artifact may (optionally) be underlined
+Artifact is said to manifest model elements that are used to 
+construct the artifact
+◼ Manifestation indicated by dependency arrow with keyword 
+
+<<manifest>>
+• Note: In this example, three components are shown in older version of UML
+
+The Physical Layer Deploying Software Artifacts on Hardware 
+Nodes
+
+«LAN»
+
+davesPC : PC 54mbps wireless susannesMac: Mac davesPC : PC
+
+susannesMac: Mac
+«artifact»
+
+p1: PlayerInterface «LAN»
+
+Deployment diagram shows 54mbps wireless
+«artifact»
+
+◼ The physical communication links between hardware items p2: PlayerInterface
+(nodes) (e.g., PCs, printers) «artifact»
+
+oxo: GameEngine
+◼ The relationships between physical devices (nodes) and 
+
+processes (artifacts)
+
+Physical layer consists of the machines, represented by 
+nodes, and the (physical) connections between them Artifact shown inside a node shows that it runs on the node
+
+If an artifact depends on another artefact, then there must be a 
+(e.g., cables), represented by associations physical link between the nodes on which they are deployed
+Nodes have node types
+
+
+
+Systems Modeling in UML
+Summary
+
+We have finished presenting modeling (analysis and design) of 
+software systems in UML Packages
+
+◼ collections of related classes
+We have seen the following
+
+◼ defines a namespace
+◼ Data Flow Diagram (DFD) ◼ class visibility and facades
+
+◼ Element x must use fully qualified name to access element in package that 
+◼ Use case diagram does not contain x 
+
+◼ Package dependencies
+◼ Use case specification
+
+◼ Importing elements and packages into a package: <<import>> and 
+◼ Domain model <<access>>
+
+Components
+◼ Class diagram
+
+◼ reusable modules
+◼ Sequence diagram ◼ defined by interfaces required and provided
+
+◼ black box and white box views on components
+◼ Package diagram
+
+Artifacts, <<manifest>> key word
+◼ Component diagram Deployment diagrams
+◼ Deployment diagram

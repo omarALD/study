@@ -1,0 +1,663 @@
+﻿CMPS 310 Software Engineering
+Fall 2026 Project Needs Planning
+
+• A plan
+• Project teams
+• Identification of tasks
+
+Lecture 14
+• Tasks modelling with various graphs and charts 
+
+ Software Project Management: Planning • Resource analysis
+• Organisation structures for software projects
+• Budgets and cost control
+
+Review
+
+How to Develop an Initial Project Schedule
+WBS Types
+
+ Identify the work (activities / tasks) that needs to be done
+ Process-based WBS
+
+» This is the Work Breakdown Structure (WBS)
+▪ a.k.a., activity-oriented
+
+▪ e.g., requirements analysis, design, implementation, testing
+ Identify the dependencies between tasks ▪ Typically used by project manager
+
+» Draw a dependency diagram for activities/tasks and relationships
+ Product-based WBS
+
+• It represents “depends on” relationships between activities/tasks
+▪ a.k.a., entity-oriented
+
+▪ e.g., financial engine, interface system, DB, rule engine
+
+ Identify the key milestones (i.e., Milestone-1, Milestone-2, Milestone-3) ▪ Typically used by engineering manager
+
+ Estimate the duration of the work for each task and add it to the dependency diagram  Hybrid WBS: both of above
+ Analyze the diagram to determine critical paths and slack times of  noncritical paths ▪ Lifecycle phases at high-level with components within phases
+
+▪ Rationale: processes produce products
+
+
+
+Definitions: Functions, Activities and Tasks
+
+Example for WBS Types
+
+A Project has a duration and consists of activities and tasks
+
+Product WBS
+Project
+
+ Activities
+Activity Activity Activity
+
+▪ Major unit of work with precise dates
+
+▪ Consists of smaller activities or tasks
+Process WBS
+
+▪ Results in project milestone
+Task Task Task Task
+
+•  Tasks
+- Major smallest unit of work subject to management
+- Small enough for adequate planning and tracking
+- Large enough to avoid micro management
+
+Example: Planning a Large Event 
+Definitions
+
+• Critical path
+
+➢ Longest duration path through a diagram
+Project ➢ Determines the minimum time needed for a project to be completed
+
+➢ Any delay along the critical path will result in a delay in the project's completion
+
+Planning a Large Event: Project • Noncritical path
+Activity Activity Activity Activity 1- Booking the venue
+
+1.1. site visits ➢ A sequence of activities that you can delay and still finish the project in the 
+1.2. request for proposal (RFP) shortest time possible
+1.3. price negotiation
+
+• Slack time
+Task Task Task Task 1.4. signing a contract
+
+Activity 2- Mailing invitations ➢ The maximum amount of time that you can delay an activity and still finish 
+2.1. gathering and confirming attendees’ addresses your project in the shortest time possible
+2.2. printing the invitations and envelopes
+2.3. mailing the completed invitations
+
+• Person-Month (Man-Month)
+Activity 3- Hiring a caterer
+
+➢ Metric for expressing the effort to complete a task
+➢ 10 Person-Month means if 10 persons work, work will be complete in one month 
+
+
+
+Map Tasks onto Time Example of a  Critical Path
+
+▪ Estimate starting times and durations for each of the activities/tasks
+Activity 1 Activity 2
+
+▪ Compute the longest path through the graph t1 = 5 t2 = 1
+
+▪ This is the estimated duration of the project (total project time)
+
+▪ Determination of the critical path(s) Start
+t = 0 End
+
+▪ Determination of slack times t = 0 
+▪ Determine activities that are critical to ensure a timely delivery
+
+▪ Analyse the diagrams 
+
+▪ To find ways to shorten the project duration
+Activity 3 Activity 4 Activity5
+
+▪ To find ways to do activities in parallel
+t3 = 1 t4 = 3 t55 = 2
+
+The Project Plan – Simple Form Work Breakdown Structure (WBS) 
+
+• How will the project be divided? • Break down the work in a hierarchical manner until
+
+• Work Breakdown Structure o Each task is “atomic” 
+
+• When will the work be carried out? o Duration can be estimated with reasonable accuracy
+
+o Can be carried out by one person
+• Gantt Chart (a.k.a., activity bar chart)
+
+• Concentrates on what is to be done, rather than how it is to be done
+• Who does what?
+
+• Easier to assign quality measures/procedures
+• Staff Allocation Chart 
+
+• Each task
+
+o has a well-defined beginning and end
+
+o will consume resources
+
+o may be dependant on other tasks 
+
+
+
+ 
+
+WBS Example Some Scheduling Tools
+
+ 
+Project ▪ Scheduling Tools
+
+1. Dependency table
+
+2. Activity bar chart (a.k.a., 
+Project Design Database GUI Functional 
+
+Management Deliverables Deliverables Deliverables Deliverables Gantt chart)
+Deliverables
+
+  3. Staff allocation chart
+
+Use Cases 4. Dependency graph
+
+Activity Diagrams 
+
+14/7/99 15 days
+
+15 days
+M1 T3
+
+8 days T9
+
+T1 5 days 4/8/99 25/8/99
+25/7/99
+
+Class Diagrams T6 M4 M6
+4/7/99 M3
+
+start 20 days 7 days
+15 days
+
+T7 T11
+T2
+
+25/7/99
+10 days 10 days 11/8/99 5/9/99
+
+M2 M7 M8
+T4 T5 15 days
+
+T10 10 days
+18/7/99
+
+T12
+M5
+
+25 days
+
+T8 Finish
+
+19/9/99
+
+1. Dependency Table From Sommerville’s SE textbook
+2. Activity Bar Chart (or Gantt Chart)
+
+Task/Activity Effort (person-days) Duration (days) Dependencies
+
+T1 15 10
+
+T2 8 15
+
+T3 20 15 T1 (M1)
+
+T4 5 10 Activity 1
+
+T5 5 10 T2, T4 (M3)
+
+T6 10 5 T1, T2 (M4) Activity 2
+
+T7 25 20 T1 (M1)
+
+T8 75 25 T4 (M2) Activity 3
+
+T9 10 15 T3, T6 (M5)
+
+T10 20 15 T7, T8 (M6) Activity 4
+
+T11 10 10 T9 (M7)
+
+T12 20 10 T10, T11 (M8) Activity 5
+
+• If the effort is less than the duration, this means that the people allocated to 
+that task are not working full-time on it 0 1 2 3 4 5 6 7
+
+• If the effort exceeds the duration, this means that several team members are 
+Time (in weeks after start)
+
+working on the task at the same time Easy to read
+
+
+
+Red texts signify the milestones
+2. Gantt Chart With Milestones 2. Gantt chart components
+
+Project Start Activity/Task is represented as follows
+
+Activity 1
+
+Activity 2
+
+Activity 3 Start Finish
+Design Review
+
+Activity 4
+
+Activity 5 The length of the bar is proportional to the duration time
+
+Project Finish
+0 1 2 3 4 5 6 7
+
+Time (in weeks after start)
+
+2. Gantt chart components 2. Example Gantt chart
+
+Progress on an Activity/Task can be shown as follows
+Week Number
+
+Activity 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+A
+B
+C
+
+Start Finish D
+E
+F
+G
+
+• The length of the bar is proportional to the 
+amount of work completed
+
+• This example is approx. 50% complete
+
+
+
+2. Example Gantt Chart Tool: Microsoft  Project to Draw Gantt Charts
+
+4/7 11/7 18/7 25/7 1/8 8/8 15/8 22/8 29/8 5/9 12/9 19/9
+Start
+
+T4 Green areas are Slack Time
+T1
+T2
+
+M1
+T7
+T3
+
+M5
+T8
+
+M3
+M2
+
+T6
+T5
+
+M4
+T9
+
+M7
+T10
+
+M6
+T11
+
+M8
+T12
+
+Finish
+
+4. Dependency Graph (with Time)
+
+3. Staff Allocation Chart Critical path from start to T1, M1, T3, M4, T9, M6, T11, M8, and T12     
+(55 days) 
+
+14/7/99 15 days
+
+15 days
+M1 T3
+
+8 days T9
+Task Days Depends
+
+T1 5 days 4/8/99 25/8/99
+T1 8 25/7/99
+
+T6 M4 M6
+T2 15 4/7/99 M3
+
+T3 15 T1 (M1) start 20 days 7 days
+15 days
+
+T4 10 T7 T11
+T2
+
+T5 10 T2, T4 (M2)
+25/7/99 5/9/99
+
+10 days 10 days 11/8/99
+
+T6 5 T1, T2 (M3) M2 M7 M8
+T4 T5 15 days
+
+T7 20 T1 (M1)
+T10 10 days
+
+T8 25 T4 (M5) 18/7/99
+T12
+
+T9 15 T3, T6 (M4) M5
+
+T10 15 T5, T7 (M7) 25 days
+
+T11 7 T9 (M6) T8 Finish
+
+19/9/99
+T12 10 T11 (M8)
+
+
+
+Network Diagrams
+Tools Support for  Establishing Schedules 
+
+• Tool support for • Splits up the decision making process into
+o Graphical user interface for entering activity data
+
+o Method  - the order in which tasks have to be completed
+o Automatic computation of critical paths
+
+o Time – estimates for the time to completion can be added to each task
+o Multiple views (PERT, Gantt, table views) and switching between 
+
+these views o Resources – these can be added and then analysis is carried out
+
+• Many products available • Two Method
+1. Microsoft Project: (https://www.microsoft.com/en-us/microsoft- 1. Activity on Arrow (AoA)
+
+365/project/project-management-software)
+• Traditionally the preferred method
+
+• PERT Charts, Gantt Charts, combined Milestone/Gantt Charts
+2. Fast Track: (https://www.aecsoftware.com/project-management- 2. Activity on Node (AoN)
+
+software/fasttrack-schedule-win/ ) • More popular these days
+
+• Main view:  Gantt Charts • Supported by most Project Management software tools (i.e., MS Project)
+
+• PERT was developed in the late 1950s to support the U.S. Navy's Polaris missile program. 
+• It is useful for large/complex projects where uncertainties exist regarding the time 
+
+needed to complete each task.
+
+1. Activity on Arrow (AoA) 2. Activity on Node (AoN)
+
+• Activities are represented by boxes
+• Arrows are used to represent an activity
+
+• Dependencies are represented by arrows joining the boxes
+• Circles are used to represent the points where 
+
+activities meet
+✓ i.e., the dependency between activities  
+
+Task A Task B 
+
+ A B 
+
+Task C 
+
+C 
+
+D 
+
+Task D 
+
+
+
+Dependency Example in AoA and AoN More example (activity on node)
+
+• Four activities/tasks
+◼ Task B cannot start until Task A is complete
+
+A, B, K, L
+
+◼ Activity on Arrow  Activity K is dependent on activity A
+Task A Task B 
+
+Activity L is dependent on activity A and activity B
+
+ 
+◼ Activity on Node
+
+ Task A Task K 
+
+Task A Task B 
+
+Task B Task L 
+
+ 
+ A 
+
+A K 
+K 
+
+B L dummy activity 
+
+The problem with Activity on Arrow (AoA) Dummy
+B L 
+
+◼ The same example in AoA • In some situations, when more than one arrow leave the 
+Activity K is dependent on activity A same node and arrive at another node, dummy activities 
+Activity L is dependent on activity A  A K 
+
+must be used
+and activity B
+
+B L • A dummy is a type of operation which neither requires time nor 
+Wrong… any resource, but it denotes dependency among the activities
+
+ A K 
+Activity K is dependent on 
+activity A
+
+dummy activity 
+
+B L 
+
+Activity L is dependent on 
+activity A and activity B • Dummy is used to serve following 2 purposes
+
+Right
+
+
+
+Dummy Exercise on AoA
+
+1. Grammatical purpose: To prevent two arrows having common  Draw the following
+beginning and common end
+
+▪ Activity K is dependent on activities A and B
+
+▪ Activity L is dependent on activities B and C
+
+▪ Activity M is dependent on activity B
+
+2. Logical purpose: To show relationship with other activities
+
+❑ dummy is required to show that activity D can start after completion activities of 
+
+ A & B both
+
+Exercise – Resource Analysis
+Drawing the Network using AoN (Activity on Node)
+
+ Direction
+Project 1: Verification of a computer system
+
+▪ The flow of work is from left to right The followng table shows the required activities and the associated resources for this project.
+
+ Identifying Tasks Activity Duration 
+ID Activity Immediate Predecessor (Days) Resource ID
+
+▪ Each task is given a unique ID number (often given in WBS) 1 Test Module A none 4 5
+2 Test Module B Test Module A 6 5
+
+▪ Estimated task duration in terms of day/hours/week/month
+3 Test Module C none 7 10
+
+▪ Earliest start (ES) date and earliest finish (EF) date of each task 4 Test Combined Modules Test Module B, Test Module C 4 15
+5 Check User Documents Test Combined Modules 5 10
+
+▪ Latest start (LS) date and latest finish (LF) date of each task 6 Print User Documents Check User Documents 2 5
+7 Final Systems Check Test Combined Modules 9 5
+
+ Show dependencies 8 Prepare Invoice Final Systems Check 1 5
+9 Ship to Customer Print User Documents, Final 2 5
+
+ Identify critical path of the entire project Earliest Estimated Earliest Systems Check
+
+Start Duration Finish
+ Recognize slack time of a task
+
+• Example of Resources
+Task ID • ID 5:  Testing tool (e.g., JUnit) and test programmer
+
+• ID 10: Model checker  for verification and verifier
+Latest Slack Latest • ID 15: Test programmer 
+Start (Float) Finish
+
+
+
+Exercise on AoN 
+Watch the Following Examples
+
+(Critical Path Management Analysis) 
+
+0 4 4 4 6 10 14 9 23 23 1 24 • https://youtu.be/4oDLMs11Exs?si=tvVWO-PMuqLnqhAh 
+0 0 0
+
+7. Final System 8. Prepare
+Start 1. Test Module A 2. Test Module B
+
+Check invoice Very good example, 7 minutes only
+0 0 0
+
+0 0 4 4 0 10 14 0 23 24 1 25
+
+10 4 14 • https://www.youtube.com/watch?v=2UmBsUpHu48
+4. Test Combined
+
+Modules 23 2 25
+25 0 25 • 10 minutes, another example, shown in Excel
+
+10 0 14 9. Ship to
+Finish
+
+Customer
+25 0 25 • If you have more time and need more examples…
+
+23 0 25
+
+0 7 7 14 5 19 19 2 21
+
+5. Check User 6. Print User
+3. Test Module C
+
+Documents Documents
+
+3 3 10 16 2 21 21 2 23
+
+Slack = (LF – EF) or (LS – ES)
+• Resources are not shown in the AoN diagram
+• You can draw a Gantt Chart for the resources required by the tasks
+
+Assigning Responsibilities To  People Resource
+Linear Responsibility Chart
+
+Project To Do List
+
+Role 1
+
+• Item 1 Item 1 Ahmad ▪ Linear Responsibility Chart is a matrix that 
+
+• Item 2 Item 2 ▪ depicts the role that each project participant will play 
+Item 9 Role 1
+
+• Item 3 ▪ in different activities identified in the WBS
+
+• Item 4 Role 2 Role 2
+▪ Rows: Project activities Columns: Roles/Project participants 
+
+Item 4
+• Item 5
+
+Item 5 ▪ Entries: Type of responsibility
+• Item 6
+
+Item 7
+• Item 7 ▪ P (Primary responsibility): ensure that desired result is achieved
+
+Abdullah
+▪ S (Secondary responsibility): committed to some portion of the result
+
+• Item 8
+Role 3 ▪ A (Approval): Not doing the work, but will approve work
+
+• Item 9
+Item 3 Role 3 ▪ R (Review): will review and comment on the work product of an activity
+Item 6
+
+▪ O (Output): will receive the work product of an activity
+Item 8
+
+▪ I (Input): will provide input for a task or activity
+
+Bindings made during Bindings made during hiring, 
+
+project initiation phase initial planning phase (e.g., 
+First team meeting)
+
+
+
+Example of a Responsibility Chart
+References
+
+Project         Team          Team Team
+Manager      Leader      Member A       Member B 1. R. Pressman: Software Engineering: A practitioner’s approach
+
+2. Hughes and Cotterell: Software Project Management
+P
+
+Develop Plan 3. Cadle and Yeates: Project Management for Information 
+Run weekly Systems
+
+A P
+meeting S 4. Lockyer and Gordon: Project Management and Project 
+
+Network Techniques
+Write  SDD P S S S
+
+Legend:
+P = Primary responsibility
+S = Secondary responsibility
+A  = Approval

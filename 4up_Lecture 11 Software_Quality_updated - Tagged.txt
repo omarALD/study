@@ -1,0 +1,637 @@
+﻿Fundamental Principles
+CMPS310 Software Engineering  
+
+Fall 2026 • Goal of software architecture → satisfy Non-Functional Requirements (NFR)/Quality
+
+– Architectural choices determines the non-Functional Requirements 
+(NFRs)/quality of a software 
+
+Lecture 11 • such as the system’s overall efficiency, reusability, security, reusability, 
+maintainability, usability, portability, interoperability
+
+• Basic fundamental principles guiding the design
+1. Separation of concerns: separation of components (computation) from 
+
+Software Quality connectors (communication)
+2. Abstraction: hide the component’s complexity behind simple interface
+3. Modularity: divide the system into components
+4. High cohesion: component’s functions should be functionally related 
+
+and focused
+5. Low coupling: reduce dependencies between components
+
+2
+
+Design Techniques for Dealing with Software Complexity Making decisions
+
+1. Modularity – divide the solution into smaller, easier to manage Design 
+components (Divide and Conquer) problem
+
+2. Information Hiding – hide details and complexity behind simple 
+interfaces Sub-problem Problem Sub-problem
+
+3. Hierarchical Organization – larger components may be composed of space
+
+smaller components Decision 1 = Decision 
+best option space
+
+Design Design Design Design 
+Option-1 Option-2 Option-3 Option-4
+
+Decision 2 = 
+best option
+
+Alternative Alternative
+
+solutions solutions
+
+Choose architectural decisions (e.g., Decision Option 1) based on their impact on NFRs
+• Choose a set of alternate design approaches
+• Analyze the cost, quality, and feasibility of the alternatives
+• Select the best solution that maximizes the achievement of NFRs/quality
+
+4
+
+
+
+Software Quality Attributes Examples of Quality Attributes
+• Often known as abilities
+
+1. Reliability
+• Fault tolerance, correctness
+
+Business view
+2. Availability
+
+• downtime/year
+3. Scalability 
+
+◼ Time to market • Extendable
+◼ Cost and benefits 4. Performance 
+
+End user’s 
+◼ Projected life time • Speed, Space
+
+view 5. Interoperability
+◼ Targeted market
+
+• can software communicate with any type of other systems? Any restrictions?
+◼ Performance ◼ Integration with legacy 
+
+Developer’s 6. Usability
+systems • How easy is it to use the system and learn how to use it?
+
+view ◼ Availability
+◼ Usability 7. Portability
+
+• Can an application be easily executed on a different software/hardware platform? 
+◼ Maintainability ◼ Security
+◼ Portability • Part of a system’s NFRs
+
+– “how well” the system achieves its functional requirements
+◼ Reusability
+◼ Testability
+
+• Quality attributes (NFRs) must be made precise/measurable/testable for a given system design
+5 6
+
+Examples - Quality Attribute Requirements Systems Constraints (Limitations/Restrictions)
+• Quality requirements of a system must be very specific
+
+Quality Architecture Requirement • Almost all systems are limited (or constrained) in some way
+Attribute • The constraints impact on design and implementation of the system
+
+Performance Application performance must provide 2 seconds response time for 90% of requests
+• Systems constraints are some factors that limit what the system can achieve
+
+Security All network communications must implement authentication using X.509 certificates • The limiting factor may be internal or external to the system
+and utilize AES-256 encryption.
+
+Resource The server must run on a low end server with 8 GB memory • It may be a physical component, a condition, or an imposed policy of some kind
+Management • Constraints may affect your software quality and the development efforts,  but are 
+
+sometimes “out of your control”
+Usability The user interface must run in an Internet browser to support remote users
+
+• Constraints
+Availability The system must run 24x7x365, with overall availability of 99%
+
+• Technology
+• Use Python language, Unix OS,  OO design
+
+Reliability No message loss is allowed, all message delivery outcomes must be known with 3 secs.
+• Delivery schedule
+
+• Deliver within 4 weeks
+Scalability The application must be able to handle a peak load of 2000 concurrent users during the • Effort
+
+enrollment period • Budget is limited to QAR 1,000,000
+
+Modifiability • The architecture must support a phased migration from the current C++ version to • Can recruit only 3 additional staff
+
+a .NET solution
+
+8
+7
+
+
+
+Types of Constraints Examples: Typical SW/HW Technical Constraints
+• Some software/hardware requirements include constraints
+• Constraints impose restrictions on the software/hardware and are (almost always) non-negotiable • Supply Voltage/Current/Power
+• They limit the range of design choices an architect/software engineer /hardware engineer can make • 220VAC, 1000W
+
+• Input/Output ranges
+Constraint Examples • 0 to 1 mV, 12v DC
+Business • The technology must run as a plug-in for Microsoft BizTalk Server, as we want to •  Integers, Characters
+constraints sell this to Microsoft • Connectivity
+
+• USB connection to PC
+Development • The system must use structured systems development method
+constraints • Compiler/Interpreter, Web
+
+• Usability
+Schedule • The first version of this product must be delivered within one month
+
+• The software shall be easily used without training
+constraints
+
+• GUI shall be simple and easy to understand and use 
+Technical • The core of the system must be protected from the direct use by the user
+constraints • Use only Linux based C++ • Accuracy
+
+• Minimum voltage change that can be detected is 1 mV
+Resource • 2 programmers, one designer and one tester are allocated to this project
+constraints • 2 dedicated servers are available • Estimated output is within ±#% 2 of the actual
+
+• Fast compiler should be available • Data Storage
+Practical • Cost of the server must be less than QR 5000 • Maintains hourly log
+constraints • The salary of the programmer must be below QR 20,000 • Requires minimum of 100 GB storage
+
+• Maintainability
+• The software can be easily modified
+• Module with a bug can be isolated
+• The software can be expandable 10
+
+9
+
+Four Main Steps to Address Constraints in your Design Example 1: Usability Constraints
+• Usability
+
+• ease of use and learnability of a human-made object
+1. Identify constraint
+
+• how easy the system can be used by the target user
+• Only relevant constraints should be identified 
+
+• Usability constraints illustrate 
+2. Describe constraint
+
+• suitability and simplicity of using the system by a user type
+• Define the constraint in descriptive term
+
+• An approach to meet a usability constraint is
+• Provide example if possible
+
+• by getting a satisfactory feedback from the target user, for whom the 
+3. Find ways how the constraint can be addressed in your design
+
+system was originally designed
+• A set of methods or steps that will be used to address the constraints
+
+•  Usability Constraints
+4. Technique used to test that the constraint is met
+
+• Example 1
+• How to test or validate that the constraint is addressed 
+
+• The user interface running on the application server must be easy to 
+use by a normal physician, to simplify the browsing of the patient 
+data through graphs, and charts that makes easy for the physician to 
+identify adverse events resulting from the patient monitoring
+
+• Example 2
+• The wireless sensors must be designed carefully to simplify the 
+
+mounting of these sensors on the target patient
+
+11 12
+
+
+
+Meeting Usability Constraints
+Example 2: Speed Constraints
+
+A. How to meet the constraint in your design
+1. By careful selection of equipment
+
+• This includes buying of small form factor sensors, which are easy to • Description
+mount on the patient, with possibly belts to facilitate the mounting of • The robot must be fast enough to complete 2 laps in a 3 minutes period to be a 
+these sensors on the target patient winning robot, that is an average speed > 13.4 cm / second
+
+2.     The careful design of the user interface on the application server 
+• This includes the chart/graph data representations, which simplifies the • How to meet this constraint in your design
+
+browsing of patient measurements by the physician
+• By the right selection of the robot components
+• Robot must be able to complete at least 2 laps
+• Robot must achieve an average speed of 13.4 cm / second
+
+B.   How to verify that the constraints described are met
+• Robot will take the worst-case route around the outside wall of the track twice
+
+• Testing using target user: As part of system testing, we have a real elderly 
+patient trying to wear the sensors continuously and getting satisfactory feedback • A peak speed will be determined by strategy and a number of implementation-
+
+on the ability to move around while the sensors are mounted specific factors including course-path, weight, motor, and wheel choice
+
+13 14
+
+General Techniques to Deal Systems Constraints
+Testing Constraint (Example 2)
+
+1. Identify factors that influence the constraint
+
+• How to test that the speed constraint is addressed • This factor could be internal (a resource, knowledge, financial condition, or policy)
+• It could be external (market demand, suppliers, or government regulations and laws)
+
+1. A series of tests that would evaluate each individual subsystem as well 
+as the entire system as a whole 
+
+2. Decide how to meet the current constraint
+• What action is required to address the constraints most efficient and effective ways?
+
+2. These tests should be designed such that they would examine the 
+correct functionality and accuracy of each subsystem 3. Remove the importance of all other parts of the system, and focus on using the current 
+
+constraint in the best way
+• It requires non-constraints components to  sacrifice their own efficiencies in the interest 
+
+of maximizing the efficiency to compensate the constraints
+3. The system requires two motors with wheels to drive the robot around 
+
+the course 4. Improve the constraint so it is no longer the main problem
+• e.g., purchasing more equipment, hiring more people, or expanding facilities
+
+4. Although the motors are a key component of the drive train, the wheel 
+and the size of the wheel have a significant impact on performance 5. Test the constraints
+
+• How to test/validate that the constraints are met or not met
+
+15 16
+
+
+
+Performance
+Performance
+
+• Performance Metrics
+– Throughput: Amount of work performed in unit time • Performance is not something you “add at the end”;  it must be 
+
+• Transactions per second designed into the system
+• Messages per minute • Design & Architectural Decisions
+• e.g., System must process 1000 payment transactions per second
+
+1. Algorithm efficiency: Use better data structures and algorithms
+– Response time: Measure of the latency an application shows in processing a request
+
+2. Caching: Avoid redundant computations or database queries
+• Usually measured in milliseconds or seconds
+
+3. Concurrency / parallelism: Use multi-threading or async operations
+• e.g., search catalog within 4 seconds for 95% of requests, and all within 5 seconds
+
+– Deadline: Something must be completed before some specified time 4. Load balancing: Distribute requests across multiple servers
+
+• e.g., Payroll system completes its task by 2 am so that transfers can be sent to bank 5. Database optimization: Use query optimization and connection pooling
+6. Efficient I/O handling: Minimize file and network bottlenecks
+7. Compression and data streaming: Reduce network payloads
+8. Stateless design: Improve scalability and request handling 
+
+17 18
+
+Performance Scalability
+• Typical causes of poor performance
+
+– Inefficient database queries (too many joins) • How well the application will work when the size of the problem increases
+– Overloaded servers (CPU or memory exhaustion)
+
+• 2 common scalability issues in software systems
+– Unoptimized algorithms
+
+1. Increased number of concurrent requests
+– Network latency
+
+2. Increased size of processed data
+– Blocking I/O operations
+
+• Problem/Definition
+– Lack of caching or excessive logging
+
+– Banner should be capable of handling a peak load of 1000 concurrent course 
+registration requests from students during the 3rd week enrollment period
+
+• Modern systems face new performance challenges
+• Solution
+
+– Cloud systems: Use auto-scaling, distributed caching (Redis: in-memory data store)
+– Mobile apps: Optimize for limited bandwidth and CPU – The Web server can be replicated on a three-machines cluster to handle the 
+
+– Web apps: Use lazy loading, CDN delivery increased request load
+
+– Microservices: Need low-latency inter-service communication
+
+19 20
+
+
+
+Types of Scalability How to evaluate Scalability?
+• Throughput: Number of requests per second
+
+1. Horizontal vs. Vertical Scalability
+• Response time / latency: How fast responses remain under load
+
+– Vertical (Scale-up): Adding more power (CPU, memory) to an existing machine.
+ Example: Upgrading a single database server from 32 GB to 64 GB RAM. • Resource utilization: CPU/memory/network usage as load increases
+
+– Horizontal (Scale-out): Adding more machines to distribute the load. • Scalability ratio: The increase in performance relative to resource increase
+Example: Adding more web servers behind a load balancer.
+
+– If doubling number of servers doubles throughput, system is linearly scalable
+2. Functional Scalability
+
+– The system can expand in functionality without major rework
+• Concept of elasticity vs. scalability
+
+– Example: Adding new modules/microservices without disrupting existing 
+ones – Scalability = capacity to grow
+
+– Elasticity = automatic adjustment of resources
+3. Geographical Scalability
+
+– The system performs efficiently across multiple geographic regions • Cloud Platforms (Azure, etc.) offer auto-scaling and elastic load balancing
+
+(content delivery networks, distributed databases) • Use of container orchestration (e.g., Kubernetes) for scalable deployment
+
+21 22
+
+Case Study: YouTube
+Scalability – Architectural Principles • Scalability Strategies Applied
+
+1. Content Delivery Network (CDN)
+1. Caching: Reduce redundant computations or database reads
+
+• YouTube uses Google’s global CDN infrastructure to cache and 
+2. Load balancing: Distribute workload to avoid overloading a single node distribute video content close to users
+3. Separation of concerns: Modular design helps scale components • When you play a video, it’s served from the nearest edge server, not a 
+
+independently central one
+4. Asynchronous processing: Use message queues • This minimizes latency, reduces bandwidth load on core servers, and 
+5. Microservices architecture: Each service can scale based on its own demand allows the system to handle millions of concurrent streams
+6. Database partitioning and replication: Scale data layer efficiently 2. Microservices and Modular Design
+7. Stateless design: Easier to distribute requests across multiple servers • YouTube’s backend is composed of microservices; separate services for 
+
+video upload, recommendation, analytics, etc.
+• Each service can be scaled independently depending on demand
+
+3. Load Balancing and Traffic Sharding
+• Requests are distributed across thousands of servers using load balancers
+• Data is “sharded” (split) by geography, video ID, or user ID
+• Each shard handles a portion of the global traffic, ensuring no single server 
+
+is overwhelmed
+23 24
+
+
+
+Case Study: YouTube
+• Scalability Strategies Applied Modifiability
+
+4. Elastic Cloud Infrastructure • Modifiability 
+• YouTube uses Google’s cloud backbone, allowing auto-scaling – measures how easy it may be to change an application to cater for new requirements
+
+based on traffic volume
+– must estimate cost/effort
+
+• During peak times (e.g., World Cup), new compute and cache 
+• Minimizing dependencies increases modifiability
+
+instances start automatically
+
+5. Video Transcoding and Storage Pipelines – Changes that affect only one component are usually cheaper to fix than 
+changes that affect many parts of the architecture
+
+• When a user uploads a video, it’s transcoded into multiple 
+resolutions (144p - 4K+) – Hide implementation behind well defined interfaces
+
+• This process happens asynchronously in distributed computing • Modifiability Scenarios
+clusters using Google’s internal systems (e.g., Borg, Kubernetes)
+
+– Add a Mobile Interface to the Banking Application within 5 weeks with 3 developers
+• Load is automatically balanced among servers in data centers
+
+– If the speech recognition software vendor goes out of business, then, we should be 
+able to replace this component within 4 weeks with 2 developers
+
+25 26
+
+Availability Security
+• Software Security: the degree to which a software system protects data 
+
+• Measured by how much of the required time the application is usable
+and maintains its intended functionality, even when under attack
+
+• Related to an application’s reliability 
+• A single SQL injection vulnerability can allow an attacker to steal entire 
+
+– Unreliable applications suffer poor availability databases
+• Period of loss of availability determined by
+
+– Time to detect failure Principle Description Example
+
+Give users/processes only the Guest accounts can view, not 
+– Time to correct failure Least Privilege
+
+permissions they need edit data
+
+– Time to restart application Firewall + encryption + 
+Defense in Depth Use multiple layers of protection
+
+authentication
+• Example scenarios
+
+System should remain secure Error messages shouldn’t 
+– 100% available during business hours Fail Securely
+
+even when errors occur expose system details
+– No more than 2 hours scheduled downtime per week Include security from the start, Using HTTPS by default, not 
+– 24x7x52 (100% availability) Secure by Design
+
+not as an afterthought adding it later
+
+• Key strategy for high availability Complex systems often hide 
+Keep It Simple Minimal attack surface
+
+vulnerabilities
+– Eliminate single points of failure using Load-Balancing and failover
+
+27 28
+
+
+
+Common Security Threats and Vulnerabilities Security Mechanisms and Techniques
+
+Threat Description Example Category Technique Example
+Attacker injects code into a ' OR 1=1;-- bypasses login 
+
+SQL Injection Username/password, biometrics, 
+query form Authentication Verify user identity
+
+MFA
+Malicious scripts injected Displaying unsafe user 
+
+Cross-Site Scripting (XSS) Authorization Control what users can access Role-based access control (RBAC)
+into web pages input in HTML
+
+Protect data in storage and 
+Attacker tricks a user into Encryption SSL/TLS, AES
+
+Cross-Site Request Forgery Unintended money transmission
+executing unwanted 
+
+(CSRF) transfer
+actions. Sanitize and validate user 
+
+Input Validation Reject unsafe characters in forms
+input
+
+Weak login/session Password reuse, no 
+Broken Authentication
+
+management timeout Security logs, SIEM (Security 
+Logging and Track activities and detect 
+
+Information and Event 
+Sensitive data stored Monitoring intrusions
+
+Insecure Data Storage Plaintext passwords Management) systems
+unencrypted
+
+Error Handling Avoid exposing system details Generic error messages only
+Overloads system with Flooding a server with 
+
+Denial of Service (DoS)
+traffic to crash it requests
+
+29 30
+
+Example for Hallway Testing
+Testing Non-Functional Requirements
+
+Answers are on a 7-point Likert-type scale 
+(strongly disagree/disagree/somewhat 
+
+• Test each of them separately with adequate data and use context disagree/neither agree or disagree/somewhat 
+– Example: To test performance, determine how a system performs in terms of agree/agree/strongly agree). 
+
+responsiveness and stability under a particular workload
+– Performance can be ensured with 
+
+• Load testing: with expected concurrent users (under real life load conditions)
+
+• Stress testing:  testing upper limit of capacity (under extremely heavy load conditions)
+
+– Usability can be ensured with
+1. Hallway testing: by randomly selected users
+2. Remote usability testing: testing from various locations
+3. Expert review: relies on experts to evaluate the usability
+
+• Record the testing results
+– Requirement is either met, not met, or not known
+
+Questions retrieved from the study of Chandrasekera (2015) 
+– If not met, understand the deviation
+
+Chandrasekera, T. (2015). The effect of augmented reality and virtual reality interfaces on epistemic 
+– Test again to minimize the deviation
+
+actions and the creative process. University of Missouri-Columbia.
+
+Catal, C., Akbulut, A., Tunali, B., Ulug, E., & Ozturk, E. (2020). Evaluation of augmented reality 
+31 32
+
+technology for the design of an evacuation training game. Virtual Reality, 24(3), 359-368.
+
+
+
+Example - Analysis of Results
+Example Form
+
+33 34
+
+Quality Trade-offs Design as a ‘Wicked’Problem
+
+• Conflicts between different non-functional requirements are common in 
+complex systems • Characteristics of software design are the ‘wicked problems’ [1]
+
+• Spacecraft system – Software design may not be always analytical
+– To minimise weight, the number of chips in the system should be minimised – can have a number of acceptable alternative solutions (more of an art 
+– To minimise power consumption, lower power chips should be used than science)
+– However, using low power chips may mean that more chips have to be used – Providing design solutions for one aspect of a problem may put 
+
+constraints on another aspect of the problem or create a new problem
+Which is the most critical requirement? – Conflicting design choices
+
+[1] https://www.stonybrook.edu/commcms/wicked-problem/about/What-is-a-wicked-problem 
+35 36
+
+
+
+Conflicting Quality Properties Design Trade-offs
+• Performance, Reliability, Security may be conflicting • Quality attributes (NFRs) affect each other
+
+• Good performance may require more effort and costly – Highly available application may trade-off lower performance for greater availability 
+
+• Different stakeholders may have conflicting quality requirements – High performance application may be tied to a given platform, and hence not be 
+easily portable
+
+– Performance is important for managers
+– Highly secure system may be difficult to integrate or even use
+
+– Maintainability is relevant for developers – Highly interoperable software may have weak security
+– Costs and schedule matter for managers
+
+• Architect and stakeholders must agree on certain quality properties that • Architects design solutions that make the right balance between competing NFRs
+have to be achieved – Not possible to fully satisfy all competing requirements 
+
+• All quality properties are subject to design trade-off – Understand competing requirements and trade-offs
+– Architect must decide which qualities are important for a given application
+
+• Select right architecture and design choices
+• One of the difficult decisions the architect/software engineer to make
+
+– No silver bullet in software engineering…
+
+37 38
+
+How to Achieve Quality? References
+• Right choice of architecture  can ensure some types of quality properties
+
+– Examples • Patrik Berander, et al., “Software Quality Attributes and Trade-Offs.” 
+• Layered architecture https://www.uio.no/studier/emner/matnat/ifi/INF5180/v10/undervisning
+
+– may support modularity, cohesion, modifiability, and portability smateriale/reading-materials/p10/Software_quality_attributes.pdf
+• Pipe and filter • Marlo Barbacci, et al. “Quality Attributes.” 
+
+– ensures cohesion, portability, maintainability http://www.sei.cmu.edu/reports/95tr021.pdf
+
+• Design patterns are often used to achieve quality of the software 
+
+• An architectural style/pattern expresses a structural organization schema for 
+software systems 
+– Predefined subsystems and their responsibilities, rules and guidelines for 
+
+organizing the subsystems 
+– Relationships between subsystems
+
+39 40

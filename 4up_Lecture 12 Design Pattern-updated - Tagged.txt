@@ -1,0 +1,617 @@
+﻿What is a Design Pattern?
+CMPS310
+
+Software Engineering
+Fall 2026
+
+• A problem that someone has already solved
+Lecture 12
+
+• A model or design to use as a guide
+
+• More formally
+
+Software Design Patterns “A proven solution to a common problem in a 
+specified context" 
+
+2 2
+
+Why Study Design Patterns? History of Design Patterns
+• Christopher Alexander (Civil 
+
+• Provides software developers a Engineer) in 1977 wrote a 
+toolkit for handling problems that book called A Pattern 
+have already been solved Language
+
+– “Each pattern describes a 
+• Provides a vocabulary that can be problem which occurs over 
+
+used amongst software and over again in our 
+developers environment, and then 
+
+describes the core of the 
+– The Pattern Name itself helps solution to that problem, in 
+
+establish a vocabulary such a way that you can use 
+this solution a million times 
+over, without ever doing it the 
+
+• Helps you think about how to same way twice.”
+solve a software problem
+
+3 3 4 8/24/20246
+
+
+
+History (continued) How Design Patterns Achieve Quality? 
+
+• In 1995,  the principles that • Pattern is a general reusable solution to known problems 
+Alexander established were applied 
+to software design and architecture • It is a template for how a problem can be solved
+
+• Pattern is used to make object implementation easy with 
+
+• The result was the book known solutions 
+• Reuse of pre-existing solution
+
+“Design Patterns: Elements of • The solution is proved to be effective to the problem
+Reusable Object-Oriented Software” • It can help  find correct  objects and can create objects 
+by Erich Gamma, Richard Helm, without exposing the code
+Ralph Johnson, and John Vlissides.
+
+• Pattern can be used to specify object interfaces 
+
+Also commonly known as “The Gang 
+of Four”.
+
+5
+
+Covered Design Patterns Additional Resource
+Head First Design Pattern
+
+1. Factory
+2. Singleton
+3. Proxy
+4. Adapter
+5. Façade
+
+
+
+Design Patterns book (1995)   Covered Design Patterns
+[23 patterns]
+
+1. Creational 3. Behavioral 1. Factory Method
+a. Abstract Factory a. Chain of 
+b. Builder Responsibility
+c. Factory Method b. Command 2. Singleton
+d. Prototype c. Interpreter
+e. Singleton d. Iterator 3. Proxy
+
+e. Mediator
+2. Structural f. Memento 4. Adapter
+
+a. Adapter g. Observer
+b. Bridge h. State 5. Façade
+c. Composite i. Strategy
+d. Decorator j. Template Method
+e. Façade k. Visitor
+
+Gang of Four f. Flyweight
+g. Proxy
+
+9 9
+
+1. Factory Pattern
+
+• In Factory pattern
+– We create object without exposing the creation logic to the client, and 
+– We refer to newly created object using a common interface
+
+1. Factory Design Pattern
+• Intents in employing the Factory pattern
+
+– To separate the creation of objects from their usage
+– To create families of related objects without having to depend on their 
+
+concrete classes
+
+
+
+Factory Motivation Add More Pizza Types
+ 
+
+• Consider a pizza store that makes different types of pizzas
+
+Pizza pizza;
+
+if (type == CHEESE)
+ pizza = new CheesePizza();
+else if (type == PEPPERONI) This becomes difficult as we 
+ pizza = new PepperoniPizza(); add newer pizza to our menu
+else if (type == PESTO)
+ pizza = new PestoPizza();
+
+pizza.prepare();
+This part stays the same
+
+pizza.bake();
+pizza.package();
+pizza.deliver();
+
+Idea:  pull out the creation code and put it into an object that only deals 
+with creating pizzas  - the PizzaFactory
+
+https://www.oreilly.com/library/view/head-first-design/0596007124/ch04.html 
+
+Factory Motivation
+Client Code: PizzaStore
+
+public class SimplePizzaFactory  
+{
+   public Pizza createPizza(String type)
+   {
+     Pizza pizza = null;
+     if (type == CHEESE)
+     pizza = new CheesePizza();
+     else if (type == PEPPERONI)
+     pizza = new PepperoniPizza();
+     else if (type == PESTO)
+     pizza = new PestoPizza();
+     return pizza;
+   } Pizza pizza;
+
+SimplePizzaFactory factory;
+}
+
+...
+
+Replace concrete instantiation with call 
+pizza = factory.createPizza(type);
+
+to the SimplePizzaFactory to create a 
+new pizza pizza.prepare();
+
+pizza.bake();
+pizza.package();
+pizza.deliver();
+
+Now we don’t need to mess with this 
+code if we add new pizzas
+
+
+
+Pizza Classes PizzaFactory
+
+• Advantage
+– We have one place to go to add a new pizza
+
+• Disadvantage
+– Whenever there is a change, we need to break into this code 
+
+and add a new line  (but at least it is in one place!!)
+
+Covered Design Patterns
+
+2. Singleton Pattern
+1. Factory
+2. Singleton
+3. Proxy
+
+* Singleton ensures a class has only one instance, and 
+4. Adapter provides a global point of access
+
+5. Façade
+
+https://refactoring.guru/design-patterns/singleton 
+
+
+
+2. Singleton Pattern The Singleton Pattern
+
+• Intent
+
+– Ensure that a certain class has only one instance
+
+– Provide global access to it
+
+– Restricts the  instantiation of a class to only one object
+
+• Motivation • The class is responsible for initialization on the first use
+
+– This is useful when one object is needed to coordinate actions 
+• The instance is a static attribute in order to guarantee that a new instance is 
+
+– e.g., there should be only one file system and one window manager created if one doesn’t already exist, and if one does exist, a reference to that 
+instance is accessible
+
+• The constructor is private in order to ensure that the object can only be 
+
+• Ensures that the class (not the programmer) is responsible for the number of instantiated via the constructor
+
+instances created 
+• Some objects are singleton such as Façade
+
+Example
+Singleton Important Concepts
+
+-instance: Singleton
+public class Singleton { 1. Why is the constructor private?
+
+private static Singleton instance = null; 
+-Singleton( ) – Any client that tries to instantiate the Singleton class directly 
+
+private Singleton() { +getInstance( ): Singleton
+} will get an error at compile time
+public static Singleton getInstance() { – This ensures that no object other than the Singleton class can 
+
+if(instance == null) { 
+instantiate the object of this class
+
+ instance = new Singleton(); 
+} 
+return instance; 2. How can you access the single instance of the Singleton class?
+
+} 
+} – getInstance() is a static method. We can use the class name to 
+public class TestSingleton{ reference the method
+ public static void main(String[] args){
+  Singleton s = Singleton.getInstance(); – Singleton.getInstance( )
+  … – This is how we can provide global access to the single instance 
+ }
+} of the Singleton class
+
+Chapter 3 – Page 22
+
+
+
+When to Use Singleton Pattern Example
+• Singletons are often preferred to global variables because
+
+– They do not pollute the global namespace with unnecessary variables
+– They permit lazy allocation and initialization, whereas global variables in 
+
+many languages will always consume resources
+• Lazy allocation means not allocating a resource until it is needed
+• A resource is allocated as late as possible
+
+• By delaying allocation of a resource until actually needed 
+– it can decrease startup time, and 
+– even eliminate the allocation entirely if the object is never used
+
+Covered Design Patterns
+3. Proxy Pattern
+
+1. Factory
+2. Singleton
+3. Proxy
+4. Adapter
+5. Façade
+
+https://refactoring.guru/design-patterns/proxy 
+
+
+
+Proxy (Wakeel in Arabic– Vekil in Turkish) Proxy Pattern
+• In proxy pattern, a class represents functionality of another class 
+
+• A bank's cheque or credit card is a proxy for our bank account
+• It can be used in place of cash, and provides a means of accessing • The proxy could interface to anything
+
+that cash when required • network connection
+
+• And that’s exactly what the Proxy pattern does • large object in memory, 
+• file or 
+
+• Controls and manages access to the object they are protecting • some other resource that is expensive or impossible to duplicate
+
+Java Code
+
+**** Proxy can be ATM or Credit Card
+
+
+
+Java Code (cont’d)
+
+Example: Proxy
+General Scenario 
+
+• Subject
+1. Client needs to do a task The interface must be implemented 
+
+by the proxy as well so that the 
+2. Client calls the method of Proxy (send a service message) proxy can be used in any location 
+
+3. Proxy internally does pre-processing such as message validation where the RealSubject can be used
+• Proxy
+
+4. Proxy sends the real service message to Original – Maintains a reference that 
+allows the Proxy to access 
+
+5. Proxy does post-processing and return results back to Client the RealSubject
+– Controls access to the 
+
+RealSubject and may be 
+responsible for its creation 
+and deletion
+
+– Other responsibilities 
+depend on the kind of proxy
+
+• RealSubject 
+real object that the proxy represents
+ 
+
+
+
+Proxy: Benefits Covered Design Patterns
+• A proxy may hide information about the real object to the client
+• A proxy may perform optimization like on demand loading
+
+1. Factory Method
+• A proxy may do additional house-keeping job like audit tasks
+• Proxy design pattern is also known as surrogate design pattern 2. Singleton
+
+Some common situations in which the Proxy pattern is applicable: 3. Proxy
+
+• A virtual proxy is a placeholder for "expensive to create" objects. The real 4. Adapter
+object is only created when a client first accesses the object. 5. Façade
+
+• A remote proxy provides a local representative for an object that resides 
+in a different address space.
+
+• A protective proxy controls access to a sensitive master object. 
+
+• The "surrogate" object checks that the caller has the access permissions 
+required prior to forwarding the request.
+
+Adapters in Real Life
+4. Adapter Pattern
+
+• An adapter enables the interface of an existing 
+class to be utilized from another interface
+
+• It is used to make existing classes work with 
+others without modifying their source code
+
+• An adapter helps two incompatible interfaces 
+to work together
+
+• Interfaces may be incompatible but the inner 
+functionality should suit the need
+
+• The Adapter design pattern enables 
+incompatible classes to collaborate by 
+converting one class's interface into the 
+expected interface for clients
+
+https://refactoring.guru/design-patterns/adapter 
+
+
+
+Object-Oriented Adapters Adapter pattern
+A new vendor comes…
+
+• Intent
+
+– converts the interface of a class into another interface the clients expect
+
+– lets classes work together that couldn’t otherwise 
+
+• Motivation
+
+– Sometimes a class library cannot be used because its interface is 
+incompatible with the interface required by an application
+
+– We cannot change the library interface, since we may not have source code
+
+– Even if we did have the source code, we probably should not change the 
+library for each domain-specific application
+
+Adapter Pattern
+
+
+
+Problem Specification 2. Now you are asked to add another class to deal 
+with circle. Your plan was:
+
+1. You are given the following class library to draw shapes 
+Shape
+
+Shape
++setLocation()
++getLocation()
+
++display()
++fill()
+
++display() +undisplay()
+
++fill()
++undisplay()
+
+Circle
+
+Line Square
+
+Line Square +display() +display() +display()
++fill() +fill() +fill()
+
++display() +display() +undisplay() +undisplay() +setColor()
++fill() +fill() +undisplay()
+
++undisplay() +undisplay()
+
+3. Then your client said: “No, no, no”. You have to use this nice class library for Adapter Design Pattern Solution
+drawing circles. Unfortunately, it is from a different vendor, it has a (Object) Adapter Pattern
+different interface and implemented with different language. Shape
+
+Shape
++display()
+
++fill() adaptee
++undisplay()
+
++display() adapter
++fill()
+
++undisplay()
+
+AnotherCircle
+Circle
+
+Line Square
+-aCircle:AnotherCircle +setLocation()
+
+AnotherCircle +display() +display() +drawIt()
++fill() +fill() +fillIt()
+
++undisplay() +display()
+Line Square +undisplay() +setItColor()
+
++setLocation() +fill() +unDrawIt()
++undisplay()
+
++display() +display() +drawIt()
++fill() +fill() +fillIt()
+
++undisplay() +undisplay() +setItColor() void display(){ void fill(){ void undisplay(){
+
++unDrawIt() aCircle.drawIt(); aCircle.fillIt(); aCircle.unDrawIt();
+} } }
+
+
+
+Adapter Design Pattern Solution Covered Design Patterns
+Class Adapter (only possible in languages supporting multiple inheritance!)
+
+Shape
+AnotherCircle
+
++setLocation() 1. Factory
++drawIt()
+
++display()
++fillIt()
+
++fill() 2. Singleton
++setItColor()
+
++undisplay()
++unDrawIt()
+
+3. Proxy
+4. Adapter
+
+Circle
+
+Line 5. Façade
+Square
+
++display() +display()
++fill() void fill(){
+
++fill() +display()
++undisplay()     fillIt();
+
++undisplay() +fill() }
++undisplay()
+
+void display(){ void undisplay(){
+    drawIt();     unDrawIt();
+} }
+
+When Facade is Used?
+5. Façade Pattern • Façade: an object that provides a simplified interface to a larger body of code
+
+• Wrap a complicated subsystem with a simpler interface
+
+• The Facade design pattern is often used when 
+– a system is very complex or difficult to understand because the system has a 
+
+large number of interdependent classes or its source code is unavailable
+– a simple interface is required to access a complex system
+– need an entry point to each level of layered software
+
+• It typically involves a single wrapper class which contains a set of members 
+required by client
+
+• These members access the system on behalf of the facade client and hide the 
+implementation details
+
+https://refactoring.guru/design-patterns/facade 
+
+
+
+Facade Pattern Example Facade
+
+Facade:
+• The facade class abstracts Packages 1, 2, and 3 from the rest of the application.
+Clients:
+• The objects are using the Facade Pattern to access resources from the Packages.
+
+Watching the movie the hard way….
+
+
+
+What needs to be done to watch a 
+movie….
+
+
+
+Facade Pattern: Problem
+
+Client Classes
+
+Need to communicate
+with
+
+Subsystem classes
+
+Facade Pattern: Solution Façade Pattern defined
+
+• The Façade Pattern provides a unified interface to a 
+Client Classes set of interfaces in a subsystem.
+
+• Façade defines a higher level interface that makes 
+the subsystem easier to use.
+
+Facade
+
+Subsystem classes
+
+
+
+Facade Pattern: Why and What? Facade: Compared with Adapter Patterns
+• Facade defines a new interface, whereas Adapter uses an old interface
+• Remember that Adapter makes two existing interfaces work together as 
+
+◼ Subsystems often get complex as they evolve opposed to defining an entirely new one
+• Need to provide a simple interface to  many, often small,  classes. But not 
+
+necessarily to ALL classes of the subsystem. • Facade objects are often Singletons because only one Facade object is 
+required
+
+◼ Facade decouples a subsystem from its clients
+
+◼ A façade can be a single entry point to each subsystem level. This • Adapter and Facade are both wrappers; but they are different kinds of 
+allows layering wrappers
+
+• The intent of Facade is to produce a simpler interface, and the intent 
+of Adapter is to adapt an existing interface
+
+• While Facade routinely wraps multiple objects, Adapter wraps a 
+single object
+
+Comparative Assessment
+References
+
+• http://www.tutorialspoint.com/design_pattern/
+• Gamma, Erich; Helm, Richard; Johnson, Ralph; Vlissides, John (1994). 
+
+Design Patterns: Elements of Reusable Object-Oriented Software. 
+Addison-Wesley. 
+
+• www.sourcemaking.com/design_patterns
+• http://stackoverflow.com/questions/1673841/examples-of-gof-
+
+design-patterns/2707195#2707195

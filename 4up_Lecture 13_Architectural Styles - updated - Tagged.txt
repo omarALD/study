@@ -1,0 +1,776 @@
+﻿Some Resources on Software Architecture
+CMPS310 
+Fall 2026
+
+Lecture 13
+
+Architectural Styles
+
+2
+
+Architectural Elements
+Architecture Style vs. Architectural Pattern
+
+• Component is an architectural entity
+
+• An architecture Style is a set of principles or guidelines used to – encapsulates a subset of the system’s functionality and/or data
+
+design the overall organization of a software system – restricts access to that subset via an explicitly defined interface
+
+– Architecture styles are broad, encompassing decisions about the overall • Components typically provide application-specific services
+
+structure
+– It represents a high-level design choice • Connector is an architectural building block 
+
+– e.g., Layered architectural style – tasked with regulating interactions among components
+• Connectors typically provide application-independent interaction facilities
+• Connectors are usually simple procedure calls or shared data accesses
+
+• An architectural Pattern is a reusable and general solution to a 
+recurring problem in software architecture
+
+• Much more sophisticated and complex connectors are possible!
+– It is a specific design solution that addresses a particular architectural 
+
+• procedure calls
+challenge
+
+• message passing
+– e.g, Model-View-Controller (MVC) pattern
+
+• pipe
+– e.g., Microkernel architectural pattern (a.k.a., plug-in pattern)
+
+• shared memory
+– e.g., Microservices architectural pattern • event broadcast
+
+3 https://www.youtube.com/watch?app=desktop&v=vV3xzxVRYik 
+
+
+
+Examples (Quick Overview)
+Example: Lunar Lander Game
+
+• A computer game that first appeared in the 1960’s
+• Simple concept
+
+– You (pilot) control the descent rate of the Lunar Lander
+• Throttle setting controls descent engine 2. Pipe and Filter
+
+• Limited fuel
+• Initial altitude and speed preset
+• If you land with a descent rate of < 5 fps: you win  (whether 
+
+there’s fuel left or not)
+
+3. Blackboard
+
+1. Layered Approach
+5 6
+
+http://moonlander.seb.ly/ 
+
+Definition of Architectural Style Basic Properties of Architectural Styles
+
+• An architectural style is a named • A vocabulary of design elements
+collection of architectural design – Component and connector types
+decisions that – e.g., pipes, filters, servers
+– are applicable in a given 
+
+• A set of configuration rules
+development context
+
+– constrain architectural design – Topological constraints that 
+
+decisions that are specific to a determine allowed compositions 
+particular system of elements
+
+– produces beneficial qualities in Richard Taylor, Nenad – e.g., a component may be 
+each resulting system Medvidovic, Erich connected to at most 2 other 
+
+Dashofy, components
+
+Software • A semantic interpretation
+Architecture: – Compositions of design elements 
+Foundations, Theory, have well-defined meanings
+and Practice
+2009
+
+7 8
+
+
+
+Some Common Architectural Styles
+Benefits of Using Architectural Styles
+
+1. Call-and-return: 
+1.1 Layered Style
+
+1. Design reuse 2. Independent components: 
+
+– Well-understood solutions applied to new problems 2.1. Implicit invocation              (publish-subscribe and event-based style)
+
+2. Code reuse 2.2. Communicating processes  (client-server and peer-to-peer) 
+3. Data flow: 
+
+– Shared implementations
+3.1. Pipes and filters
+
+3. Understandability of system organization 3.2. Batch sequential
+– A phrase such as “client-server” conveys a lot of information 4. Virtual machines: 
+
+4. Interoperability 4.1. Interpreters 
+4.2. Rule-based systems
+
+– Supported by style standardization
+5. Data-centric systems: 
+
+5. Style-specific analyses 5.1. Blackboard
+– Enabled by the constrained design space 5.2. Repository 
+
+6. Visualizations
+– Style-specific depictions matching engineers’ mental models
+
+9
+
+1.1. Layered Style
+1. Call and Return Style
+
+• A layered system is organised hierarchically
+• Each layer only provides service to the layer 
+
+• It has been the dominant architectural style in large software above it
+systems for the past 40 years or so
+
+• This style has the goal of achieving the qualities of • Connectors are defined by the protocols that 
+
+modifiability, reusability, and scalability determine how the layers will interact
+• Topological constraints include limiting 
+
+interactions to adjacent layers
+• The lowest layer provides some core 
+
+functionality, such as hardware or an operating 
+system kernel
+
+• Example
+– Layered communication protocols
+– OSI (Open Systems Interconnection)  model
+
+• 7 layers
+
+
+
+Properties of Layered Style Example: Game
+
+• This abstraction allows designer to partition a complex 
+problem into a sequence of incremental steps
+
+• Each layer interacts with at most the layers below and above
+• Changes to one layer affect at most two other layers
+
+• Supports security, modifiability, reusability, high cohesion, low 
+coupling, availability, scalability, and portability
+
+• One major disadvantage is that not all systems are easily 
+structured in a layered fashion
+
+• Adding unnecessary layers can affect the performance
+
+14
+
+Example - Layered Architecture for Operating System Layered Architecture
+• The high level design solution is decomposed 
+
+into Layers with a unique role per layer
+Utilities (editors, compilers, internet – Structurally, each layer provides a related 
+                access, libraries, etc.) set of services
+
+– Dynamically, each layer may only use the 
+Resource (I/O, page,
+
+layers below it
+network, file, etc.) 
+management • Cross-Cutting Concerns
+
+– Isolate domain logic from infrastructure 
+concerns such as Authentication, 
+Authorization (security) and Logging
+
+• Business Layer can be used by multiple 
+presentations as well as the service layer
+
+• Internal structure can be modified without 
+disrupting other layers if the interface remains 
+same (modifiability)
+
+Kernel (Device & memory • A layer can be replaced by another new layer 
+
+Processing) drivers without affecting the system (portability)
+
+• A layer can be used in another architecture as 
+long as the interface remains consistent with 
+
+Process (classification & the new system (reusability)
+management)
+
+
+
+Deployment Patterns: Tiers (2-Tier, 3-Tier, N-Tier) Web Server vs. Application Server
+
+Layered Architecture provides flexible • Web Server delivers static web content
+2-Tier
+
+deployment – e.g., HTML pages, files, images, video
+• There are no restrictions on how a – primarily in response to hypertext transfer protocol (HTTP) 
+
+multi-layer application is deployed
+requests from a web browser
+
+• All layers could run on the same 
+machine or each tier may be – Apache Tomcat, Cloudflare, Microsoft-IIS, Nginx, etc.
+deployed on its own machine • Application Server 
+
+3-Tier – typically can deliver web content too
+– but its primary job is to enable interaction between end-user 
+
+clients and server-side application code
+– generate and deliver dynamic content, such as transaction 
+
+4-Tier results, decision support, or real-time analytics
+– Glassfish, JBoss, Apache Geronimo, IBM Websphere, Oracle Weblogic
+
+17 By strict definition, a web server is a common subset of an application server 18
+
+Layered Architecture Example - Internet search engine (Google)
+Example Presentation Layer
+
+Application Logic Layer
+
+Data layer
+
+19
+
+20
+
+
+
+Rules of Thumb for Choosing an Architectural Style: Advantages and Disadvantages of
+Call-and-Return Style Layered Architecture
+
+• Call-and-Return: The order of computation is fixed, and • Advantages:
+components can make no useful progress while awaiting the 
+
+– Each layer is selected to be a set of related services; 
+results of requests
+
+thus the architecture provides high degree of cohesion 
+– Layered within the layer
+
+• Portability across computing platforms is important
+– Each layer hides complexity from other layers
+
+• can use an already-developed computing infrastructure layer 
+(e.g., O/S, network management package) – Layers may use only lower layers hence reducing coupling
+
+– Each layer, being cohesive and is coupled only to lower layers, makes it 
+easier for reuse and easier to be replaced (modifiability)
+
+– Flexible deployment: all layers could run on the same machine, or each tier 
+may be deployed on its own machine (portability)
+
+• Disadvantages:
+
+– Layered Style may cause performance problem depending on the number 
+of layers
+
+22
+
+Layered Architecture – Quality Attribute Analysis Layered Style vs. MVC Pattern
+Quality Attribute Issues • MVC is clearly different from the layered 
+
+Availability • Servers in each tier can be replicated, so that if one fails, others remain architecture style
+available • Layered architecture does not allow 
+
+• This means a client request is, without its knowledge, redirected to a live 
+replica server that can satisfy the request coupling like in MVC, where MVC 
+
+• Overall the application will provide a lower quality of service until the failed components could talk to each other
+server is restored • In contrast, layered architecture only 
+
+Modifiability • Separation of concerns enhances modifiability, as the presentation, allows message passing between layers
+application, and data layers are encapsulated
+
+• Each can have its internal logic modified in many cases without changes 
+rippling into other tiers • MVC pattern is mostly used for 
+
+presentation, but layered architecture is 
+Efficient • This architecture has proven high performance focussed on the entire system
+
+• Key issues to consider are the speed of connections between tiers and the 
+amount of data that is transferred • For an example, an enterprise 
+
+• As always with distributed systems, it makes sense to minimize the calls application with layers can have a 
+needed between tiers to fulfill each request presentation layer which uses a UI 
+
+Scalability • As servers in each tier can be replicated, the architecture scales well framework that makes use of MVC, but 
+• In practice, the data management tier often becomes a bottleneck on the everything else is layered such as API, 
+
+capacity of a system Persistence and Communication busses
+23
+
+24
+
+
+
+The MVC pattern is intended to Model-View-Controller (MVC) Model-View-Controller Architecture  (MVC)
+allow each part to be changed 
+independently of the others
+
+Model
+Controller • Holds the application data and implements the 
+
+Request Controller - Incoming request is directed to the application logic
+Controller • Know how to carry out specific tasks such as 
+
+- A controller accepts input from the processing a new subscription
+user and instructs the model to 
+perform actions based on that input
+
+Model is passed to View - e.g. the controller adds an item to View
+the user's shopping cart • Provides a visual representation of the model
+
+- Model is then passed to the View
+
+Controller
+View
+
+• Handles the user input (mouse movement, clicks, 
+• View transforms Model into 
+
+Response View appropriate output format keystrokes, etc.)
+• Process data and communicate with the Model to 
+
+save state (e.g., delete row, insert row)
+Response is rendered
+
+• Coordination logic is placed in the controllers
+26
+
+MVC Advantages & Disadvantages of MVC
+Advantages
+
+1. Separation of concerns
+
+– View, controller, and model are separate components. This allows modification 
+in each component without significantly affecting the others
+
+2. Flexibility
+
+– The view component, which often needs changes and updates to keep the users 
+continued interests, is separate
+
+– The UI can be completely changed without touching the model in any way
+
+3. Reusability
+• When handling input from the user
+
+– The same model can used by different views (e.g., Web view and mobile view)
+• Windowing system sends the user event to the Controller
+
+• If a change is required Disadvantages
+• the controller updates the Model object and 1. Heavily dependent on a framework and tools that support the MVC 
+• modify the View architecture (e.g., ASP.Net MVC, Ruby on Rails)
+
+MVC is widely used and recommended particularly for interactive web-applications 28
+
+
+
+Architectural Styles 2. Independent Components Style:
+Message Oriented Middleware (MOM)
+
+1. Call-and-return: 
+1.1. Layered Approach
+
+2. Independent components: 
+invoking invoked
+
+2.1. Implicit invocation (publish-subscribe and event-based style)
+execution thread execution thread
+
+2.2. Communicating processes (client-server and peer-to-peer) 
+3. Data flow: queue
+
+3.1. Pipes and filters
+3.2. Batch sequential put fetch
+
+4. Virtual machines: 
+4.1. Interpreters 
+4.2. Rule-based systems
+
+5. Data-centric systems: 
+5.1. Blackboard fetch put
+5.2. Repository 
+
+queue
+
+Aimed at achieving decoupling and reliability = Messages
+
+Processes send each other messages, which are queued
+
+Message Oriented Middleware 2.1. Implicit Invocation Style
+
+• Messages usually sent and received • Usually facilitated by a Message Oriented Middleware (MOM)
+asynchronously
+
+◼ Put (queue, message) – Write message onto queue
+• Applications are decoupled; 
+
+◼ Fetch (queue, message) – Read message from queue
+senders and receivers are never 
+aware of each other • Sender places a message in a queue instead of method invocation
+
+• Instead, they send and receive – Listeners read message from queue and process it
+
+messages to and from the 
+messaging system
+
+• Responsibility of the messaging 
+system (MOM) is to get the Put Fetch
+messages to their intended queue
+destinations
+
+31 32
+
+
+
+MOM Advantages and Disadvantages Messaging – Quality Attribute Analysis
+
+• Advantages Quality Issues
+Attribute
+
+1. Lower coupling between components: message senders and message 
+processors are separate Availability • Physical queues with the same logical name can be replicated 
+
+across different messaging server instances 
+• A component can be easily replaced • When one fails, clients can send messages to replica queues
+• Any sender or processor malfunction will not affect the other senders Modifiability • Messaging is inherently loosely coupled, and this promotes high 
+
+and message processors modifiability as clients and servers are not directly bound through 
+2. Higher component reuse an interface
+
+• Changes to the format of messages sent by clients may cause 
+• Disadvantages changes to the server implementations => dependency on 
+
+1. MOM malfunction will bring the whole system down message formats
+
+2. MOM can be a single point of failure Performance • Message queuing technology can deliver thousands of messages 
+
+3. A lower system understandability per second
+
+• No knowledge of what components will respond to event Scalability • Queues can be hosted on the communicating endpoints, or be 
+replicated across clusters of messaging servers hosted on multiple 
+
+• No knowledge of order of responses server machines
+•  This makes messaging a highly scalable solution
+
+34
+33
+
+Two Categories of Implicit Invocation
+Examples: (Publish/Subscribe) & (Event-Based)
+
+2.1.1. Publish-Subscribe
+• Subscribers register/deregister to receive specific messages
+• Publishers broadcast messages to subscribers asynchronously
+• Redis, RabbitMQ
+
+2.1.2. Event-Based style
+• Independent components asynchronously emit and receive events 
+
+communicated over event buses 
+• Connectors: Event buses (at least one)
+• Components communicate with the event buses, not directly to each other
+• Apache Kafka, Java Spring
+
+Pub-Sub Style Event-based Style
+
+35 36
+
+
+
+2.2. Communicating Processes Architectural Styles
+1. Call-and-return: 
+
+2.2.1. Client-Server 1.1. Layered Approach
+2. Independent components: 
+
+• Components are clients and servers
+2.1. Implicit invocation (event-based and publish-subscribe)
+
+• Servers do not know number or identities 2.2. Communicating processes (client-server and peer-to-peer) 
+of clients 3. Data flow: 
+
+• Clients know server’s identity 3.1. Pipes and filters
+3.2. Batch sequential
+
+4. Virtual machines: 
+
+2.2.2 Peer-to-Peer Style 4.1. Interpreters 
+4.2. Rule-based systems
+
+• State and behavior are distributed among 5. Data-centric systems: 
+
+peers which can act as either clients or 5.1. Blackboard
+
+servers 5.2. Repository 
+
+• Peers: independent components, having 
+their own state and control thread
+
+• Connectors: Network protocols
+• Data Elements: Network messages 
+
+37
+
+3.1. Pipe and Filter : Data Flow Style Example
+
+• A new order arrives in our enterprise in the form of a message
+• The software is decomposed into filters and pipes • One requirement may be that the message is encrypted to prevent 
+
+– Allows developer to divide larger processing tasks into smaller, eavesdroppers from spying on a customer's order
+independent tasks • A second requirement is that the messages contain authentication 
+
+– Filter (component) is a service that transforms a stream of input data information in the form of a digital certificate to ensure that orders are 
+into a stream of output data placed only by trusted customers
+
+– Pipe (connector) is a mechanism through which the data flows from • In addition, duplicate messages could be sent from external parties. To 
+one filter to another avoid duplicate shipments, we need to eliminate duplicate messages 
+
+• Components are filters and Connectors are pipes • To meet these requirements, we need to transform a stream of possibly 
+duplicated, encrypted messages containing extra authentication data into 
+
+• Examples: UNIX shell, Signal processing
+a stream of unique, simple plain-text order messages
+
+Example:  ls invoices | grep -e August | sort
+
+Problems that require batch file processing seem to fit this e.g., payroll and compilers 39 40
+
+
+
+Example of a Pipe-and-Filter: Data Flow Style
+Example
+
+41 42
+
+Advantages and Disadvantages of Pipe-Filter When to Use this Architecture Style?
+• Advantages
+
+• The processing required by an application can easily be 
+– Filters are self-containing processing service that performs a specific broken down into a set of independent steps
+
+function, thus it is fairly cohesive
+• Flexibility is required to allow reordering of the processing 
+
+– Easier filter addition, replacement, and reuse steps performed by an application, or the capability to add 
+– Filters communicate (pass data most of the time) through pipes only, thus and remove steps
+
+it is constrained in coupling
+– Separate programs (i.e., filters) executed potentially concurrently
+
+How to Implement?
+• Disadvantages • You can use a sequence of message queues to provide the 
+
+infrastructure required to implement a pipeline
+– Fits well with heavy batch processing, but may not do well with any kind 
+
+of user interaction
+
+    
+
+https://www.oreilly.com/library/view/software-architecture-with/9781786468529/ch08s04.html 
+
+https://docs.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters 44
+
+
+
+3.2. Batch Sequential
+Examples
+
+• Separate programs are executed in order; data is passed as 
+an aggregate from one program to the next
+
+• Transaction processing in financial systems
+– “The Granddaddy of Styles’’
+
+• Separate programs executed sequentially
+• Apply it when the problem can be formulated as a set of 
+
+sequential steps
+
+45 46
+
+Pipe-and-Filter vs. Batch Sequential Architectural Styles
+1. Call-and-return: 
+
+1.1. Main program and subordinate
+1.2. Object-oriented systems
+1.3. Layered Approach
+
+2. Independent components: 
+2.1. Implicit invocation (event-based and publish-subscribe)
+2.2. Communicating processes (client-server and peer-to-peer) 
+2.3. Explicit Invocation
+
+3. Data flow: 
+3.1. Pipes and filters
+3.2. Batch sequential
+
+4. Virtual machines: 
+4.1. Interpreters 
+4.2. Rule-based systems
+
+5. Data-centric systems: 
+5.1. Blackboard
+5.2. Repository 
+
+- Pipe and Filter: Concurrency possible and results start immediately
+- Batch Sequential: No concurrency and high latency
+
+47
+https://www.educative.io/answers/what-are-the-pros-and-cons-of-different-software-architectures 
+
+
+
+4. Virtual Machines 4. Virtual Machines
+4.1. Interpreters • 4.2. Rule-based Systems
+• Interpreter parses and executes input • Components: User interface, inference engine, 
+
+commands, updating the state maintained knowledge base
+by the interpreter
+
+• Connectors: Components are tightly 
+• Components: Command interpreter, interconnected, with direct procedure calls 
+
+program/interpreter state, user interface and/or shared memory
+• Connectors: Very closely bound with direct • Inference engine parses user input and 
+
+procedure calls and shared state determines whether it is a fact/rule or a query
+• Great when the user should be able to • If it is a fact/rule, it adds this entry to the 
+
+program himself knowledge base
+– e.g. Excel formulas
+
+• Otherwise, it queries the knowledge base for 
+– e.g., Domain-Specific Languages (DSL)
+
+rules and attempts to resolve the query
+
+49 50
+https://www.win.tue.nl/~aserebre/2IW80/2013-2014/A3%20-%20Arch%20Styles.pdf 
+
+Architectural Styles 5. Data-Centric Style (Shared Data Storage)
+1. Call-and-return: 
+
+1.1. Layered Approach • The high level design solution is based on a shared data 
+2. Independent components: storage which acts as the “central command”
+
+2.1. Implicit invocation (event-based and publish-subscribe)
+– Blackboard style: shared data storage alerts the participating parties 
+
+2.2. Communicating processes (client-server and peer-to-peer) 
+3. Data flow: whenever there is a data-store change 
+
+3.1. Pipes and filters – Repository style: participating parties check the data-store for changes
+3.2. Batch sequential
+
+4. Virtual machines: 
+4.1. Interpreters 
+
+physician Lab testing 
+4.2. Rule-based systems
+
+diagnosis
+5. Data-centric systems: 
+
+5.1. Blackboard Patient
+database
+
+5.2. Repository 
+pharmacy & accounting
+
+drug processing & administration 
+
+Problems that fit this style such as patient processing, tax processing system, 
+inventory control system; etc. have the following properties:
+
+Very Common in 
+     1. All the functionalities work off a single data-store Business where
+     2. Any change to the data store may affect all or some of the functions data  is central
+     3. All the functionalities need the information from the data store
+
+
+
+5.1. Blackboard 5.1. Blackboard
+• A blackboard sends notification to subscribers when data of interest changes • Examples
+• It is sometimes refereed as active repository – Typically used for AI systems
+• Many systems, especially those built from pre-existing components, are 
+
+achieving data integration through the use of blackboard mechanisms – Integrated software environments (e.g., Interlisp)
+
+• Data store is independent of the clients, thus, this style is scalable; new clients – Compiler architecture
+can easily be added
+
+• It is also modifiable with respect to changing the functionality of any particular 
+client because other clients will not be affected
+
+54
+
+5.2. Repository
+Advantages and Disadvantages of Data Centric Style
+
+• In a repository style, there are 2 quite distinct kinds of components
+• A central database represents the current state and • Advantages
+• Independent systems operate on the central database – Higher component cohesion and low coupling: the coupling is restricted to 
+
+– Global flight reservation system the shared data
+• Classical database
+
+– Single data store makes the maintenance of data in terms of back-up 
+– Central repository has schemas designed for specific application recovery and security easier to manage
+– Independent operators
+
+• Disadvantages
+• Operations on database implemented independently, one 
+
+operation per transaction type – High coupling to shared data: any data format change in the shared data 
+requires agreement and potentially changes in all/some the functional areas
+
+• Interact with database by queries and updates
+– Global shipping traffic positioning system – Data store can become a single point of failure: if the data store fails, all 
+
+parties are affected and possibly all functions have to stop (may need to have 
+redundant database for this architecture style; also, should have good 
+backup and recovery procedures)
+
+
+
+Extra Example-1 (Compiler-Pipe&Filter Style) Extra Example-2 (Compiler-Repository Style)
+
+57 58
+
+References
+
+• R. Taylor, N. Medvidovic, E. Dashofy: Software Architecture: 
+Foundations, Theory, and Practice
+
+• R. Pressman: Software Engineering: A practitioner’s approach
+• M. Shaw and D. Garlan: Software Architecture: Perspectives on an 
+
+emerging discipline
+• L. Bass and P. Clements: Software Architecture in Practice
+• M. Jackson: Principles of Program Design.
+• JSP: https://en.wikipedia.org/wiki/Jackson_structured_programming
+
+59

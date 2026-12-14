@@ -1,0 +1,697 @@
+﻿More Info on ISTQB Certification
+CMPS310 Software Engineering 
+
+Fall  2026
+ https://istqb.org/certifications 
+
+Lecture 10
+
+White-Box Testing 
+
+1 2
+
+More Info on ISTQB Certification More Info on Foundation Level Certification
+
+Foundation Level Syllabus
+https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+
+Sample ISTQB Exams
+1. https://istqb.org/wp-content/uploads/sdm-uploads/ISTQB_CTFL_v4.0_Sample-Exam-A-
+
+Questions_v1.7.pdf
+https://istqb.org/wp-content/uploads/sdm-uploads/ISTQB_CTFL_v4.0_Sample-Exam-A-
+Answers_v1.7.pdf 
+2. More sample exams with solutions (B, C, D) – check the right side of the following website
+https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/ 
+
+3 4
+
+
+
+Software Testing Methods
+Software Testing Methods
+
+3. Gray box testing (or grey box)
+
+▪ combines elements of both black box testing and white box testing
+2. White 
+
+1. Black box 3. Grey box ▪ the tester has partial knowledge of the internal logic of the system; 
+box 
+
+methods          methods more than a typical user would have in black box testing
+methods
+
+▪ e.g., design docs, API specs, database structure are only known
+
+▪ Why only partial knowledge?
+
+1. Many systems use third-party APIs, libraries, or services 
+
+– e.g., payment gateways, map APIs like Google Maps
+
+2. Testing - independent from development; independent perspective
+Test Methods
+
+3. Impossible for testers to know every detail for large systems
+
+– e.g., Netflix runs on 1000+ microservices
+Test Strategies
+
+– e.g., Amazon has millions of lines of code
+
+4. Source code access is restricted due to security and data protection
+
+5 6
+
+Test Case Template: An Example
+Grey Box: How much the tester knows?
+
+Project Name: Google e-Mail
+
+Knowledge 
+ISTQB Category Description Test Case Template
+
+Level
+Test Case ID: 3 Test Designed by: Richard Taylor
+
+Tester only uses external interfaces, 
+No knowledge Black-box testing Test Priority (Low/Medium/High): Medium Test Designed date: 10 September 2022
+
+requirements, and specs Module Name: Google login screen Test Executed by: Nenad Medvidovic
+
+White-box Tester knows internal logic, structure, and Test Title: Verify login with valid username and password Test Execution date: 29 October 2022
+
+Full knowledge Description: Test the Google login page
+testing code
+
+Partial Tester has limited knowledge of internal 
+Grey-box testing Pre-conditions: User has valid username and password
+
+knowledge workings and uses it to design better tests Dependencies: None
+
+ID Test Step Test Data Expected Result Actual Result Status (Pass/Fail) Notes
+
+1 Navigate to login page Site should open  As expected Pass
+2 Provide valid username richardtaylor@gmail.com Credential can be entered As expected Pass
+
+3 Provide valid password Abxy72929!!**%ar Credential can be entered As expected Pass
+
+4 Click on Login button Customer is logged in As expected Pass
+
+• Grey box testing doesn’t introduce new techniques 
+• reuses and combines black-box and white-box techniques
+
+7 8
+
+
+
+A Model of the Software Testing Process 
+White-Box Testing
+
+Unit testing
+
+• Test case: Execution of the program that may expose a bug 1. Cyclomatic Complexity
+• indicates the minimum number of distinct test cases (paths) needed 
+
+• Test suite:  A set of test cases to achieve complete path coverage
+
+• Test oracle: The mechanism for determining whether a software program has 2. Coverage Testing
+passed or failed such a test • Which parts of code were executed by the tests
+• Is the output of this test correct? 1. Statement coverage
+• Manual oracle: Human judgment to determine if behavior is correct 2. Branch coverage
+• Expected value oracle: Predefined expected outputs 3. Path coverage
+• Usability oracle: Usability standards or guidelines 4. Condition and Multiple condition coverage
+• Automated oracles
+
+• Crash oracle: e.g., runs 1000 random UI interactions and detects
+• Statistical oracle: Use statistical models to define expected ranges
+• Machine learning oracle: Use ML models to judge outputs automatically
+• Regression oracle: Compare new test outputs with previous known 
+
+outputs (baseline) 9 10
+
+Exhaustive Testing Basics of Flow Graph and Flowchart
+
+3,170 years 
+for testing? 1
+
+1
+
+2,3
+2
+
+loop < 20 6 4,5
+
+R
+3 7 R 8 2
+
+3
+R1
+
+6 4 9
+
+10 R4
+14 11 7 8 5
+
+There are 10   possible paths!                 Why?…
+
+9 11
+If we execute one test per millisecond, it would take 3,170 years to test !!! 10
+
+14 Flowchart Control Flow Graph
+5 independent paths (5 closed regions), 20 loop, 5 to the power 20 ~= 10  paths
+
+
+
+More on Control Flow Graph and Variations Basic Block
+
+Predicate node
+
+false • Nodes in the control flow graph are basic blocks
+IF a and b a
+
+• A basic block is a sequence of statements always entered at the 
+then procedure y b false z
+
+beginning of the block and exited at the end
+
+else procedure z or x y x • Edges in the control flow graph represent the control flow
+
+ENDIF B0
+
+(x < y)
+if (x < y) {
+
+  x = 5 * y; Y N
+
+Case   x = x + 3;
+B
+
+B 2
+} 1 x = 5 * y
+
+Sequence If While Do/While y = 5
+else  { x = x + 3 
+
+  y = 5; 
+
+}
+
+x = x+y; B3
+x = x+y
+
+• Each block has a sequence of statements
+for • No jump from or to the middle of the block (non-preemptive)
+
+• Once a block starts executing, it will execute until the end
+
+Basic Block: Example - Pseudocode (Not Java!) Basic Block Example
+double FindMean (FILE ScoreFile) 
+
+double FindMean (FILE ScoreFile)
+{ float SumOfScores = 0.0; int NumberOfScores = 0; 
+
+{  float SumOfScores = 0.0; 
+ float Mean = 0.0; float Score = 0.0;
+
+int NumberOfScores = 0; 
+1
+
+Read(ScoreFile, Score); /*Read in and sum the scores*/ float Mean=0.0; float Score=0.0;
+
+while (! EOF(ScoreFile ) { Read( ScoreFile, Score);
+
+if ( Score > 0.0 ) { 2 while (! EOF( ScoreFile) {
+
+3 if (Score  > 0.0 ) {
+SumOfScores = SumOfScores + Score;
+
+SumOfScores = SumOfScores + Score;
+NumberOfScores++; 4
+
+NumberOfScores++;
+} }
+
+Read(ScoreFile , Score);
+
+} Read( ScoreFile, Score); 6
+}
+
+/* Compute the mean and print the result */
+/* Compute the mean and print the result */
+
+if (NumberOfScores > 0 ) { 
+7 if (NumberOfScores > 0) {
+
+Mean = SumOfScores / NumberOfScores; Mean = SumOfScores / NumberOfScores;
+printf("The mean score is %f \n",  Mean); 8
+
+printf (“ The mean score is %f\n”, Mean);
+} else } else
+
+printf("No scores found in file\n"); printf (“No scores found in file\n”); 9
+}
+
+}
+ exit(0);
+
+ exit(0);
+}
+
+}
+
+
+
+Control Flow Diagram: Example Coverage Testing
+Start
+
+1 1. Statement coverage
+▪ all statements in the programs should be executed at least once
+
+F
+2 2. Branch coverage
+
+T
+▪ all branches in the program should be executed at least once
+
+3
+T F 3. Path coverage
+
+4 5 ▪ all execution paths in the program should be executed at least once 
+
+6 4. Condition and Multiple Condition coverage
+▪ all conditions should be tested at least once
+
+7
+T F
+
+8 9
+
+ Exit
+
+1. Statement Coverage
+1. Statement Coverage
+
+• Choose a test set T such that by executing bool isEqual(int x, int y) areTheyPositive(int x, int y) Following test set will give us 100% statement
+program P for each test case in T, each basic { { coverage:
+
+statement of P is executed at least once   if (x = = y)   if (x >= 0) T1 = {(x=12,y=5), (x= −1,y=35),
+    z = false;     print(“x is positive”);          (x=115, y=−13), (x=−91, y= −2)}
+
+• Executing a statement once and observing   else   else
+
+that it behaves correctly is not a guarantee     z = false;     print(“x is negative”); There are smaller test cases which will
+for correctness, but it is an heuristic   return z;   if (y >= 0) give us 100% statement coverage too
+
+}     print(“y is positive”); T2 = {(x=12, y= − 5), (x= −1, y=35)}
+• this goes for all testing efforts since   else
+
+checking correctness is undecidable int max(int x, int y)  print(“y is negative”); There is a difference between these two
+{ } test sets though
+  if (x > y)
+    return x;
+  else
+    return x;
+}
+
+
+
+2. Branch Coverage Branch Coverage
+
+• Construct the control flow graph • Branch coverage indicates whether all branches are tested
+
+• A “branch” is one of the possible execution paths the code can take after a 
+• Select a test set T such that by executing program P for each test case d in T, decision statement gets evaluated
+
+each edge of P’s control flow graph is traversed at least once
+• Difference between Statement Coverage and Branch Coverage
+
+▪ While 100% of branch coverage implies 100% of statement coverage, the 
+opposite is not true
+
+B0 if (condition1) {
+(x < 0)   if (condition2) {
+
+  System.out.println("Hello!"); 
+true false Test set {x = −1} does not       }     }
+
+B1 execute this edge, hence, it 
+x = -x does not give 100% branch coverage
+
+▪ If both condition1 and condition2 are true, “Hello!” will be displayed, all 
+
+Test set {x= −1, x = 2} gives statements are executed, and the statement coverage would be 100%
+both 100% statement coverage and ▪ The branch coverage, on the other hand, wouldn’t be 100%. Why?
+
+B2 100% branch coverage
+▪ Because, the scenario in which condition2 is false and the string isn’t 
+
+z = x  
+displayed on the screen is not exercised through the test
+
+22
+
+Example: Statement vs. Branch Coverage 3. Path Coverage
+
+assignAbsolute(int x) Consider this program segment, the test set 1
+{ Basis path set
+
+T = {x= −1} will give %100 statement coverage, 
+  if (x < 0)       B0
+
+however not %100 branch coverage 1. Path 1: 1-11
+    x = -x;        B1
+  z = x;           B2 2,3 2. Path 2: 1-2-3-4-5-10-1-11
+}  6 4,5 3. Path 3: 1-2-3-6-8-9-10-1-11
+
+B0 R 4. Path 4: 1-2-3-6-7-9-10-1-11
+7 R 8 2
+
+3
+Control Flow Graph: (x < 0) R1
+
+Test set {x=−1} does not 
+9
+
+true false execute this edge, hence, it 
+B1 does not give %100 branch coverage 10 R4
+
+x = -x
+
+11
+
+B2
+
+z = x
+
+
+
+3. Path Coverage Path Coverage Testing: An Example
+A
+
+• The most exhaustive white-box testing strategy is to select test A   Input(Score)
+
+cases such that every program path is executed at least once B  IF score <45
+
+C   then print (‘Fail’) B
+• Sometimes it is not possible to test every path. An infeasible true false
+
+D  else print (‘pass’)
+path is a program path that cannot be executed for any input A E  If score > 80 C D
+
+• The path in the flow graph shown right side, <ABCEFG> is F  Then print(‘with distinction’)
+E
+
+infeasible. Why? G   End.
+
+B true
+• What would be the output if an input “110” is entered? What true false false
+
+path it will execute? F
+C D
+
+E G
+
+true false • A complete statement coverage
+F
+
+o For an input “90”, the program executes the path <ABDEFG>
+G
+
+A   Input(Score) o For an input “40”, the program executes the path <ABCEG>
+B  IF score <45
+
+C   then print (‘Fail’) • The above set of test cases “40” and “90” satisfies both 100% branch and 100% 
+D  else print (‘pass’) statement coverage, but this will not always be true
+E  If score > 80
+
+F  Then print(‘with distinction’) • In the same program, two paths ABCEFG and ABDEFG satisfy 100% statement 
+G   End. 25 coverage but fail to cover the edge EG
+
+Path Coverage B0
+B0
+
+Path Coverage (x >= 0)
+areTheyPositive(int x, int y) (x >= 0)
+
+true
+true false false
+
+{ 
+areTheyPositive(int x, int y) 
+
+  if (x >= 0) B1 B2
+B1 B2 { 
+
+     print(“x is positive”); print(“x is p”) print(“x is n”)
+print(“x is p”) print(“x is n”)   if (x >= 0)
+
+  else
+     print(“x is positive”);
+
+    print(“x is negative”);
+  else B3
+
+  if (y >= 0) B3
+    print(“x is negative”); (y >= 0)
+
+    print(“y is positive”); (y >= 0)
+  if (y >= 0)
+
+  else
+true false true false
+
+    print(“y is positive”);
+ print(“y is negative”); B4 B5
+
+B4 B5   else
+}
+
+ print(“y is negative” print(“y is p”) print(“y is n”)
+print(“y is p”) print(“y is n”) );
+
+}
+Test set:
+
+B6 B6
+T2 = {(x=12, y= − 5), (x= −1, y=35)} return
+gives both 100% branch and statement return
+
+coverage but it does not give 100% path coverage Test set:
+T1 = { (x=12,y=5) , (x= −1,y=35),
+
+Set of all execution paths:          (x=115,y=−13), (x=−91,y= −2) }
+ { (B0,B1,B3,B4,B6), (B0,B1,B3,B5,B6), (B0,B2,B3,B4,B6), (B0,B2,B3,B5,B6) } gives all: 100% branch, statement and path coverage
+
+Test set T2 only executes paths: (B0,B1,B3,B5,B6) and (B0,B2,B3,B4,B6)
+
+
+
+Path Coverage 4. Condition Coverage
+
+• Condition coverage is a refinement of branch coverage
+• Every path in the control flow graphs may not be executable 
+
+• In the branch coverage, we execute every branch at least once
+• Infeasible path • For conditional branches, this means that, we execute the TRUE branch at least 
+
+once and the FALSE branch at least once
+
+• Conditions for conditional branches can be compound boolean expressions 
+• In the presence of cycles in the control flow graph (e.g., loops), we 
+
+• A compound boolean expression consists of a combination of 
+need to clarify what we mean by path coverage boolean terms combined with logical connectives AND, OR, and NOT
+• We can go over the cycle arbitrary number of times, which will • Example: boolean compoundExpr = (x > 0 && y < 20) || (z == 3);
+
+create an infinite set of paths 
+• Re-define path coverage as: each cycle must be executed 0, 1, ..., k • Condition Coverage: Select a test set T such that by executing program P for 
+
+times where k is a constant (k could be 1 or 2) each test case d in T
+
+• (Part-1) each edge of P’s control flow graph is traversed at least once and
+• (Part-2) each boolean term that appears in a branch condition takes the 
+
+value TRUE at least once and the value FALSE at least once
+
+Condition Coverage Multiple Condition Coverage
+something(int x=1, int y=1) T = {(x=−1, y=1), (x=1, y=1)} will achieve
+{ • Multiple Condition Coverage requires that all possible combination of truth 
+
+100% statement, branch and path coverage, 
+  if (x < 0 ||  y < x) assignments for the boolean terms in each branch condition should 
+
+however T will not achieve condition 
+  { happen at least once. For example, for the previous example we had:
+
+coverage because the boolean term  
+    y = -y;
+
+(y < x) never evaluates to true •   x < 0  &&  y < x
+    x = -x; term1   term 2
+  } This test set satisfies part (1) but does not     T         T
+  z = x; satisfy part (2) term1 term2     F         F
+}      T         F
+
+B0 T = {(x=-1, y=1), (x=1, y=0)}     F         T
+
+(x < 0 || y < x) will not achieve condition 
+• Test set {(x=−1, y=−2), (x=1, y=1)} achieves condition coverage
+
+coverage either. This test set 
+true false satisfies part (2) but does not • test case (x=−1, y=−2) makes term1=true, term2=true, and the whole 
+
+B1
+satisfy part (1). It does not achieve expression evaluates to true (i.e., we take the true branch)
+
+y := -y; branch coverage since both test • test case (x=1, y=1) makes term1=false, term2=false, and the whole 
+x := -x; cases take the true branch, and, expression evaluates to false (i.e., we take the false branch)
+
+hence, it does not achieve 
+Control Flow Graph B2 condition coverage by definition. 
+
+• However, test set {(x=−1, y= −2), (x=1, y=1)} does not achieve multiple 
+z := x condition coverage since we did not observe the following truth assignments
+
+T = {(x=-1, y=−2), {(x=1, y=1)} • term1=true, term2=false 
+achieves condition coverage • term1=false, term2=true 
+
+
+
+Cyclomatic Complexity CMU SEI’s Threshold Levels and NASA threshold level
+
+V(F) = e - n +2p
+
+where,  F has e edges and n nodes
+
+SEI suggested 
+
+V(F) = cyclomatic number of F levels
+
+e = number of edges,  n = number of nodes, 
+p = number of exit nodes
+
+It is based on control flow graph of a module
+
+• The program begins executing at the red node, then enters a loop (group of 
+three nodes immediately below the red node) NASA
+
+• On exiting the loop, there is a conditional statement (group below the loop)
+• Finally the program exits at the blue node
+• This graph has 9 edges, 8 nodes, and 1 exit node.
+• So the cyclomatic complexity (V(F)) is: 9 – 8 + (2 * 1)
+
+33 https://dl.acm.org/doi/pdf/10.1109/ICSE-SEIP58684.2023.00025 34
+
+An Example: Cyclomatic Complexity Solution to the Example
+
+if( c1() )
+   f1();
+else
+   f2();
+ 
+if( c2() )
+   f3();
+else
+   f4();
+
+Consider the program  above. 
+• What would be the control flow graph of this program? • The cyclomatic complexity of the program is 3 
+• What is the V(F)? • The program contains 8 edges, 7 nodes and 1 exit node) (8-7+2=3)
+
+35 36
+
+
+
+More About Complexity Metrics Structured Programming Complexity Metrics
+
+• Measure code quality, maintainability, and design complexity Metric Measures Formula / Key Idea
+
+• Quantify code understandability, maintainability, and defect-proneness McCabe’s Cyclomatic Logical complexity (number 
+M = E - N + 2P
+
+Complexity (CC) of independent paths)
+• Support refactoring and design improvement
+
+Computational effort based 
+Halstead Metrics Uses counts of n₁, n₂, N₁, N₂
+
+on operators and operands
+
+• Two Main Approaches Count of executable 
+Lines of Code (LOC) Size of the program
+
+1. Structured programming metrics (e.g., McCabe, Halstead) statements
+
+2. Object-Oriented metrics (e.g., Chidamber & Kemerer suite) Comment Density Readability / maintainability % of commented lines
+
+• CC: less than 10 in general projects, over 20 is risky/error-prone
+• Halstead: Number of unique operators/operands, Number of total 
+
+operators/operands, no industry threshold values reported. 
+• LOC: 100 LOC per function (NASA SATC guidelines 60-70 LOC per function), 500 
+
+LOC per class (SonarQube flag level)
+• Comment Density:  10-25% ideal range for general software applications
+
+37 38
+
+OO Metrics (Chidamber-Kemerer (CK) Metrics Suite) A Composite Metric – Maintainability Index (MI)
+
+Metric Meaning Threshold • A quantitative measure of how easy it is to maintain and understand a 
+software module (HV: Halstead Volume metric value)
+
+WMC – Weighted Sum of method complexities in a class (or 
+WMC ≤ 20 
+
+Methods per Class simply, sum of methods)
+
+DIT – Depth of • Normalized to a 0–100 scale
+Levels from base to subclass DIT ≤ 6
+
+Inheritance Tree
+
+NOC – Number of Maintainability Index (0–100) Interpretation Action
+Immediate subclasses NOC ≤ 6
+
+Children 85–100 Excellent maintainability Ideal — easy to modify
+
+CBO – Coupling Count of distinct classes that a class         65–84 Moderate maintainability Acceptable; monitor growth
+CBO ≤ 10
+
+Between Objects depends on < 65 Poor maintainability Refactor / review design
+Number of methods that can be executed High risk; likely “spaghetti 
+
+< 50 Very poor
+RFC – Response For a in response to a message (all methods code”
+
+RFC ≤ 100
+Class declared in the class + all methods that 
+
+can be invoked by these methods)
+
+LCOM ≤ 0.3 • Recommended threshold: MI ≥ 70–80
+LCOM – Lack of (NASA) or LCOM • Microsoft Visual StudioReports MI (0–100) for each module
+
+Measures how related class methods are
+Cohesion of Methods ≤ 0.5 (Li and 
+
+Henry, 19933)9 40
+
+
+
+References
+
+1. Your text book by Pressman (Chapter 17)
+2. Graham, D., Veenendaal, E. V., Evans, I., & Black, R. (2006). 
+
+Foundations of software testing: ISTQB certification. Cengage 
+Learning.
+
+3. Everett, G. D., & McLeod Jr, R. (2007). Software testing: testing 
+across the entire software development life cycle. John Wiley & 
+Sons.
+
+4. Black, R. (2016). Pragmatic software testing: Becoming an 
+effective and efficient test professional. John Wiley & Sons.

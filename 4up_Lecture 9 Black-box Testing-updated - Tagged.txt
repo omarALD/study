@@ -1,0 +1,638 @@
+﻿CMPS 310 Resources on Software Testing
+Fall 2026
+
+Lecture 9
+
+Black-Box Testing
+
+1
+
+Logical Organization of Testing
+Black-Box Testing
+
+Component 
+requirements code
+
+Unit 
+test
+
+output Component 
+code
+
+Unit 
+test Integrated 
+
+modules
+Integration System 
+
+input test test
+System 
+
+Black-Box testing in use
+
+Ensures that all 
+events
+
+1. Integration testing Component components work 
+code together
+
+2. System testing Unit 
+test
+
+3. Acceptance testing
+4. Interface testing Ensure that each Functional Quality Acceptance Installation 
+
+5. Release testing component works test test test test
+as specified
+
+6. User testing
+Verifies that functional Verifies non- Customer Testing in 
+
+7. Use case testing requirements are functional verifies all user 
+satisfied requirements requirements environment
+
+3 4
+
+
+
+Types of  Black-Box Testing Unit Testing
+
+• Integration Testing • Static Analysis
+• Goal:  Test the interface among subsystems • Code is not executed (i.e., examination of code)
+• Carried out by developers • Walkthrough (informal presentation to others)
+• Groups of subsystems (collection of classes) and eventually the entire system
+
+• (Code) Inspection (formal presentation to others)
+• System Testing • Automated Tools
+
+• Goal:  Determine if the system meets requirements (functional and NFRs) • syntactic and semantic errors check
+
+• Carried out by developers • deviation from coding standards
+
+• The entire system • Dynamic Analysis
+• White-box testing (Test the internal logic of the subsystem or object)
+
+• Acceptance Testing and Installation Testing
+• Black-box testing (Test the  input/output behavior)
+
+• Goal: Demonstrate that system meets customer requirements and is ready to use • Experience-based testing (i.e., error guessing and exploratory testing)
+• Carried out by the client. Evaluates the system delivered by developers • Data-structure based testing  (Data types determine test cases)
+• May involve executing typical transactions on site on a trial basis
+
+Stubs and Drivers
+Unit Test Environment
+
+• Test Drivers are the dummy • Most often stubs and drivers are used to replace the missing 
+
+Driver 1 functions which call other  functions modules and simulate the interfaces between components
+• This acts as temporary replacement 
+
+• A stub is called from the component to be tested; a driver calls a 
+for a calling module
+
+component to be tested
+
+Dummies Module A
+A A Driver
+
+Stub 1 Stub 2 • Stubs are the dummy functions which get B Stub B
+called by another function
+
+• This acts as temporary replacement for a 
+called module
+
+
+
+Example – Calendar Program 
+Example for Stub – Calendar Program 
+
+• Date in the form month, day, year
+
+• Calendar functions
+
+– the date of the next day (NextDate, November, 23, 2023)
+
+– the day of the week corresponding to the date (e.g., Nov, 23rd 2023, Thursday)
+
+– the zodiac sign of the date (e.g., 6 January, Capricorn) [Dec 22-Jan 21]
+
+– most recent year in which Memorial Day was celebrated in USA on May 27   
+   (i.e., 2019)
+
+– the most recent Friday the 13th  (i.e.,  November, 13, 2020)
+
+Stub Example weekDayStub
+
+Procedure weekDayStub(mm, dd, yyyy, dayName)
+
+If ((mm = 10) AND (dd = 28) AND (yyyy = 2023))
+
+Then dayName = “Saturday”
+
+EndIf
+• Stub: Pieces of throwaway code that emulate a called unit If ((mm = 09) AND (dd = 15) AND (yyyy = 2023))
+• Grey units are stubs
+
+Then dayName = “Friday”
+• that return the correct values when referenced
+
+• First step is to develop stubs for all the units called by the main EndIf
+
+If ((mm = 10) AND (dd = 30) AND (yyyy = 2023))
+
+Then dayName = “Monday”
+
+EndIf
+
+
+
+Example - Autonomous Fighter Jet System Example - Autonomous Fighter Jet System
+
+ It has multiple modules
+
+▪ Navigation Module – determines jet’s 
+position and path
+
+▪ WeaponControl Module – manages 
+targeting and firing
+
+▪ AI Control Module – decides actions 
+based on situation (module under test)
+
+ Navigation and WeaponControl 
+still under development 
+
+▪ we’ll use stubs for them
+
+▪ we’ll write a driver to test the AI module
+
+13 14
+
+Example - Autonomous Fighter Jet System 1. Integration Testing
+
+• Integration testing: Integrated collection of modules tested as a partial system
+
+• Integration plan specifies the order in which to combine modules
+
+• Different approaches for integration testing
+
+A. Horizontal Integration Testing
+
+1. Top-down
+
+2. Bottom-up
+
+3. Sandwich
+
+4. Big-bang
+
+Component Role Example B. Vertical Integration Testing
+
+Simulates unimplemented NavigationStub 
+Stub • Stubs are used during Top-down integration testing in order to simulate the 
+
+lower-level systems WeaponControlStub 
+behavior of the lower level modules that are not yet integrated or developed
+
+Module 
+The actual logic we’re testing AIControl 
+
+Under Test • Stubs are the modules that act as temporary replacement for a called module 
+Simulates a higher-level 
+
+Driver AIDriver and give the same output as that of the actual product
+system 
+
+ 
+• Drivers are used during Bottom-up integrating testing
+
+15
+
+
+
+1. Top-down Integration
+A. Horizontal Integration Testing
+
+1. Top-Down Integration
+• Only modules tested in isolation are the modules which are 
+
+• Modules are integrated by moving at the highest level
+downward, beginning with the main 
+control module (main program) • After a module is tested, the modules directly called by that 
+
+• Modules subordinate to the main module are merged with the already tested  module and the 
+control module are incorporated into combination is tested
+the structure in either a depth-first 
+
+• Requires stub modules to simulate the functions of the 
+or breadth-first manner
+
+missing modules that may be called
+• Depth-first would integrate 
+
+components M1, M2, M5 first. Next, • However, drivers are not needed
+M8 or M6 would be integrated
+
+• Breadth-first would integrate first Disadvantages
+M2, M3, and M4 first. Next, M5, M6, • Incur development overhead (i.e., stubs needed)
+and M7 • Difficult to determine real cause of error
+
+This slide is from our textbook (page 460)
+
+2. Bottom-Up Integration 2. Bottom-Up Integration
+
+▪ Low-level components are ▪ Components are combined to form 
+combined into clusters (or clusters 1, 2, and 3
+builds) that perform a specific 
+
+▪ Each of the clusters is tested using 
+software subfunction
+
+a driver shown as a dashed block
+▪ A driver is written to coordinate 
+
+▪ Drivers D1 and D2 are removed 
+test case input and output
+
+and the clusters are interfaced 
+▪ The cluster is tested directly to Ma
+
+▪ Drivers are removed and ▪ Similarly, driver D3 is removed prior 
+clusters are combined moving to integration with module Mb
+upward in the program 
+
+▪ Both Ma and Mb will be integrated 
+structure
+
+with component Mc
+
+19 20
+This slide is from our textbook (page 462)
+
+
+
+3. Sandwich Integration
+2. Bottom-Up Integration
+
+• A combination of bottom-up and top-
+
+• Only terminal modules (i.e., the modules that do not call other modules) down testing
+
+are tested in isolation • Simultaneously begin bottom-up and A
+top-down testing and meet at a Top modules are
+
+• Modules at lower levels are tested using the previously tested higher 
+predetermined point in the middle tested with stubs
+
+level modules
+
+• Requires a module driver for each module to feed the test case input to B F G
+the interface of the module being tested
+
+• However, stubs are not needed
+
+C
+
+Worker modules are grouped into 
+
+clusters and integrated
+D E
+
+cluster / build
+
+4. Big Bang Integration
+
+▪ Every module is unit tested in isolation
+
+▪ After all of the modules are tested, they are all integrated 
+together at once and tested
+
+▪ No driver or stub is needed
+
+▪ However, in this approach, it may be hard to isolate the bugs
+
+23 24
+
+
+
+1.b. Vertical Integration Testing 1.b. Vertical Integration Testing
+
+User User User Acceptance Test Driven Development • First a failing acceptance test is written that describes the 
+story-1 story-2 story-N
+
+inner feedback loop functionality to be implemented next
+
+Write a • The idea is that the failing acceptance test will act as an outer 
+Write a failing Make the 
+
+failing 
+acceptance test test pass loop to constrain us to write code that is directly relevant to 
+
+unit test
+pass the test for the described functionality
+
+• The passing unit tests will act as small steps of feedback that 
+Refactor guide us towards the next step of implementing the 
+
+outer feedback loop acceptance test
+• The acceptance test will pass when the relevant unit tests are 
+
+Developing User Stories all green for that particular ‘slice’ of functionality
+Whole system Each story is developed in a cycle that integrates unit 
+
+tests in the inner feedback loop and the acceptance 
+
+test in the outer feedback loop https://medium.com/moonpigtech/the-android-testing-approach-part-1-atdd-6e26e3851c08 
+
+26
+https://medium.com/moonpigtech/the-android-testing-approach-part-1-atdd-6e26e3851c08 
+
+2. System Testing -  3. Acceptance Testing 3. Acceptance Testing
+
+• System and Acceptance Testing follows the integration phase 1. Alpha testing is performed within the 
+• testing the system as a whole development organization
+
+• Test cases are constructed based on the requirements 2. Beta testing is performed by a group 
+of friendly customers
+
+• main purpose is to assure that the system meets its requirements
+
+• Manual testing
+
+• Manual testing is sometimes unavoidable: usability testing
+
+• A person uses the software with different scenarios and records results
+
+• Use cases & use case scenarios are very helpful here
+
+
+
+Stress Testing 4. Interface Testing 
+
+• Stress testing • Assume that components A, B, and 
+C have been integrated to create a 
+
+▪ pushes system to extreme larger component or subsystem
+situations and see if it fails
+
+▪ large number of data, high input • The test cases are not applied to 
+rate, low input rate, etc.
+
+the individual components but 
+• Apache JMeter rather to the interface of the 
+
+• JMeter is an Open Source composite component created by 
+testing tool combining these components
+
+• It is a pure Java application for 
+Stress and Performance Testing • Different types of interface error 
+
+can occur
+• LoadRunner
+
+• Commercial tool
+
+29 30
+
+5. Release Testing 6. User Testing
+
+• Release testing is the process of testing a particular release 1. Alpha testing
+• The primary goal of the release testing process is to convince the ▪ Users of the software work with the development team test the 
+
+client of the system that it is good enough for use software at the developer’s site
+
+• Release testing is usually a black-box testing process where tests 2. Beta testing
+are only derived from the system specification
+
+▪ A release of the software is made available to users to allow 
+them to experiment and to raise problems that they discover with 
+the system developers
+
+3. Acceptance testing
+
+▪ Customers test a system to decide whether or not it is ready to 
+be accepted and deployed in the customer environment
+
+▪ Primarily for custom systems
+
+31 32
+
+
+
+Black Box Test Design Techniques
+The Acceptance Testing Process 
+
+33
+
+Black Box test design techniques 1. Equivalence partitioning (EP)
+
+ Techniques defined in BS 7925-2
+▪ Equivalence Partitioning
+
+1. Equivalence partitioning
+• test cases are designed to execute representatives from 
+
+2. Boundary value analysis equivalence partitions
+
+3. Decision tables
+
+4. State transition ▪ Equivalence Partition (or equivalence class)
+
+5. Use case testing • A portion of an input or output domain for which the behaviour of 
+a component is assumed to be the same
+
+▪ Test cases are designed to cover each partition at least once
+
+http://www.testingstandards.co.uk/Component%20Testing.pdf 
+Standard for Software Component Testing
+
+
+
+1. Equivalence partitioning (EP) Example
+
+ A savings account in a bank
+
+Ex: if a balance in the range $0 - $100 has a 3% interest rate
+
+a balance over $100 and up to $1000 has a   5% interest rate
+
+balances of $1000 and over have a                7% interest rate
+▪ divide (partition) the inputs, outputs, etc. into areas 
+
+which are the same (equivalent)
+
+▪ assumption: if one value works, all will work
+
+▪ one from each partition better than all from one Invalid partition | Valid (for 3% interest) | Valid (for 5%) | Valid (for 7%)
+
+• One from each valid partition - $0.01           $0.00                          $100.00  $100.01      $999.99   $1000.00
+
+• One from each invalid partition
+
+We might choose the following balances as test cases: -0.03, 35, 500, 1500
+
+-$10.00                                            $50.00                              $260.00                       $1348.00
+
+2. Boundary Value Analysis (BVA) Example 
+
+▪ BVA is based on testing at the boundaries between partitions
+Invalid partition  | Valid (for 3% interest) |     Valid (for 5%)       | Valid (for 7%)
+
+▪ It’s an extension of equivalence partitioning (EP) 
+▪ Boundary Value - $0.01   $0.00              $100.00  $100.01        $999.99   $1000.00
+
+• An input value or output value which is on the edge of an 
+equivalence partition
+
+Ex: Consider a printer that has an input option of the number
+of copies to be made, from 1 to 99
+
+  Invalid |   Valid    |    Invalid Boundary Values: -$0.01, $0.00, $100.00,  $100.01, $999.99, $1000.00
+
+0 1         99  100
+
+(1, 99, 0, 100) will be boundary value tests
+
+
+
+2. Boundary Value Analysis (BVA) Designing Test Cases
+
+ One test case can cover one or more test conditions
+
+ Using the bank balance example
+
+▪ our first test could be of a new customer with a balance of 
+$500
+
+▪ This covers a balance in the partition from $100.01 to $999.99 and 
+output partition of a 5% interest rate
+
+▪ faults tend to lurk near boundaries
+ We would also be covering other partitions
+
+▪ good place to look for faults
+▪ i.e., a valid customer, a new customer, a customer with only 
+
+▪ test values on both sides of boundaries one account, etc.
+
+ When testing invalid partitions
+
+▪ the safest option is probably to try to cover only one invalid test 
+condition per test case
+
+3. Decision tables
+Why do both EP and BVA?
+
+ If you do boundaries only, you covered all the partitions as well ?
+ Test cases are designed to 
+
+▪ technically correct and may be OK if everything works 
+▪ execute the combinations of inputs and/or causes shown 
+
+correctly!
+in a decision table
+
+▪ But if the test fails, is the whole partition wrong, or is a 
+boundary in the wrong place ?  Explore combinations of inputs
+
+▪ testing only extremes may not give confidence for typical use  Also referred to as a cause-effect table
+scenarios (especially for users)
+
+ It is very easy to overlook 
+▪ boundaries may be harder (more costly) to set up
+
+▪ specific combinations of input 
+ We recommend that
+
+ Start by expressing the input conditions of interest 
+▪ you test the partitions separately from boundaries
+
+▪ so that they are either TRUE or FALSE
+▪ choose partition values that are NOT boundary values !
+
+
+
+Example: Credit Card 4. State Transition Testing
+
+ If you are a new customer opening a credit card account, you’ll get a 15% discount 
+on all your purchases today  Test cases are designed to execute 
+
+ If you’re an existing customer and you hold a loyalty card, you get a 10% discount - valid and invalid state transitions
+
+ If you have a coupon, you can get 20% off today but it can’t be used with the new  State Diagram
+customer’s discount - A diagram that shows the events that cause and/or result from a 
+
+ Discount amounts are added, if applicable change from one state to another
+
+ A state transition model has 4 basic parts:
+Conditions R1 R2 R3 R4 R5 R6 R7 R8
+New customer T T T T F F F F - states that the software may occupy (open/closed)
+(15%)
+
+- transitions from one state to another
+Loyalty card T T F F T T F F
+(10%) - events that cause a transition (closing a file)
+Coupon (20%) T F T F T F T F
+
+- actions that result from a transition (an error message)
+Actions
+
+Discount (%) X X 20 15 30 10 20 0
+
+Rule 1 and 2: cannot be both a new customer and existing customer
+
+4. State Transition Testing Deriving test cases
+
+ We may start with a typical scenario
+
+▪ 1st test case: The correct PIN is entered the first time. 
+
+▪ 2nd test case: Enter an incorrect PIN each time, so that the 
+system eats the card
+
+▪ 3rd test case: PIN was incorrect the first time but OK the 
+second time
+
+▪ 4th test case: PIN was correct on the third try
+
+State Diagram for PIN entry
+7 states:  start, wait for PIN, 1st try, 2nd try, 3rd try, eat card, access to account
+
+4 events: Card_Inserted, Enter_PIN, PIN_OK, PIN_NOT_OK
+
+
+
+Testing for invalid transition 5. Use Case Testing
+
+ Deriving tests only from a state graph
+
+▪ very good for seeing the valid transitions  Test cases are designed to execute
+
+▪ but we may not easily see the negative tests, where - scenarios of use cases
+
+we try to generate invalid transitions  Each use case describes 
+
+ State table is useful - interactions the actor has with the 
+system in order to achieve a task
+
+ We would have 
+
+- a test of the success scenario and one 
+test for each extension
+
+Reference
+
+• Your textbook by Pressman (Chapter 17)
+• Everett and Raymond: Software Testing. Wilkey and IEEE CS Press
+• Black: Pragmatic Software Testing. Wiley.
+• Perry: Effectice Methods of Software Testing, Wiley.
+• Lee, and Yannakakis, “Principles and Methods of Testing Finite State 
+
+Machines:  A Survey”, Proceedings of The IEEE, Vol. 84, No. 8, August 
+1996,
+
+• Chow, “Testing Software Design Modeled by Finite-State Machines” IEEE 
+Transactions on Software Engineering, vol.4, no. 3, pp. 178-187, May 1978
+
+• Graham, D., Black, R., & Van Veenendaal, E. (2021). Foundations of 
+software testing ISTQB Certification. Cengage Learning.
